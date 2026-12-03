@@ -113,14 +113,41 @@ button{font:inherit;cursor:pointer;color:inherit}
 .feat .grid .ds{display:none}
 .feat .grid .nm{font-size:13px;padding:8px 10px 10px}
 
-/* 奶娃专题 */
-.theme-naiwa{background:#fff6cc;border-radius:22px;padding:22px}
-.theme-naiwa>h2{color:#4a3900}
-.theme-naiwa>h2 small{color:#7a6410}
-.theme-intro{margin:-4px 0 16px;color:#6b5600;font-size:14px;max-width:62ch}
-.theme-naiwa .th{--h:46}
-.theme-naiwa .card .ds{display:none}
-.theme-naiwa .card .nm{padding-bottom:10px}
+/* 奶娃专题：全站最吵的一块，故意的 */
+.naiwa{--nw:#ffd62e;--nw-deep:#f2b705;--nw-ink:#2a2100;position:relative;background:var(--nw);color:var(--nw-ink);border-radius:28px;overflow:hidden;
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.55) 0 60px,transparent 61px),radial-gradient(circle at 88% 30%,rgba(255,255,255,.35) 0 90px,transparent 91px),radial-gradient(circle at 70% 96%,var(--nw-deep) 0 120px,transparent 121px)}
+.nw-ticker{background:var(--nw-ink);color:var(--nw);font:800 13px/1 var(--display);letter-spacing:2px;overflow:hidden;white-space:nowrap}
+.nw-ticker div{display:inline-flex;gap:36px;padding:9px 0;animation:nwmove 26s linear infinite}
+@keyframes nwmove{to{transform:translateX(-50%)}}
+.nw-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 32px;align-items:end;padding:26px 28px 6px}
+.nw-kicker{margin:0 0 6px;display:inline-block;background:var(--nw-ink);color:var(--nw);font:800 12px/1 var(--display);letter-spacing:3px;padding:5px 10px;border-radius:999px;transform:rotate(-4deg)}
+.naiwa h2{margin:0;font:800 64px/.95 var(--display);letter-spacing:-2px;transform:rotate(-3deg);transform-origin:left bottom;text-shadow:4px 4px 0 #fff}
+.nw-side p{margin:0 0 8px;font-size:14px;max-width:52ch}
+.nw-side .nw-note{font-size:12px;opacity:.75}
+.nw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.nw-btn{border:2px solid var(--nw-ink);background:var(--nw-ink);color:var(--nw);font:800 14px/1 var(--display);padding:11px 20px;border-radius:999px;box-shadow:3px 3px 0 #fff;transition:transform .12s,box-shadow .12s}
+.nw-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #fff}
+.nw-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #fff}
+.nw-ghost{background:#fff;color:var(--nw-ink);box-shadow:3px 3px 0 var(--nw-ink)}
+.nw-ghost:hover{box-shadow:5px 5px 0 var(--nw-ink)}
+.nw-ghost:active{box-shadow:1px 1px 0 var(--nw-ink)}
+.nw-rail-wrap{position:relative;padding:14px 0 26px}
+.nw-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 14px;scrollbar-width:none;outline-offset:-4px}
+.nw-rail::-webkit-scrollbar{display:none}
+.nw-card{flex:none;width:176px;scroll-snap-align:start;scroll-margin-left:28px;position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;color:var(--nw-ink);
+  border:2px solid var(--nw-ink);border-radius:16px;padding:0;overflow:hidden;box-shadow:4px 4px 0 var(--nw-ink);transition:transform .15s,box-shadow .15s}
+.nw-card:nth-child(odd){transform:rotate(-1.6deg)}
+.nw-card:nth-child(even){transform:rotate(1.4deg) translateY(6px)}
+.nw-card:hover{transform:rotate(0) translateY(-4px);box-shadow:7px 9px 0 var(--nw-ink)}
+.nw-card .th{aspect-ratio:1/1;border-bottom:2px solid var(--nw-ink);background:linear-gradient(135deg,#fff7c9,#ffe36b)}
+.nw-card .th b{color:var(--nw-ink);font-size:52px}
+.nw-card .nm{padding:9px 12px 11px;font-size:14px;font-weight:700;line-height:1.3}
+.nw-no{position:absolute;right:8px;top:8px;background:var(--nw-ink);color:var(--nw);font:800 11px/1 var(--display);padding:4px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.nw-arrow{position:absolute;top:50%;z-index:1;width:40px;height:40px;margin-top:-26px;border:2px solid var(--nw-ink);border-radius:50%;background:#fff;color:var(--nw-ink);font:800 22px/1 var(--display);box-shadow:2px 2px 0 var(--nw-ink)}
+.nw-arrow:hover{background:var(--nw-ink);color:var(--nw)}
+#nw-prev{left:8px}
+#nw-next{right:8px}
+@media (prefers-reduced-motion:reduce){.nw-ticker div{animation:none}.nw-card,.nw-card:hover,.nw-btn{transition:none}}
 
 /* 筛选标签页 */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 16px}
@@ -319,8 +346,15 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .feat-big p{font-size:15px}
   .feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feat .grid .nm{font-size:14px}
-  .theme-naiwa{padding:18px 14px;border-radius:18px}
-  .theme-intro{font-size:15px}
+  .naiwa{border-radius:22px;margin-left:-6px;margin-right:-6px}
+  .nw-head{grid-template-columns:minmax(0,1fr);padding:22px 20px 0}
+  .naiwa h2{font-size:54px}
+  .nw-side p{font-size:15px}
+  .nw-side .nw-note{font-size:13px}
+  .nw-btn{font-size:16px;padding:13px 22px}
+  .nw-rail{padding-left:20px;padding-right:20px;gap:14px}
+  .nw-card{width:150px;scroll-margin-left:20px}
+  .nw-arrow{display:none}
   .tabs button{font-size:14px;padding:6px 14px}
   .dir{grid-template-columns:minmax(0,1fr);font-size:15px;padding:6px 16px}
   .dir dt{border-bottom:0;padding:14px 0 0}
@@ -391,10 +425,27 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       <div class="pad feat" id="feat"></div>
     </section>
 
-    <section class="box theme-naiwa" id="naiwabox">
-      <h2><span data-en="Special: Naiwa">奶娃专题</span><small data-en="Fan-made games, not affiliated with the official character">网友做的同人小游戏，和官方无关</small></h2>
-      <p class="theme-intro" data-en="Naiwa (also “Milk Frog” or the laughing Nailong) is the 2026 meme version of a yellow cartoon dragon: big head, tiny body, unhinged laugh. People have built a whole shelf of browser games around it, and here they are.">奶娃，也叫奶蛙、大笑奶龙，是 2026 年火起来的那只头大身小、笑得很魔性的黄色小龙。网友围绕它做了一大堆网页小游戏，这里收在一起。</p>
-      <div class="pad grid" id="naiwa"></div>
+    <section class="naiwa" id="naiwabox" aria-labelledby="nw-title">
+      <div class="nw-ticker" aria-hidden="true"><div><span>哈哈哈哈哈哈哈哈</span><span>奶娃 · 奶蛙 · 大笑奶龙</span><span>HAHAHAHAHAHA</span><span>越合越大</span><span>哈哈哈哈哈哈哈哈</span><span>奶娃 · 奶蛙 · 大笑奶龙</span><span>HAHAHAHAHAHA</span><span>越合越大</span></div></div>
+      <div class="nw-head">
+        <div>
+          <p class="nw-kicker" data-en="Special collection">专题</p>
+          <h2 id="nw-title" data-en="Naiwa<br>Arcade">奶娃<br>游乐场</h2>
+        </div>
+        <div class="nw-side">
+          <p data-en="Naiwa (also “Milk Frog” or the laughing Nailong) is the 2026 meme version of a yellow cartoon dragon: big head, tiny body, unhinged laugh. People built a whole shelf of browser games around it.">奶娃，也叫奶蛙、大笑奶龙，是 2026 年火起来的那只头大身小、笑得很魔性的黄色小龙。网友围绕它做了一大堆网页小游戏。</p>
+          <p class="nw-note" data-en="Fan-made games, not affiliated with the official character. Covers are served by each game's own page.">都是网友做的同人小游戏，和官方无关。封面图来自各个游戏自己的页面。</p>
+          <div class="nw-actions">
+            <button type="button" class="nw-btn" id="nw-random" data-en="Surprise me">随机来一个</button>
+            <button type="button" class="nw-btn nw-ghost" id="nw-all" data-cat="奶娃专题"></button>
+          </div>
+        </div>
+      </div>
+      <div class="nw-rail-wrap">
+        <button type="button" class="nw-arrow" id="nw-prev" aria-label="Previous">‹</button>
+        <div class="nw-rail" id="naiwa" tabindex="0"></div>
+        <button type="button" class="nw-arrow" id="nw-next" aria-label="Next">›</button>
+      </div>
     </section>
 
     <section class="box" id="historybox" hidden>
@@ -672,6 +723,10 @@ const BY = {
 };
 EXT.forEach(p => { if (BY[p.id]) p.who = {name: BY[p.id]}; else if (p.cat === "奶娃专题") p.who = {name: "game.0z.hk 奶娃游戏合集", href: "https://game.0z.hk/"}; });
 
+/* 奶娃专题的封面：用的是各个游戏页面自己的分享图地址 */
+const NW_IMG = {"nw-naiwa-kuaipao":"https://game.0z.hk/covers/4.png","nw-naiwa-xiaowu":"https://game.0z.hk/covers/5.png","nw-milkyfrog-laugh":"https://game.0z.hk/covers/8.png","nw-big-naiwa":"https://game.0z.hk/covers/1.png","nw-hub":"https://game.0z.hk/game/2048/assets/tiles/tile-2048.webp","nw-nailong-dance":"https://game.0z.hk/covers/2.png","nw-travel-milky-frog":"https://game.0z.hk/covers/6.png","nw-frog-miner":"https://game.0z.hk/covers/3.png","nw-naiwa-2048-super":"https://game.0z.hk/game/2048/assets/tiles/tile-2048.webp","nw-gugupeng":"https://game.0z.hk/covers/10.png","nw-naiwa-jump":"https://game.0z.hk/covers/16.png","nw-frog-match":"https://game.0z.hk/covers/11.png","nw-nailegewa":"https://game.0z.hk/covers/18.png","nw-naiwa-2048":"https://game.0z.hk/covers/9.png","nw-naiwa-brave":"https://game.0z.hk/covers/23.png","nw-frog-match-2":"https://game.0z.hk/covers/12.png","nw-naiwa-jump-2":"https://game.0z.hk/covers/26.png","nw-naiwa-archive":"https://game.0z.hk/covers/14.png","nw-naiwa-shenpao":"https://game.0z.hk/covers/21.png","nw-nai-dou-luo":"https://game.0z.hk/covers/13.png","nw-naiwa-gomoku":"https://game.0z.hk/covers/19.png","nw-naiwai-jump":"https://game.0z.hk/covers/28.png","nw-naiwa-kuaipao-2":"https://game.0z.hk/covers/22.png","nw-naiwa-run":"https://game.0z.hk/covers/20.png","nw-naiwa-color":"https://game.0z.hk/covers/25.png","nw-synth-yellow-moe":"https://game.0z.hk/covers/24.png","nw-naiwa-badminton":"https://game.0z.hk/covers/27.png","nw-naiwa-jump-one":"https://game.0z.hk/covers/naiwa-jump-one.webp","nw-naiwa-skywar":"https://game.0z.hk/covers/29.png","nw-milkyfrog-greedy":"https://game.0z.hk/covers/31.png","nw-naiwa-tiguan":"https://game.0z.hk/covers/naiwa-tiguan.webp","nw-zhua-naiwa":"https://game.0z.hk/covers/30.png","nw-naiwa-bath":"https://game.0z.hk/covers/naiwa-bath.webp","nw-small-naiwa":"https://game.0z.hk/covers/small-naiwa.webp","nw-naiwa-fart":"https://game.0z.hk/covers/naiwa-fart.webp","nw-naiwa-tickle":"https://game.0z.hk/covers/naiwa-tickle.webp","nw-naiwa-milktea":"https://game.0z.hk/covers/naiwa-milktea.webp","nw-2048":"https://game.0z.hk/game/2048/assets/tiles/tile-2048.webp","nw-summon-dragon":"https://game.0z.hk/covers/summon-dragon.webp"};
+EXT.forEach(p => { if (NW_IMG[p.id]) p.img = NW_IMG[p.id]; });
+
 /* 没有分享图的网站，用站长截的图（放在 thumbs/ 里） */
 const SHOTS = ["arealme", "bullshit", "compass", "geofs", "hey", "koalas", "liferestart", "murmur", "nandgame", "nbnhhsh", "paperclips", "sand", "sandspiel", "slop", "tonematrix", "townscaper", "wikigame"];
 EXT.forEach(p => { if (!p.img && SHOTS.includes(p.id)) p.img = "thumbs/" + p.id + ".jpg"; });
@@ -755,9 +810,9 @@ function renderStatic(){
       `<div class="grid">${rest.map(p => card(p)).join("")}</div>`;
   }
 
-  const nw = PROJECTS.filter(p => p.cat === "奶娃专题");
-  $("naiwa").innerHTML = nw.slice(0, 12).map(p => card(p)).join("") +
-    `<p class="empty"><button type="button" class="g-btn" data-cat="奶娃专题">${L(`查看全部 ${nw.length} 个奶娃游戏`, `See all ${nw.length} Naiwa games`)}</button></p>`;
+  const nw = PROJECTS.filter(p => p.cat === "奶娃专题").sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+  $("naiwa").innerHTML = nw.map((p, i) => `<button type="button" class="nw-card" data-open="${esc(p.id)}" title="${esc(pdesc(p))}">${thumb(p, "")}<span class="nw-no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(pname(p))}</span></button>`).join("");
+  $("nw-all").textContent = L(`查看全部 ${nw.length} 个`, `See all ${nw.length}`);
 
   // 顶部一排：大类
   $("nav").innerHTML = `<button type="button" data-home="1">${L("首页", "Home")}</button>` +
@@ -1371,6 +1426,8 @@ document.addEventListener("click", e => {
   if (t.id === "dlg-close") return closeProject();
   if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.id === "shuffle") return renderRandom();
+  if (t.id === "nw-random"){ const nw = PROJECTS.filter(p => p.cat === "奶娃专题"); return openProject(nw[Math.floor(Math.random() * nw.length)].id); }
+  if (t.id === "nw-prev" || t.id === "nw-next"){ const r = $("naiwa"); r.scrollBy({left: (t.id === "nw-next" ? 1 : -1) * r.clientWidth * 0.8, behavior: "smooth"}); return; }
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
   if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
@@ -1394,6 +1451,7 @@ document.addEventListener("click", e => {
     renderGrid(); toAll();
   }
 });
+$("naiwa").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); e.currentTarget.scrollBy({left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth"}); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("mask").classList.contains("on")) closeProject(); });
 $("q").addEventListener("input", e => { state.q = e.target.value; state.limit = PAGE; renderGrid(); });
 $("searchform").addEventListener("submit", e => {
