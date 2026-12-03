@@ -179,6 +179,13 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 .g-in{flex:1;min-width:0;border:2px solid var(--green);border-radius:4px;padding:6px 8px;font:inherit;color:var(--ink);background:var(--panel)}
 .g-out{margin:12px 0 0;padding:10px;background:var(--green-wash);border:1px dashed var(--line);min-height:6em;white-space:pre-wrap}
 .g-ta{display:block;width:100%;border:2px solid var(--green);border-radius:4px;font:inherit;padding:8px;margin-bottom:8px;color:var(--ink);background:var(--panel)}
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qz-q{margin:4px 0 0;font-size:17px;font-weight:700;color:var(--green-deep);text-wrap:balance}
+.qz-opts{display:flex;flex-direction:column;gap:8px}
+.qz-opt{text-align:left;border:1px solid var(--green);background:var(--panel);color:var(--ink);padding:10px 12px;border-radius:4px;font-size:14px;line-height:1.5}
+.qz-opt:hover{background:var(--green-wash);border-color:var(--orange)}
+.qz-code{margin:0;font:400 54px/1 var(--display);color:var(--orange-deep);letter-spacing:4px}
+.qz-desc{min-height:0;margin:0;width:100%;text-align:left}
 .g-cv{max-width:100%;border:1px solid var(--line);background:var(--green-wash);image-rendering:pixelated}
 .bar{width:100%;height:22px;border:2px solid var(--green);border-radius:11px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .25s}
@@ -279,6 +286,8 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
   .g-huge{font-size:28px;padding:26px 56px}
   .g-in,.g-ta{font-size:16px;padding:10px}
   .g-out{font-size:15px}
+  .qz-q{font-size:19px}
+  .qz-opt{font-size:16px;padding:14px}
   .dpad{gap:6px}
   .dpad div{gap:6px}
   .dpad button{width:68px;height:52px;font-size:20px}
@@ -356,7 +365,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
     <section class="box">
       <h2><span data-en="Notice board">本站公告</span></h2>
       <div class="pad note">
-        <p data-en="The 24 projects in the first six categories open and play right here. They are the webmaster's <b>samples</b> until the real ones move in.">前六个分类的 24 个项目点开就能直接玩，都是站长的<b>示例</b>，等真项目换上来。</p>
+        <p data-en="The 28 projects without a “Link” tag open and play right here. They are the webmaster's <b>samples</b> until the real ones move in. The quizzes are original and for fun only.">不带「外链」角标的 28 个项目点开就能直接玩，都是站长的<b>示例</b>，等真项目换上来。测试题是原创的，纯属娱乐。</p>
         <p data-en="Anything tagged “Link” is someone else's work. Clicking it takes you to the original post or page; it can't be played on this site.">带「外链」角标的是别人的作品，点一下会跳到原帖或原页面，没法在站内玩。</p>
       </div>
     </section>
@@ -392,18 +401,24 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
    by / byEn    可选，作者或出处（别人的项目一定要写）
    cta / ctaEn  可选，外链按钮上的字
    ============================================================ */
-const CATS = ["小游戏","小工具","整活","生成器","AI 玩具","半成品","网友精选"];
-const CAT_EN = {"全部":"All","小游戏":"Games","小工具":"Tools","整活":"Silly","生成器":"Generators","AI 玩具":"“AI” Toys","半成品":"Unfinished","网友精选":"Community Picks"};
-const TAG_EN = {"解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","推特":"From X","游戏":"Game","投票":"Voting","讽刺":"Satire","合集":"Collection","没用":"Useless"};
+const CATS = ["测试","小游戏","小工具","整活","生成器","AI 玩具","半成品","网友精选"];
+const CAT_EN = {"全部":"All","测试":"Quizzes","小游戏":"Games","小工具":"Tools","整活":"Silly","生成器":"Generators","AI 玩具":"“AI” Toys","半成品":"Unfinished","网友精选":"Community Picks"};
+const TAG_EN = {"人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","推特":"From X","游戏":"Game","投票":"Voting","讽刺":"Satire","合集":"Collection","没用":"Useless"};
 
 const PROJECTS = [
+  /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
+  {id:"vbti",     name:"VBTI 氛围编程人格测试", cat:"测试", desc:"8 道题，测出你是哪种 vibe coder。纯属娱乐，没有任何科学依据。", en:["VBTI: Vibe Coder Personality Test","Eight questions to find out what kind of vibe coder you are. For fun only, zero science."], url:"", tags:["人格","扎心"], date:"2026-12-03", abs:5, top:true},
+  {id:"slack",    name:"摸鱼段位鉴定",    cat:"测试", desc:"6 道题，鉴定你的摸鱼水平到了哪个段位。", en:["Slacking Rank Exam","Six questions to certify how advanced your slacking is."], url:"", tags:["摸鱼","上班"], date:"2026-12-03", abs:4},
+  {id:"chat",     name:"群聊物种鉴定",    cat:"测试", desc:"6 道题，看看你在群聊里是哪种生物。", en:["Group Chat Species Test","Six questions to identify what kind of creature you are in a group chat."], url:"", tags:["人格"], date:"2026-12-03", abs:4},
+  {id:"appliance",name:"你上辈子是什么家电", cat:"测试", desc:"6 道题，测出你上辈子是冰箱还是路由器。", en:["Your Past Life as an Appliance","Six questions to learn whether you were a fridge or a router in a past life."], url:"", tags:["人格","玄学"], date:"2026-12-03", abs:5},
+
   {id:"muyu",     name:"电子木鱼",        cat:"整活",   desc:"敲一下功德加一。", en:["Digital Wooden Fish","Tap it. Merit +1."], url:"", tags:["解压","功德"], date:"2026-12-01", abs:5, top:true},
   {id:"boss",     name:"老板来了",        cat:"小工具", desc:"一键把屏幕切成一张看起来很忙的表格。", en:["Boss Is Coming","One click turns your screen into a very busy-looking spreadsheet."], url:"", tags:["摸鱼","上班"], date:"2026-11-28", abs:4, top:true},
   {id:"eat",      name:"今天吃什么",      cat:"小工具", desc:"转盘决定午饭，转到不想吃的可以无限重转。", en:["What's for Lunch","A wheel picks your lunch. Don't like it? Spin again, forever."], url:"", tags:["选择困难"], date:"2026-11-25", abs:2, top:true},
   {id:"fortune",  name:"赛博算命",        cat:"AI 玩具", desc:"输入生日，得到一段完全不准的运势。", en:["Cyber Fortune","Enter your birthday, get a completely inaccurate reading."], url:"", tags:["玄学","AI"], date:"2026-11-22", abs:4, top:true},
   {id:"snake",    name:"贪吃蛇但蛇会累",  cat:"小游戏", desc:"吃太多会越爬越慢，最后原地躺平。", en:["Snake, but It Gets Tired","The more it eats the slower it crawls, until it lies down for good."], url:"", tags:["经典","躺平"], date:"2026-11-20", abs:4, top:true},
   {id:"nonsense", name:"废话生成器",      cat:"生成器", desc:"输入一个词，生成一段什么都没说的文章。", en:["Nonsense Generator","Type a word, get a paragraph that says nothing at all."], url:"", tags:["文字","上班"], date:"2026-11-18", abs:3, top:true},
-  {id:"jargon",   name:"黑话翻译机",      cat:"生成器", desc:"把人话翻译成汇报用语，也能翻回来。", en:["Corporate Speak Translator","Turns plain talk into meeting talk, and back again."], url:"", tags:["文字","上班"], date:"2026-11-15", abs:3, top:true},
+  {id:"jargon",   name:"黑话翻译机",      cat:"生成器", desc:"把人话翻译成汇报用语，也能翻回来。", en:["Corporate Speak Translator","Turns plain talk into meeting talk, and back again."], url:"", tags:["文字","上班"], date:"2026-11-15", abs:3},
   {id:"button",   name:"无用按钮",        cat:"整活",   desc:"一个按钮，按了什么都不会发生，但有计数。", en:["Useless Button","A button. Pressing it does nothing. It does keep count."], url:"", tags:["解压"], date:"2026-11-12", abs:5},
   {id:"fish",     name:"摸鱼倒计时",      cat:"小工具", desc:"距离下班、周末、发工资还有多久。", en:["Slack-Off Countdown","Time left until clock-out, the weekend and payday."], url:"", tags:["摸鱼","上班"], date:"2026-11-10", abs:2},
   {id:"retreat",  name:"退堂鼓评级器",    cat:"AI 玩具", desc:"描述你想做的事，它判断你几天后会放弃。", en:["Quit Predictor","Tell it your goal. It predicts the day you give up."], url:"", tags:["AI","扎心"], date:"2026-11-08", abs:4},
@@ -586,7 +601,120 @@ function genTool(r, {btn, fn}){
 }
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
+/* ============================================================
+   测试题。题目和结果都是本站原创，纯属娱乐。
+   每道题：[[中文题目, 英文题目], [[中文选项, 英文选项, 计分], ...]]
+   计分写类型代号（哪个类型票数最多就是哪个），或者写数字（按总分分档，配合 levels）
+   ============================================================ */
+const QUIZ = {
+  vbti: {
+    types: {
+      SHIP: {code:"SHIP", name:["能跑就行者","The Shipper"], desc:["能跑就是胜利，测试是用户的事。你的项目永远在线上，也永远在出事。口头禅是「先上了再说」。","If it runs, it's a win. Testing is the users' job. Your projects are always live and always on fire. Motto: ship first, ask later."]},
+      ACPT: {code:"ACPT", name:["全部接受者","The Accept-All"], desc:["AI 改了什么你不知道，也不想知道。你和代码之间保持着一种体面的陌生。出了问题，你会再点一次「全部接受」。","You don't know what the AI changed and you'd rather not. You and your code maintain a polite distance. When things break, you press Accept All again."]},
+      PRMT: {code:"PRMT", name:["许愿师","The Wisher"], desc:["你的提示词比代码长，开头是背景，结尾是愿望。你不是在写程序，你是在上香。偶尔真的灵。","Your prompts are longer than your code: background up top, a wish at the end. You're not programming, you're praying. Sometimes it even works."]},
+      FORK: {code:"FORK", name:["开坑者","The Starter"], desc:["四十个仓库，零个写完。每个新点子都是「这次不一样」。你最擅长的功能是新建文件夹。","Forty repos, zero finished. Every new idea is “different this time.” Your strongest feature is New Folder."]},
+      UNDO: {code:"UNDO", name:["撤销者","The Reverter"], desc:["你最熟的快捷键是 Ctrl+Z，最信任的版本是「上一个能跑的」。前进三步，后退三步，原地保持稳定。","Ctrl+Z is your best-known shortcut and “the last one that worked” your most trusted version. Three steps forward, three steps back: stable."]},
+      DOCS: {code:"DOCS", name:["文档人","The Documenter"], desc:["README 写了三千字，代码还没开始。你相信只要文档足够完整，项目就算完成了一半。另一半不重要。","A 3,000-word README and no code yet. You believe a thorough doc means the project is half done. The other half is a detail."]}
+    },
+    q: [
+      [["AI 一口气改了 30 个文件，你：","The AI just changed 30 files at once. You:"], [["全部接受，看都不看","Accept all without looking","ACPT"],["先跑一下，能跑就行","Run it. If it runs, fine","SHIP"],["默默撤销，当无事发生","Quietly undo and pretend nothing happened","UNDO"]]],
+      [["新点子来了，但上个项目还没写完：","A new idea arrives, but the last project isn't finished:"], [["新建文件夹","New folder","FORK"],["先把想法写成两千字的需求","Write the idea up as a 2,000-word spec first","PRMT"],["先给旧项目补个 README 再说","Add a README to the old project first","DOCS"]]],
+      [["报错了，一屏红字：","An error. A full screen of red:"], [["整段复制给 AI，一个字不加","Paste the whole thing to the AI, no comment","ACPT"],["回到上一个能跑的版本","Go back to the last version that worked","UNDO"],["加一句「请你认真一点」再发","Add “please try harder this time” and resend","PRMT"]]],
+      [["朋友问「这段代码是怎么工作的」：","A friend asks how this code works:"], [["「它工作就行了」","“It works. That's enough.”","SHIP"],["打开 README 念给他听","Open the README and read it aloud","DOCS"],["「我也想知道，要不我们重写一个」","“I'd like to know too. Shall we rewrite it?”","FORK"]]],
+      [["你的提示词通常长什么样：","What do your prompts usually look like:"], [["「修一下」","“fix it”","ACPT"],["三段背景、五条要求、一个愿望","Three paragraphs of context, five rules, one wish","PRMT"],["「和上次一样，但是换个项目」","“Same as last time, but a different project”","FORK"]]],
+      [["上线前你会做什么：","What do you do before going live:"], [["上线就是测试","Going live is the test","SHIP"],["备份三份","Make three backups","UNDO"],["更新日志写了半小时","Spend half an hour on the changelog","DOCS"]]],
+      [["项目里最长的文件是：","The longest file in your project is:"], [["聊天记录","The chat history","PRMT"],["README","The README","DOCS"],["一个叫「final_v2_真的最终版」的文件","A file named final_v2_really_final","UNDO"]]],
+      [["这个测试做到这里，你想：","Now that you're this far into the quiz, you want to:"], [["快点出结果","Get the result already","SHIP"],["已经想自己做一个测试了","Go build your own quiz","FORK"],["选哪个都行","Pick whichever","ACPT"]]]
+    ]
+  },
+
+  slack: {
+    levels: [
+      {max:3,  code:"Lv.1", name:["青铜打工人","Bronze Worker"], desc:["你在认真上班。这很少见，建议检查一下身体。","You are actually working. This is rare. Maybe see a doctor."]},
+      {max:6,  code:"Lv.2", name:["白银划水员","Silver Coaster"], desc:["你懂得适度休息，偶尔切屏，手法还不熟练，老板路过时会心跳加速。","You rest in moderation and alt-tab now and then. Your technique is still raw; your pulse jumps when the boss walks by."]},
+      {max:9,  code:"Lv.3", name:["黄金摸鱼师","Gold Slacker"], desc:["你的工位是你的舞台。看起来很忙是你的核心竞争力，没人知道你今天做了什么，包括你自己。","Your desk is your stage. Looking busy is your core skill. Nobody knows what you did today, including you."]},
+      {max:99, code:"Lv.4", name:["摸鱼宗师","Grandmaster of Slack"], desc:["你不是在摸鱼，你就是鱼。公司付你工资，主要是为了维持生态平衡。","You are not slacking off. You are the slack. The company pays you mainly to keep the ecosystem balanced."]}
+    ],
+    q: [
+      [["上班第一件事：","First thing at work:"], [["打开工作软件","Open the work apps",0],["泡咖啡，顺便逛一圈","Make coffee and take a lap",1],["先看看今天吃什么","Decide what's for lunch",2]]],
+      [["开会的时候你在：","During meetings you are:"], [["记笔记","Taking notes",0],["点头","Nodding",1],["摄像头关了，人也关了","Camera off, and so are you",2]]],
+      [["老板从身后经过：","The boss walks past behind you:"], [["没反应，因为真的在工作","No reaction; you really are working",0],["手指下意识按了切屏","Your fingers alt-tab on their own",1],["屏幕上本来就是一张假表格","The screen already shows a fake spreadsheet",2]]],
+      [["一个十分钟能做完的任务，你会：","A task that takes ten minutes. You:"], [["马上做完","Do it right away",0],["下班前做完","Finish it before leaving",1],["先评估三天","Scope it for three days first",2]]],
+      [["厕所对你来说是：","To you, the restroom is:"], [["厕所","A restroom",0],["休息室","A break room",1],["第二工位","A second desk",2]]],
+      [["你做这个测试的时间是：","You are taking this quiz:"], [["下班后","After work",0],["午休","At lunch",1],["上班时间","On the clock",2]]]
+    ]
+  },
+
+  chat: {
+    types: {
+      DIVE: {code:"DIVE", name:["潜水员","The Lurker"], desc:["你在每个群里，但没人见过你说话。你什么都知道，什么都不说。退群的时候大家才发现你存在过。","You are in every group chat and nobody has seen you speak. You know everything and say nothing. People notice you only when you leave."]},
+      MEME: {code:"MEME", name:["表情包发射器","The Meme Cannon"], desc:["你的语言系统已经退化成图片。任何话题你都有对应的表情包，文字只在找不到图的时候出现。","Your language has devolved into images. You have a meme for every topic; words appear only when no picture fits."]},
+      READ: {code:"READ", name:["已读不回者","Seen, No Reply"], desc:["你看到了，你也打算回，然后三天过去了。你的「在」总是迟到，但从不缺席。","You saw it. You meant to reply. Then three days passed. Your “I'm here” is always late, but it does arrive."]},
+      LONG: {code:"LONG", name:["六十秒语音怪","The 60-Second Voice Note"], desc:["打字太慢，你选择说。一条不够发三条，每条都卡在五十九秒。朋友看到你的消息会先深呼吸。","Typing is slow, so you talk. One note isn't enough; you send three, each exactly 59 seconds. Friends take a breath before opening them."]},
+      "3AM": {code:"3AM", name:["凌晨哲学家","The 3 AM Philosopher"], desc:["白天不见人，深夜发长文。主题通常是人生、宇宙，以及一只你白天看到的猫。","Invisible by day, essayist by night. Topics: life, the universe, and a cat you saw earlier."]}
+    },
+    q: [
+      [["群里有人@全体成员：","Someone @'s everyone in the group:"], [["看到了，继续潜水","Noted. Keep lurking","DIVE"],["回一个表情包","Reply with a meme","MEME"],["点开看了，然后忘了","Open it, read it, forget it","READ"]]],
+      [["你发消息的主要形式：","Your main way of messaging:"], [["表情包，文字只是辅助","Memes; text is optional","MEME"],["六十秒语音，一条不够发三条","60-second voice notes, three in a row","LONG"],["不发","I don't","DIVE"]]],
+      [["朋友问「在吗」：","A friend asks “you there?”:"], [["三天后回「在」","Reply “yes” three days later","READ"],["直接打语音电话过去","Call them immediately","LONG"],["凌晨回一段五百字的人生感悟","Answer at 3 AM with 500 words on life","3AM"]]],
+      [["群里吵起来了：","A fight breaks out in the group:"], [["截图发到另一个群","Screenshot it for another group","MEME"],["默默看完全程","Watch the whole thing in silence","DIVE"],["发一条长语音劝架","Send a long voice note to mediate","LONG"]]],
+      [["你最活跃的时间：","When are you most active:"], [["凌晨两点以后","After 2 AM","3AM"],["不存在活跃","There is no active","DIVE"],["想回的时候","Whenever I feel like replying","READ"]]],
+      [["你的未读消息数：","Your unread count:"], [["99+，并且不打算处理","99+, and no plans to fix that","READ"],["0，都用表情包回完了","Zero. Everything got a meme","MEME"],["不清楚，我只在深夜上线","No idea. I only log on at night","3AM"]]]
+    ]
+  },
+
+  appliance: {
+    types: {
+      FRDG: {code:"FRDG", name:["冰箱","Refrigerator"], desc:["你冷静，稳定，肚子里囤了很多「以后会用」的东西。半夜总有人来打开你，看一眼，又关上。","Calm, steady, and full of things saved “for later.” People open you at midnight, look inside, and close you again."]},
+      ROUT: {code:"ROUT", name:["路由器","Wi-Fi Router"], desc:["全家都靠你，但没人记得你。只有出问题的时候大家才想起你，而且第一反应是把你重启。","Everyone depends on you and nobody remembers you. They think of you only when something breaks, and their first move is to restart you."]},
+      MCRO: {code:"MCRO", name:["微波炉","Microwave"], desc:["你做事很快，热情只持续三分钟，然后「叮」一声结束。外面滚烫，里面可能还是凉的。","You work fast. Your enthusiasm lasts three minutes and ends with a ding. Scalding outside, possibly still cold inside."]},
+      RMBA: {code:"RMBA", name:["扫地机器人","Robot Vacuum"], desc:["你非常努力，每天都在忙，但总是卡在同一个桌角。你需要的不是鼓励，是有人把你搬出来。","You work very hard and you're busy every day, yet you keep getting stuck on the same table leg. You don't need encouragement; you need someone to lift you out."]},
+      PWRB: {code:"PWRB", name:["充电宝","Power Bank"], desc:["你总在给别人续命，自己经常只剩一格电。大家出门都想带上你，回家就把你忘在包里。","You keep everyone else alive while running on one bar yourself. People want you along when they go out and forget you in the bag when they get home."]}
+    },
+    q: [
+      [["遇到问题，你的第一反应：","Something goes wrong. Your first reaction:"], [["先重启一下","Restart it","ROUT"],["三分钟内必须解决","It must be solved within three minutes","MCRO"],["绕着它转几圈","Circle around it a few times","RMBA"]]],
+      [["朋友半夜来找你：","A friend needs you at midnight:"], [["我开着呢，来吧","I'm open. Come on over","FRDG"],["把最后一点电量借出去","Lend them your last bit of charge","PWRB"],["信号不好，听不清","Bad signal, can't hear you","ROUT"]]],
+      [["你的精力曲线：","Your energy curve:"], [["爆发三分钟，然后叮","Three minutes of power, then ding","MCRO"],["一直在线，没人感谢","Always on, never thanked","ROUT"],["都给别人用完了","Used up on other people","PWRB"]]],
+      [["你的房间：","Your room:"], [["囤了很多「以后会用」的东西","Full of things saved for later","FRDG"],["地上不能有东西，会卡住","Nothing on the floor, or I get stuck","RMBA"],["到处是充电线","Charging cables everywhere","PWRB"]]],
+      [["别人怎么评价你：","How others describe you:"], [["冷静，甚至有点冷","Calm. A little cold, even","FRDG"],["很努力，就是老撞墙","Hard-working, keeps hitting walls","RMBA"],["急，非常急","In a hurry. A big hurry","MCRO"]]],
+      [["压力大的时候你会：","Under pressure, you:"], [["发出嗡嗡声，继续工作","Hum quietly and keep working","FRDG"],["闪红灯","Blink a red light","ROUT"],["加热到冒烟","Heat up until you smoke","MCRO"]]]
+    ]
+  }
+};
+
+function quiz(r, Q){
+  let i = 0, sum = 0, score = {};
+  const t = x => L(x[0], x[1]);
+  const show = () => {
+    if (i >= Q.q.length) return done();
+    const [qt, opts] = Q.q[i];
+    r.innerHTML = `<div class="quiz"><p class="g-sub">${i + 1} / ${Q.q.length}</p><div class="bar"><i style="width:${i / Q.q.length * 100}%"></i></div><p class="qz-q">${esc(t(qt))}</p><div class="qz-opts">${opts.map((o, k) => `<button type="button" class="qz-opt" data-k="${k}">${"ABC"[k]}. ${esc(t(o))}</button>`).join("")}</div></div>`;
+  };
+  const done = () => {
+    const res = Q.levels ? Q.levels.find(l => sum <= l.max) : Q.types[Object.keys(Q.types).sort((a, b) => (score[b] || 0) - (score[a] || 0))[0]];
+    r.innerHTML = `<div class="g-c"><p class="g-sub">${L("你的结果", "Your result")}</p><p class="qz-code">${esc(res.code)}</p><p class="g-big g-big-s">${esc(t(res.name))}</p><p class="g-out qz-desc">${esc(t(res.desc))}</p><div class="g-row"><button type="button" class="g-btn" data-a="again">${L("再测一次", "Retake")}</button><button type="button" class="g-btn g-ghost" data-a="copy">${L("复制结果", "Copy result")}</button></div><p class="g-sub">${L("纯属娱乐，没有任何科学依据。", "For fun only. Zero scientific basis.")}</p></div>`;
+    r.querySelector("[data-a=again]").onclick = () => { i = 0; sum = 0; score = {}; show(); };
+    const cp = r.querySelector("[data-a=copy]");
+    cp.onclick = () => {
+      const text = L(`我在 2333 小游戏测出了「${res.code} ${t(res.name)}」：${t(res.desc)} https://yunningtang.github.io/2333game/`, `I got “${res.code} ${t(res.name)}” on 2333 Games: ${t(res.desc)} https://yunningtang.github.io/2333game/`);
+      Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => cp.textContent = L("已复制", "Copied"), () => cp.textContent = L("复制失败，请手动截图", "Copy failed. Take a screenshot instead"));
+    };
+  };
+  r.addEventListener("click", e => {
+    const b = e.target.closest(".qz-opt"); if (!b) return;
+    const v = Q.q[i][1][+b.dataset.k][2];
+    if (typeof v === "number") sum += v; else score[v] = (score[v] || 0) + 1;
+    i++; show();
+  });
+  show();
+}
+
 const GAMES = {
+  vbti(r){ quiz(r, QUIZ.vbti); },
+  slack(r){ quiz(r, QUIZ.slack); },
+  chat(r){ quiz(r, QUIZ.chat); },
+  appliance(r){ quiz(r, QUIZ.appliance); },
+
   muyu(r){
     let n = 0;
     r.innerHTML = `<div class="g-c"><button type="button" class="muyu" aria-label="${L("敲木鱼", "Tap the wooden fish")}"></button><p class="g-msg">${L("本次功德", "Merit this session")} <b class="g-num">0</b></p></div>`;
