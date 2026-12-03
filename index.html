@@ -139,6 +139,62 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .main .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 
+/* 首页货架 */
+.shelves{display:flex;flex-direction:column;gap:30px}
+.shelf>h2{justify-content:space-between;align-items:center;margin-bottom:12px}
+.shelf>h2 a:first-child{color:var(--ink)}
+.shelf>h2 a:first-child:hover{color:var(--green-deep)}
+.shelf>h2 .go{font-weight:400}
+.skel .card{box-shadow:none;background:none;pointer-events:none}
+.skel .th{border-radius:11px;background:linear-gradient(100deg,#e9ece4 40%,#f3f5ef 50%,#e9ece4 60%);background-size:200% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+
+/* 侧栏聚光灯 */
+aside.col{position:sticky;top:76px}
+.spot-card{display:flex;flex-direction:column;width:100%;border:0;background:none;padding:0;text-align:left}
+.spot-card .th{border-radius:12px;aspect-ratio:16/10}
+.spot-card b{margin-top:10px;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.spot-card small{margin-top:4px;font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spot-card:hover b{color:var(--green-deep)}
+.spot{padding-bottom:10px}
+.spot.in .spot-card{animation:spotin .5s ease-out}
+@keyframes spotin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+/* 两侧空白里的小装饰：只在够宽的屏幕上出现 */
+.deco{position:fixed;top:0;bottom:0;width:calc((100vw - 1320px) / 2);pointer-events:none;z-index:0;display:none;overflow:hidden}
+.deco-l{left:0}
+.deco-r{right:0}
+@media (min-width:1500px){.deco{display:block}}
+.d{position:absolute;left:50%;display:block}
+.deco-l .d:nth-of-type(1),.deco-r .d:nth-of-type(1){top:16%;margin-left:-34px}
+.deco-l .d:nth-of-type(2),.deco-r .d:nth-of-type(2){top:29%;margin-left:6px}
+.deco-l .d:nth-of-type(3),.deco-r .d:nth-of-type(3){top:43%;margin-left:-38px}
+.deco-l .d:nth-of-type(4),.deco-r .d:nth-of-type(4){top:56%;margin-left:10px}
+.deco-l .d:nth-of-type(5),.deco-r .d:nth-of-type(5){top:68%;margin-left:-28px}
+.deco-l .d:nth-of-type(6),.deco-r .d:nth-of-type(6){top:8%;margin-left:14px}
+/* 十字键 */
+.d1{width:34px;height:34px;background:linear-gradient(var(--ink),var(--ink)) center/12px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 12px no-repeat;border-radius:3px;animation:bob 5s ease-in-out infinite}
+/* 两个按键 */
+.d2{width:16px;height:16px;border-radius:50%;background:var(--orange);box-shadow:20px -10px 0 var(--green);animation:pulse 2.6s ease-in-out infinite}
+/* 星星 */
+.d3{width:30px;height:30px;background:#ffc93c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spin 9s linear infinite}
+/* 药丸 */
+.d4{width:38px;height:16px;border-radius:999px;background:linear-gradient(90deg,#5b46c9 50%,#fff 50%);box-shadow:inset 0 0 0 2px #5b46c9;animation:tilt 4s ease-in-out infinite}
+/* 圆环 */
+.d5{width:26px;height:26px;border-radius:50%;border:5px solid var(--green);animation:bob 6.5s ease-in-out infinite reverse}
+/* 三角 */
+.d6{width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:24px solid var(--orange);animation:tilt 5.5s ease-in-out infinite reverse}
+.deco-pal{position:absolute;bottom:-14px;left:50%;width:92px;margin-left:-46px;animation:peek 7s ease-in-out infinite}
+.deco-r .deco-pal{bottom:auto;top:96px;width:70px;margin-left:-35px;transform:rotate(14deg);animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(22deg) translateY(-8px)}}
+@keyframes peek{0%,100%{transform:translateY(34px)}45%,60%{transform:translateY(0) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.d,.deco-pal,.skel .th,.spot.in .spot-card{animation:none}}
+.head,.wrap,.foot{position:relative;z-index:1}
+.head{z-index:5}
+
 /* 站长推荐 */
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 .feat-big{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:0;border-radius:18px;box-shadow:var(--shadow);padding:0;overflow:hidden;min-width:0;transition:transform .16s,box-shadow .16s}
@@ -219,7 +275,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 
 /* 首页的分类表：左边大类，右边一排小标签。参考老牌小游戏站，排得密 */
-.cats{margin:20px 0 26px;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);padding:4px 16px}
+.cats{margin:18px 0 26px;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);padding:4px 16px}
 .dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;margin:0;font-size:12.5px;line-height:1.5}
 .dir dt{padding:5px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
 .dir dd{margin:0;display:flex;flex-wrap:wrap;gap:0 2px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:center}
@@ -378,6 +434,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .main{grid-template-columns:minmax(0,1fr) 230px;gap:22px}
 }
 @media (max-width:860px){
+  aside.col{position:static}
   .grid,.main .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .main{grid-template-columns:minmax(0,1fr)}
   .feat{grid-template-columns:minmax(0,1fr)}
@@ -434,6 +491,8 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .feat-big p{font-size:15px}
   .feat .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .feat .grid .nm{font-size:13px}
+  .shelf .grid>:nth-child(n+10){display:none}
+  .shelves{gap:26px}
   .psy{border-radius:22px;padding:22px 16px 18px;margin-left:-6px;margin-right:-6px}
   .psy h2{font-size:32px}
   .psy-sub{font-size:15px}
@@ -489,6 +548,15 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 </head>
 <body>
 
+<div class="deco deco-l" aria-hidden="true">
+  <i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><i class="d d5"></i><i class="d d6"></i>
+  <img class="deco-pal" src="icon.png" alt="">
+</div>
+<div class="deco deco-r" aria-hidden="true">
+  <i class="d d4"></i><i class="d d6"></i><i class="d d1"></i><i class="d d3"></i><i class="d d2"></i><i class="d d5"></i>
+  <img class="deco-pal" src="icon.png" alt="">
+</div>
+
 <header class="head"><div class="wrap">
   <a class="logo" href="#home" aria-label="2333">
     <img class="logo-img" src="logo.png" alt="2333" width="538" height="176">
@@ -515,12 +583,6 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
     </div>
   </div>
 </div></header>
-
-<div class="hero" id="home" data-view="home"><div class="wrap">
-  <h1><span data-en="">收录 </span><b id="total">0</b><span data-en=" fun websites, one click away"> 个好玩的网站</span></h1>
-  <p data-en="Quizzes, browser games, useless sites and vibe-coded oddities made by other people. Tap a card for a preview, then go play.">别人做的趣味测试、网页小游戏、没用的网站和 vibe coding 作品。点开卡片先看预览，再过去玩。</p>
-  <div class="hotwords"><span data-en="Try:">试试搜：</span><span id="hotwords" class="hotlist"></span></div>
-</div></div>
 
 <div class="wrap" data-view="home">
   <nav class="cats" id="catbox" aria-label="Categories">
@@ -598,6 +660,8 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       </div>
     </section>
 
+    <div class="shelves" id="shelves"></div>
+
     <section class="box" id="allbox">
       <h2><span id="alltitle">全部网站</span><small><span data-en="">共 </span><b id="shown">0</b><span data-en=" sites"> 个</span></small><button type="button" class="go" id="clear" data-en="Clear filter" hidden>清除筛选</button></h2>
       <div class="pad grid" id="grid"></div>
@@ -606,6 +670,10 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   </div>
 
   <aside class="col">
+    <section class="box" id="spotbox">
+      <h2><span data-en="Spotlight">聚光灯</span><button type="button" class="go" id="spot-next" data-en="Next">换一个</button></h2>
+      <div class="spot" id="spot"></div>
+    </section>
     <section class="box">
       <h2><span data-en="Random picks">随便逛逛</span><button type="button" class="go" id="shuffle" data-en="Shuffle">换一批</button></h2>
       <ol class="list" id="newest"></ol>
@@ -624,7 +692,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 
 <footer class="foot"><div class="wrap">
   <p data-en="Say no to boring projects. Refuse serious requirements. A little vibing is good for the brain; too much is bad for the body.">抵制无聊项目，拒绝正经需求。适度 vibe 益脑，沉迷 vibe 伤身。</p>
-  <p><span data-en="2333 games · if it runs, it ships · updated ">2333 小游戏 · 能跑就行 · 最近更新 </span><time id="lastdate"></time></p>
+  <p><span data-en="2333 games · if it runs, it ships · ">2333 小游戏 · 能跑就行 · 共收录 </span><b id="total">0</b><span data-en=" sites · updated "> 个 · 最近更新 </span><time id="lastdate"></time></p>
 </div></footer>
 
 <div class="mask" id="mask">
@@ -1049,8 +1117,7 @@ function renderStatic(){
     return items.length ? `<dt><a class="linkbtn" href="${hrefOf("group", g.id)}">${esc(groupName(g))}</a></dt><dd>${items.join("")}</dd>` : "";
   }).join("");
   renderToggle();
-  $("hotwords").innerHTML = L(["测试","猫","画画","多人"], ["quiz","cat","draw","multiplayer"])
-    .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
+
 
   renderRandom();
 }
@@ -1122,6 +1189,40 @@ function renderCat(r){
   return name;
 }
 
+/* 首页的游戏货架：每个大类摆一排，点「更多」进分类页 */
+const SHELVES = [["group","动作"],["group","平台跳跃"],["group","射击"],["group","冒险解谜"],["group","益智"],["group","经营模拟"],["group","放置休闲"],["group","经典街机"],["group","恐怖"],["group","抽象整活"],["group","动物"],["tag","多人"]];
+let loadedAll = false;
+function seeded(seed){ let x = seed % 2147483647 || 7; return () => (x = x * 48271 % 2147483647) / 2147483647; }
+function renderShelves(){
+  const day = Math.floor(Date.now() / 864e5);
+  $("shelves").innerHTML = SHELVES.map(([kind, val], si) => {
+    const g = kind === "group" ? groupOf(val) : null, set = g ? new Set(g.tags) : null;
+    const pool = PROJECTS.filter(p => p.url && p.img && p.bulk && (set ? (p.tags || []).some(t => set.has(t)) : (p.tags || []).includes(val)));
+    const name = g ? groupName(g) : tagName(val), href = hrefOf(kind, val);
+    const head = `<h2><a href="${href}">${esc(name)}</a><a class="go" href="${href}">${L("更多", "More")} ›</a></h2>`;
+    if (!loadedAll || pool.length < 10) return `<section class="box shelf">${head}<div class="grid skel">${'<span class="card"><span class="th"></span><span class="nm">&nbsp;</span></span>'.repeat(10)}</div></section>`;
+    const rnd = seeded(day * 31 + si * 977 + 1), pick = [], seen = new Set();
+    while (pick.length < 10){ const p = pool[Math.floor(rnd() * pool.length)]; if (!seen.has(p.id)){ seen.add(p.id); pick.push(p); } }
+    return `<section class="box shelf">${head}<div class="grid">${pick.map(p => card(p)).join("")}</div></section>`;
+  }).join("");
+}
+
+/* 侧栏的聚光灯：每隔几秒换一个网站 */
+let spotTimer = 0, spotItem = null;
+function renderSpot(next){
+  const pool = PROJECTS.filter(p => p.url && p.img);
+  if (!pool.length) return;
+  if (next || !spotItem || !byId[spotItem.id]) spotItem = pool[Math.floor(Math.random() * pool.length)];
+  const p = spotItem, box = $("spot");
+  box.innerHTML = `<button type="button" class="spot-card" data-open="${esc(p.id)}">${thumb(p, "")}<b>${esc(pname(p))}</b><small>${esc(pdesc(p))}</small></button>`;
+  box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
+}
+function startSpot(){
+  clearInterval(spotTimer);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  spotTimer = setInterval(() => { if (!$("spotbox").matches(":hover") && !$("mask").classList.contains("on") && !document.hidden) renderSpot(true); }, 5000);
+}
+
 /* 我玩过的：只存在这台设备的浏览器里，存不了也不影响页面 */
 const HKEY = "g2333-history";
 function loadHistory(){ try { const h = JSON.parse(localStorage.getItem(HKEY) || "[]"); return Array.isArray(h) ? h.filter(x => typeof x === "string") : []; } catch (e) { return []; } }
@@ -1162,7 +1263,7 @@ function toggleLang(force){
   pop.hidden = !open; $("langbtn").setAttribute("aria-expanded", open);
 }
 
-function renderAll(){ applyStatic(); renderStatic(); renderGrid(); renderHistory(loadHistory()); route(); }
+function renderAll(){ applyStatic(); renderStatic(); renderGrid(); renderShelves(); renderSpot(false); renderHistory(loadHistory()); route(); }
 function setLang(l){
   LANG = l === "en" ? "en" : "zh";
   try { localStorage.setItem(LKEY, LANG); } catch (e) {}
@@ -1694,6 +1795,7 @@ document.addEventListener("click", e => {
   if (t.id === "dlg-close") return closeProject();
   if (t.dataset.lang){ toggleLang(false); return setLang(t.dataset.lang); }
   if (t.id === "shuffle") return renderRandom();
+  if (t.id === "spot-next") return renderSpot(true);
   if (t.dataset.psy !== undefined){ psyTag = t.dataset.psy; return renderPsy(); }
   if (t.id === "nw-random"){ const nw = PROJECTS.filter(p => p.cat === "奶娃专题"); return openProject(nw[Math.floor(Math.random() * nw.length)].id); }
   if (t.id === "nw-prev" || t.id === "nw-next"){ const r = $("naiwa"); r.scrollBy({left: (t.id === "nw-next" ? 1 : -1) * r.clientWidth * 0.8, behavior: "smooth"}); return; }
@@ -1723,6 +1825,7 @@ $("searchform").addEventListener("submit", e => {
 });
 
 renderAll();
+startSpot();
 function fromItch(a){
   const [au, sl, n, d, g, t] = a;
   return {id: "it-" + au + "-" + sl, url: `https://${au}.itch.io/${sl}`, name: n, tags: t, bulk: true, cat: "itch.io 游戏",
@@ -1735,6 +1838,7 @@ const getJSON = f => fetch(f).then(r => r.ok ? r.json() : []).catch(() => []);
 (async () => {
   addAll(await getJSON("sites.json"), fromBulk);
   for (let k = 1; k <= 10; k++) addAll(await getJSON(`itch-${k}.json`), fromItch);
+  loadedAll = true; renderShelves();
 })();
 </script>
 </body>
