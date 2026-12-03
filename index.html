@@ -110,6 +110,31 @@ button{font:inherit;cursor:pointer;color:inherit}
 .feat .grid .ds{display:none}
 .feat .grid .nm{font-size:13px;padding:8px 10px 10px}
 
+/* 心理测试专栏：安静的淡紫色，像一张问卷 */
+.psy{--psy:#5b46c9;--psy-ink:#22194d;--psy-wash:#efecfb;position:relative;background:var(--psy-wash);color:var(--psy-ink);border-radius:28px;padding:28px 28px 22px;overflow:hidden;
+  background-image:linear-gradient(transparent 31px,rgba(91,70,201,.09) 32px);background-size:100% 32px}
+.psy-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.psy-kicker{margin:0 0 8px;font:800 12px/1 var(--display);letter-spacing:3px;color:var(--psy)}
+.psy h2{margin:0;font:800 40px/1.1 var(--display);letter-spacing:-1px;text-wrap:balance}
+.psy-sub{margin:10px 0 0;font-size:14px;max-width:56ch;color:#4a427a}
+.psy-mark{flex:none;width:92px;height:92px;border-radius:50%;background:var(--psy);color:#fff;display:grid;place-items:center;font:800 62px/1 var(--display);transform:rotate(12deg);box-shadow:0 10px 30px rgba(91,70,201,.35)}
+.psy-hot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:20px 0 0;padding:12px 14px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(34,25,77,.06)}
+.psy-hot-tag{flex:none;background:var(--orange);color:#fff;font:800 12px/1 var(--display);padding:5px 9px;border-radius:999px}
+.psy-hot-title{font-weight:700}
+.psy-hot-list{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.psy-hot-list button{border:1px solid #d9d3f5;background:var(--psy-wash);color:var(--psy);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.psy-hot-list button:hover{background:var(--psy);border-color:var(--psy);color:#fff}
+.psy-chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 16px;scrollbar-width:none}
+.psy-chips::-webkit-scrollbar{display:none}
+.psy-chips button{flex:none;border:1px solid #d3ccf2;background:rgba(255,255,255,.7);color:var(--psy-ink);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.psy-chips button:hover{border-color:var(--psy)}
+.psy-chips button[aria-pressed="true"]{background:var(--psy);border-color:var(--psy);color:#fff}
+.psy .th{background:linear-gradient(135deg,#e6e0fb,#cfc5f6)}
+.psy .th b{color:var(--psy)}
+.psy-more{margin:18px 0 0;text-align:center}
+.psy-more .g-btn{background:var(--psy)}
+.psy-more .g-btn:hover{background:var(--psy-ink)}
+
 /* 奶娃专题：全站最吵的一块，故意的 */
 .naiwa{--nw:#ffd62e;--nw-deep:#f2b705;--nw-ink:#2a2100;position:relative;background:var(--nw);color:var(--nw-ink);border-radius:28px;overflow:hidden;
   background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.55) 0 60px,transparent 61px),radial-gradient(circle at 88% 30%,rgba(255,255,255,.35) 0 90px,transparent 91px),radial-gradient(circle at 70% 96%,var(--nw-deep) 0 120px,transparent 121px)}
@@ -344,6 +369,13 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .feat-big p{font-size:15px}
   .feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feat .grid .nm{font-size:14px}
+  .psy{border-radius:22px;padding:22px 16px 18px;margin-left:-6px;margin-right:-6px}
+  .psy h2{font-size:32px}
+  .psy-sub{font-size:15px}
+  .psy-mark{width:64px;height:64px;font-size:44px}
+  .psy-hot-list{margin-left:0}
+  .psy-hot-list button{font-size:14px;padding:6px 14px}
+  .psy-chips button{font-size:14px;padding:8px 16px}
   .naiwa{border-radius:22px;margin-left:-6px;margin-right:-6px}
   .nw-head{grid-template-columns:minmax(0,1fr);padding:22px 20px 0}
   .naiwa h2{font-size:54px}
@@ -420,6 +452,25 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
     <section class="box">
       <h2><span data-en="Webmaster's picks">站长推荐</span></h2>
       <div class="pad feat" id="feat"></div>
+    </section>
+
+    <section class="psy" id="psybox" aria-labelledby="psy-title">
+      <div class="psy-head">
+        <div>
+          <p class="psy-kicker" data-en="Column">专栏</p>
+          <h2 id="psy-title" data-en="Who are you, really?">测一测，你是谁</h2>
+          <p class="psy-sub" data-en="Personality tests, “which one are you” quizzes and the parody tests everyone was posting. For fun and self-reflection; none of this is a diagnosis.">人格测试、「你最像谁」、刷屏过的梗测试，都收在这里。图个乐、照照镜子，不是诊断。</p>
+        </div>
+        <span class="psy-mark" aria-hidden="true">?</span>
+      </div>
+      <div class="psy-hot">
+        <span class="psy-hot-tag" data-en="Trending now">正在刷屏</span>
+        <span class="psy-hot-title" data-en="Which “Hou Hui You Qi” guest are you?">你最像《后会友期》里的谁</span>
+        <span class="psy-hot-list" id="psy-hot"></span>
+      </div>
+      <div class="psy-chips" id="psy-chips" role="group" aria-label="Filter"></div>
+      <div class="grid" id="psy-grid"></div>
+      <p class="psy-more"><button type="button" class="g-btn" id="psy-all" data-cat="心理测试"></button></p>
     </section>
 
     <section class="naiwa" id="naiwabox" aria-labelledby="nw-title">
@@ -506,11 +557,12 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
    收录别人的网站：在下面 EXT 里加一行 X(...)。
    本站自制的小项目在 HOME 里，本体写在 GAMES 里。
    ============================================================ */
-const CATS = ["测试","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制","itch.io 游戏","Vibe Jam 游戏","开源小游戏"];
-const CAT_EN = {"全部":"All","测试":"Quizzes","奶娃专题":"Naiwa Special","小游戏":"Hand-picked Games","多人对战":"Multiplayer Picks","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","本站自制":"Homemade","itch.io 游戏":"itch.io Games","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games"};
+const CATS = ["心理测试","能力挑战","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制","itch.io 游戏","Vibe Jam 游戏","开源小游戏"];
+const CAT_EN = {"全部":"All","心理测试":"Psych Tests","能力挑战":"Skill Challenges","奶娃专题":"Naiwa Special","小游戏":"Hand-picked Games","多人对战":"Multiplayer Picks","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","本站自制":"Homemade","itch.io 游戏":"itch.io Games","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games"};
 /* 大类 → 小标签，参考老牌小游戏站的分类方式。cats 是专区，tags 是标签 */
 const GROUPS = [
-  {id:"精选", en:"Picks", cats:["测试","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"]},
+  {id:"精选", en:"Picks", cats:["心理测试","能力挑战","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"]},
+  {id:"心理测试", en:"Psych Tests", tags:["最像谁","梗测试","人格类型","大五","九型","恋爱关系","黑暗人格","立场","职业","综艺同款","人格","脑力"]},
   {id:"动作", en:"Action", tags:["动作","格斗","平台跳跃","跑酷","砍杀","弹幕","肉鸽","银河城","忍者","横版","潜行"]},
   {id:"射击", en:"Shooter", tags:["射击","第一人称","俯视角","太空","僵尸","坦克","塔防","飞行"]},
   {id:"冒险", en:"Adventure", tags:["冒险","探索","点击解谜","悬疑","奇幻","科幻","海盗","地牢","赛博朋克"]},
@@ -526,7 +578,7 @@ const GROUPS = [
   {id:"多人", en:"Multiplayer", tags:["多人","双人"]},
   {id:"来源", en:"Sources", cats:["itch.io 游戏","Vibe Jam 游戏","开源小游戏"]}
 ];
-const TAG_EN = {"人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button"};
+const TAG_EN = {"最像谁":"Which one are you","梗测试":"Parody tests","人格类型":"Type tests","大五":"Big Five","九型":"Enneagram","恋爱关系":"Love & attachment","黑暗人格":"Dark traits","立场":"Politics & morals","职业":"Career","综艺同款":"TV show","脑力":"Brain power","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button"};
 
 const HOME = [
   /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
@@ -569,20 +621,74 @@ HOME.forEach(p => { p.cat = "本站自制"; p.top = false; });
    ============================================================ */
 const X = (id, cat, url, zh, en, tags, abs, img, top) => ({id, cat, url, name: zh[0], desc: zh[1], en, tags, abs, img: img || "", top: !!top, date: "2026-12-03"});
 const EXT = [
-  /* —— 测试 —— */
+  /* —— 心理测试专栏 —— */
+  X("q-hhyq1","心理测试","https://111lucky.github.io/",["你是《后会友期》里的谁（45 题版）", "综艺《后会友期》的同人测试：45 道生活化小题，凭直觉选，看你最像哪位嘉宾。非官方。"],["Which “Hou Hui You Qi” Guest Are You? (45 questions)", "A fan quiz for the hit Chinese reunion show: 45 everyday questions to match you with a guest. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
+  X("q-hhyq2","心理测试","https://zhangzhang1221.github.io/old-friend-quiz/",["后会友期 · 旧友人格测试", "16 道题测出你是节目里的谁，还附带一份关系分析。非官方二创。"],["Hou Hui You Qi: Old Friend Personality Test", "Sixteen questions to find which guest you are, plus a relationship breakdown. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
+  X("q-hhyq3","心理测试","https://tangzhou30766.github.io/houhuiyouqi-quiz/",["你最像《后会友期》里的谁", "21 道单选题，七个常规人物外加一个隐藏人物。"],["Who Are You Most Like in “Hou Hui You Qi”?", "Twenty-one questions, seven regular results and one hidden one. Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
+  X("q-hhyq4","心理测试","https://hali6779.github.io/houhui-youqi-quiz/",["后会友期 · 你的友情角色", "测测你在一段友情里扮演的是哪位嘉宾的角色。非官方娱乐测试。"],["Hou Hui You Qi: Your Role in a Friendship", "Find out which guest's role you play in a friendship. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],4,""),
+  X("q-hhyq5","心理测试","https://huanbao008.github.io/houhuiyouqi-personality-quiz/",["测一测｜你是《后会友期》里的谁", "30 道生活场景题的版本。"],["Quiz: Which “Hou Hui You Qi” Guest Are You?", "The 30-question version, built on everyday scenarios. Chinese only."],["最像谁", "综艺同款", "中文"],4,""),
+  X("q-hhyq6","心理测试","https://self-explore.github.io/houhuiyouqi-test/",["《后会友期》· 你是里面的谁", "又一个网友做的友情人格测试，手机上做很顺手。"],["“Hou Hui You Qi”: Which One Are You?", "Another fan-made friendship personality quiz, comfortable on a phone. Chinese only."],["最像谁", "综艺同款", "中文"],4,""),
+  X("q-sbti2","心理测试","https://sbti.how/",["SBTI 人格测试（sbti.how）", "另一个 SBTI 复刻站，可以直接看全部人格类型的图鉴。非原作者页面。"],["SBTI Test (sbti.how)", "Another copy of the viral parody test, with a browsable list of every type. Not the original author's page."],["梗测试", "人格类型", "中文"],5,"https://sbti.how/og-image.svg"),
+  X("q-sbti3","心理测试","https://sbti.sbmbti.com/",["SBTI 人格测试（中英双语版）", "有英文版的 SBTI 复刻站。非原作者页面。"],["SBTI Test (bilingual)", "A copy of the parody test that also comes in English. Not the original author's page."],["梗测试", "人格类型", "中文"],5,""),
+  X("q-anime","心理测试","https://aa54c359f30164d67.app.workbuddy.host/",["你的动漫灵魂角色", "40 道情境题，从 10 个维度和 122 位动漫角色比对，找出最像你的那个。"],["Your Anime Soul Character", "Forty scenario questions compared against 122 anime characters across ten traits. Chinese only."],["最像谁", "中文"],4,""),
+  X("q-age","心理测试","https://www.arealme.com/mental-age-test/cn/",["心理年龄测试", "测测你的心理年龄和实际年龄差多少。"],["Mental Age Test", "See how far your mental age is from your real one."],["人格类型", "中文"],3,""),
+  X("q-brain","心理测试","https://www.arealme.com/left-right-brain/cn/",["左右脑倾向测试", "看你更偏逻辑还是更偏直觉。"],["Left Brain / Right Brain Test", "Find out whether you lean logical or intuitive."],["人格类型", "中文"],2,""),
+  X("q-eq","心理测试","https://www.arealme.com/eq/cn/",["EQ 情商画像测试", "做完给你画一张情商的「底色图」。"],["EQ Portrait Test", "Finishes with a picture of your emotional intelligence profile."],["人格类型", "中文"],2,""),
+  X("q-apesk","心理测试","https://www.apesk.com/mbti/dati.asp",["MBTI 职业性格测试（中文老站）", "很多人第一次做 MBTI 就是在这个老网站，页面很有年代感。"],["MBTI Test (classic Chinese site)", "The old-school Chinese site where many people first took an MBTI test. Chinese only."],["人格类型", "职业", "中文", "经典"],2,""),
+  X("q-osp","心理测试","https://openpsychometrics.org/",["Open Psychometrics 开源心理测验", "一大批公开的人格量表，免费、不用注册，结果数据公开给研究用。"],["Open-Source Psychometrics Project", "A large set of public personality scales: free, no signup, with data shared for research."],["合集", "人格类型"],2,""),
+  X("q-char","心理测试","https://openpsychometrics.org/tests/characters/",["统计学版「你最像哪个角色」", "给自己的性格打分，然后和几千个影视动漫角色的数据比对，告诉你最像谁。"],["Statistical “Which Character” Personality Quiz", "Rate your own traits and get matched against crowd-rated data for thousands of fictional characters."],["最像谁"],4,""),
+  X("q-big5a","心理测试","https://openpsychometrics.org/tests/IPIP-BFFM/",["大五人格测试（Open Psychometrics）", "学术界最常用的人格模型，50 道题。"],["Big Five Personality Test (IPIP)", "The personality model researchers actually use, in 50 questions."],["大五", "人格类型"],1,""),
+  X("q-dark","心理测试","https://openpsychometrics.org/tests/SD3/",["黑暗三角人格测试", "测自恋、马基雅维利主义和冷酷这三项的得分。"],["Dark Triad Personality Test", "Scores you on narcissism, Machiavellianism and psychopathy."],["黑暗人格"],4,""),
+  X("q-oejts","心理测试","https://openpsychometrics.org/tests/OEJTS/",["开放版荣格类型测试", "MBTI 的开源替代品，出四个字母。"],["Open Extended Jungian Type Scales", "An open-source alternative to the MBTI. You get four letters."],["人格类型"],2,""),
+  X("q-ennea1","心理测试","https://www.truity.com/test/enneagram-personality-test",["九型人格测试（Truity）", "测你是九型里的哪一型，结果讲得比较细。"],["Enneagram Test (Truity)", "Find your type among the nine, with a detailed write-up."],["九型", "人格类型"],2,"https://www.truity.com/sites/default/files/Truity_Enneagram_Diagram.png"),
+  X("q-big5b","心理测试","https://www.truity.com/test/big-five-personality-test",["大五人格测试（Truity）", "页面更好看的大五测试。"],["Big Five Test (Truity)", "A better-looking Big Five test."],["大五", "人格类型"],1,"https://d31u95r9ywbjex.cloudfront.net/sites/default/files/test_images/test-hero-big5.png"),
+  X("q-holland","心理测试","https://www.truity.com/test/holland-code-career-test",["霍兰德职业兴趣测试", "测你适合哪类工作，出一个三字母代码。"],["Holland Code Career Test", "Suggests the kinds of work that suit you, as a three-letter code."],["职业"],1,"https://d31u95r9ywbjex.cloudfront.net/sites/default/files/test_images/test-hero-career.png"),
+  X("q-ennea2","心理测试","https://www.eclecticenergies.com/enneagram/test",["九型人格测试（Eclectic Energies）", "老牌的免费九型测试，有两种题型可选。"],["Enneagram Tests (Eclectic Energies)", "A long-running free Enneagram test with two question formats."],["九型", "人格类型"],2,""),
+  X("q-ennea3","心理测试","https://enneagramtest.net/",["九型人格快速测试", "几分钟做完的九型测试。"],["Fast Enneagram Test", "An Enneagram test you can finish in minutes."],["九型", "人格类型"],2,""),
+  X("q-big5c","心理测试","https://bigfive-test.com/",["大五人格测试（开源版）", "开源、不用注册，支持很多种语言，包括中文。"],["Big Five Test (open source)", "Open source, no signup, available in many languages."],["大五", "人格类型"],1,"https://bigfive-test.com/en/opengraph-image/og?e9b091d2e38bc88b"),
+  X("q-big5d","心理测试","https://www.outofservice.com/bigfive/",["The Big Five Project", "很早就有的大五测试网站，做完可以和别人比较。"],["The Big Five Project", "One of the earliest online Big Five tests; compare yourself with others afterwards."],["大五", "人格类型", "经典"],1,""),
+  X("q-similar","心理测试","https://similarminds.com/",["SimilarMinds 人格测试合集", "各种人格测试的老站，题型很杂。"],["SimilarMinds", "An old site with a grab bag of personality tests."],["合集", "人格类型"],2,""),
+  X("q-hm","心理测试","https://www.humanmetrics.com/personality/test",["Humanmetrics 荣格类型测试", "英文世界里最老的免费「四个字母」测试之一。"],["Humanmetrics Jung Typology Test", "One of the oldest free four-letter type tests on the English web."],["人格类型", "经典"],1,""),
+  X("q-saki","心理测试","https://sakinorva.net/functions",["Sakinorva 认知功能测试", "MBTI 爱好者圈子里常用的八功能测试，结果是一张很硬核的表。"],["Sakinorva Cognitive Function Test", "The eight-function test popular with typology hobbyists. The result is a very dense table."],["人格类型"],3,""),
+  X("q-pmax","心理测试","https://personalitymax.com/personality-test/",["PersonalityMax 人格测试", "16 型加多元智能的综合测试。"],["PersonalityMax", "A 16-type test combined with multiple intelligences."],["人格类型"],1,"https://personalitymax.com/wp-content/uploads/2018/04/share-home.jpg"),
+  X("q-disc","心理测试","https://www.crystalknows.com/disc-personality-test",["DISC 性格测试", "职场常用的 DISC 四型测试。"],["DISC Personality Test", "The four-style DISC test often used at work."],["人格类型", "职业"],1,"https://pages.crystalknows.com/images/og/crystal-share.jpg"),
+  X("q-difficult","心理测试","https://www.idrlabs.com/difficult-person/test.php",["难相处程度测试", "从七个方面测你有多难相处，曾经在社交平台上很火。"],["Difficult Person Test", "Measures how hard you are to get along with on seven traits. It went viral on social media."],["黑暗人格", "梗测试"],4,"https://www.idrlabs.com/misc_pictures/difficult-person-button.png"),
+  X("q-attach1","心理测试","https://www.idrlabs.com/attachment-style/test.php",["依恋类型测试（IDRlabs）", "测你在亲密关系里是安全型、焦虑型还是回避型。"],["Attachment Style Test (IDRlabs)", "Are you secure, anxious or avoidant in close relationships?"],["恋爱关系"],2,"https://www.idrlabs.com/misc_pictures/attachment-fb.png"),
+  X("q-align","心理测试","https://www.idrlabs.com/moral-alignment/test.php",["阵营测试", "就是桌游里那套：守序善良、混乱中立……测你是哪个阵营。"],["Moral Alignment Test", "The tabletop-game chart: lawful good, chaotic neutral and the rest. Which are you?"],["最像谁", "立场"],4,"https://www.idrlabs.com/misc_pictures/moral-alignment-button.png"),
+  X("q-dark2","心理测试","https://www.idrlabs.com/dark-triad/test.php",["黑暗三角测试（IDRlabs）", "另一个版本的黑暗三角，结果有图。"],["Dark Triad Test (IDRlabs)", "Another take on the dark triad, with a chart."],["黑暗人格"],4,"https://www.idrlabs.com/misc_pictures/dark-triad-mask-button.png"),
+  X("q-8v2","心理测试","https://www.idrlabs.com/8-values-political/test.php",["八价值观政治测试（IDRlabs）", "从四条轴上测你的政治倾向。"],["8 Values Political Test (IDRlabs)", "Places your politics on four axes."],["立场"],2,"https://www.idrlabs.com/misc_pictures/8values-button.png?1"),
+  X("q-8v","心理测试","https://8values.github.io/",["8values 政治价值观测试", "开源的政治倾向测试，四条轴八种价值。"],["8values", "An open-source political quiz with four axes and eight values."],["立场"],2,""),
+  X("q-9a","心理测试","https://9axes.github.io/",["9Axes 九轴政治测试", "比 8values 更细，九条轴。"],["9Axes", "A finer-grained political quiz with nine axes."],["立场"],2,""),
+  X("q-iat","心理测试","https://implicit.harvard.edu/implicit/takeatest.html",["内隐联想测试（哈佛）", "靠反应速度测你自己都没意识到的偏好，是真实的研究项目。"],["Implicit Association Test (Project Implicit)", "Uses reaction times to probe preferences you may not be aware of. A real research project."],["立场"],2,""),
+  X("q-love","心理测试","https://5lovelanguages.com/quizzes/love-language",["爱的五种语言测试", "测你最吃哪一种表达爱的方式。官方版。"],["The Love Language Quiz", "Which way of showing love lands best with you? The official quiz."],["恋爱关系"],1,""),
+  X("q-attach2","心理测试","https://www.attachmentproject.com/attachment-style-quiz/",["依恋类型测试（Attachment Project）", "专门做依恋理论的网站出的测试。"],["Attachment Style Quiz (Attachment Project)", "From a site dedicated to attachment theory."],["恋爱关系"],2,"https://www.attachmentproject.com/wp-content/uploads/2021/02/Website-Hero-Attachment-Quiz.jpg"),
+  X("q-gottman","心理测试","https://www.gottman.com/how-well-do-you-know-your-partner/",["你有多了解你的伴侣", "婚姻研究机构出的小测验。"],["How Well Do You Know Your Partner?", "A short quiz from a well-known relationship research institute."],["恋爱关系"],1,"https://www.gottman.com/wp-content/uploads/2019/01/How-Well-Do-You-Know-Your-Partner-Quiz-HI.jpg"),
+  X("q-clear","心理测试","https://www.clearerthinking.org/tools",["ClearerThinking 小工具", "一堆帮你认识自己和做决定的互动小测验。"],["ClearerThinking Tools", "A set of interactive quizzes for understanding yourself and deciding better."],["合集"],2,""),
+  X("q-all","心理测试","https://www.allthetests.com/",["AllTheTests 测试大全", "网友自己出题的测试站，什么主题都有。"],["AllTheTests", "User-made quizzes on every topic imaginable."],["合集"],3,""),
+  X("q-goto","心理测试","https://www.gotoquiz.com/",["GoToQuiz", "可以自己出题，也可以做别人出的几千个测试。"],["GoToQuiz", "Make your own quiz, or take thousands made by others."],["合集"],3,""),
+  X("q-quizly","心理测试","https://quizly.co/",["Quizly 趣味测验", "趣味测验和「你是哪种××」类测试的合集。"],["Quizly", "Fun quizzes, trivia and “which one are you” tests."],["合集", "最像谁"],3,""),
+  X("q-queen","心理测试","https://www.queendom.com/tests/index.htm",["Queendom 测试合集", "人格、智力、职业、恋爱，分门别类的测试老站。"],["Queendom", "An old site of tests sorted into personality, IQ, career and love."],["合集"],2,"https://www.queendom.com/images/sharedImage/qucomtests.jpg"),
+  X("q-123","心理测试","https://www.123test.com/",["123test", "免费的智力、人格和职业测试。"],["123test", "Free IQ, personality and career tests."],["合集", "职业"],1,"https://www.123test.com/content/social/123test-com.jpg"),
+
+  /* —— 能力挑战 —— */
+  X("s-vocab","能力挑战","https://testyourvocab.com/",["英语词汇量测试", "勾一勾认识的单词，估算你的英语词汇量。"],["Test Your Vocab", "Tick the words you know to estimate your English vocabulary size."],["脑力", "经典"],1,""),
+  X("s-mensa1","能力挑战","https://test.mensa.no/",["门萨挪威 IQ 测试", "35 道图形推理题，限时 25 分钟。"],["Mensa Norway IQ Test", "Thirty-five pattern puzzles in 25 minutes."],["脑力", "烧脑"],2,""),
+  X("s-mensa2","能力挑战","https://www.mensa.org/mensa-iq-challenge/",["门萨 IQ 挑战", "门萨国际官网的体验版题目。"],["Mensa IQ Challenge", "A taster set of puzzles from Mensa International."],["脑力", "烧脑"],2,""),
+
+  /* —— 之前收的测试 —— */
   X("quickdraw","小游戏","https://quickdraw.withgoogle.com/",["Quick, Draw! 你画我猜 AI 版","20 秒内画出指定的东西，让 AI 猜你画的是什么。"],["Quick, Draw!","Doodle the prompt in 20 seconds while an AI tries to guess it."],["画画","AI","经典"],3,"https://quickdraw.withgoogle.com/static/shareimg.png",true),
-  X("sbti","测试","https://getsbti.org/",["SBTI 人格测试（非官方站）","2026 年爆火的恶搞版人格测试，测出来的都是自嘲标签。这是第三方复刻站，不是原作者的页面。"],["SBTI Personality Test (unofficial)","The parody personality test that went viral in China in 2026. This is a third-party copy, not the original author's page."],["人格","中文"],5,"https://getsbti.org/preview.png",true),
-  X("16p","测试","https://www.16personalities.com/free-personality-test",["16 型人格测试","最常见的那个 MBTI 风格测试，做完得到四个字母。"],["16Personalities","The best-known MBTI-style test. You finish with four letters."],["人格","经典"],1,"https://www.16personalities.com/static/images/og/1200x630-homepage.png"),
-  X("humanbench","测试","https://humanbenchmark.com/",["Human Benchmark","测反应速度、数字记忆、打字、瞄准，和全世界的人比。"],["Human Benchmark","Test your reaction time, number memory, typing and aim against everyone else."],["手速","烧脑"],2),
-  X("cantunsee","测试","https://cantunsee.space/",["Can't Unsee 设计眼力测试","两张界面截图，选出设计得更对的那张，越往后越难分。"],["Can't Unsee","Two UI screenshots; pick the one that is designed correctly. It gets subtle fast."],["眼力","设计"],3,"https://cantunsee.space/og-image.png"),
-  X("colorgame","测试","https://color.method.ac/",["Color 色感测试","在色轮上找出和目标一样的颜色，测你的色感有多准。"],["Color","Match the target color on a wheel to see how good your color sense is."],["眼力","设计"],2,"https://color.method.ac/ogimage.png"),
-  X("kerntype","测试","https://type.method.ac/",["Kern Type 字距游戏","拖动字母调整间距，看你和专业排版师差多少。"],["Kern Type","Drag letters to space them, then compare with a typographer's answer."],["眼力","设计"],3,"https://type.method.ac/ogimage.png"),
-  X("monkeytype","测试","https://monkeytype.com/",["Monkeytype 打字测试","极简的打字速度测试，测完会上瘾想再来一次。"],["Monkeytype","A minimal typing speed test. One round is never enough."],["手速"],1,"https://monkeytype.com/images/mtsocial.png"),
-  X("compass","测试","https://www.politicalcompass.org/test",["政治坐标测试","一串立场题做完，把你放到一张二维坐标图上。"],["The Political Compass","Answer a series of statements and get placed on a two-axis chart."],["人格","经典"],2),
-  X("idrlabs","测试","https://www.idrlabs.com/tests.php",["IDRlabs 测试大全","上百个测试的合集，从正经的人格量表到很奇怪的主题都有。"],["IDRlabs Tests","A collection of well over a hundred tests, from standard personality scales to very odd topics."],["人格","合集"],4,"https://www.idrlabs.com/static/i/logo-fb.jpg"),
-  X("arealme","测试","https://www.arealme.com/",["A Real Me 趣味测试","一大堆趣味测试的合集，有中文版。"],["A Real Me","A big collection of fun self-tests, available in many languages."],["人格","合集","中文"],3),
-  X("trolley","测试","https://neal.fun/absurd-trolley-problems/",["荒诞电车难题","电车难题，但每一关都比上一关更离谱，做完能看到别人怎么选。"],["Absurd Trolley Problems","Trolley problems that get more ridiculous each level, with stats on what others chose."],["烧脑","没用"],5),
-  X("circle","测试","https://neal.fun/perfect-circle/",["画一个完美的圆","徒手画圆，网站给你打分。比想象中难。"],["Draw a Perfect Circle","Draw a circle freehand and get scored. Harder than it sounds."],["手速","画画"],4),
+  X("sbti","心理测试","https://getsbti.org/",["SBTI 人格测试（非官方站）","2026 年爆火的恶搞版人格测试，测出来的都是自嘲标签。这是第三方复刻站，不是原作者的页面。"],["SBTI Personality Test (unofficial)","The parody personality test that went viral in China in 2026. This is a third-party copy, not the original author's page."],["梗测试","人格类型","中文"],5,"https://getsbti.org/preview.png",true),
+  X("16p","心理测试","https://www.16personalities.com/free-personality-test",["16 型人格测试","最常见的那个 MBTI 风格测试，做完得到四个字母。"],["16Personalities","The best-known MBTI-style test. You finish with four letters."],["人格类型","经典"],1,"https://www.16personalities.com/static/images/og/1200x630-homepage.png"),
+  X("humanbench","能力挑战","https://humanbenchmark.com/",["Human Benchmark","测反应速度、数字记忆、打字、瞄准，和全世界的人比。"],["Human Benchmark","Test your reaction time, number memory, typing and aim against everyone else."],["手速","烧脑"],2),
+  X("cantunsee","能力挑战","https://cantunsee.space/",["Can't Unsee 设计眼力测试","两张界面截图，选出设计得更对的那张，越往后越难分。"],["Can't Unsee","Two UI screenshots; pick the one that is designed correctly. It gets subtle fast."],["眼力","设计"],3,"https://cantunsee.space/og-image.png"),
+  X("colorgame","能力挑战","https://color.method.ac/",["Color 色感测试","在色轮上找出和目标一样的颜色，测你的色感有多准。"],["Color","Match the target color on a wheel to see how good your color sense is."],["眼力","设计"],2,"https://color.method.ac/ogimage.png"),
+  X("kerntype","能力挑战","https://type.method.ac/",["Kern Type 字距游戏","拖动字母调整间距，看你和专业排版师差多少。"],["Kern Type","Drag letters to space them, then compare with a typographer's answer."],["眼力","设计"],3,"https://type.method.ac/ogimage.png"),
+  X("monkeytype","能力挑战","https://monkeytype.com/",["Monkeytype 打字测试","极简的打字速度测试，测完会上瘾想再来一次。"],["Monkeytype","A minimal typing speed test. One round is never enough."],["手速"],1,"https://monkeytype.com/images/mtsocial.png"),
+  X("compass","心理测试","https://www.politicalcompass.org/test",["政治坐标测试","一串立场题做完，把你放到一张二维坐标图上。"],["The Political Compass","Answer a series of statements and get placed on a two-axis chart."],["立场","经典"],2),
+  X("idrlabs","心理测试","https://www.idrlabs.com/tests.php",["IDRlabs 测试大全","上百个测试的合集，从正经的人格量表到很奇怪的主题都有。"],["IDRlabs Tests","A collection of well over a hundred tests, from standard personality scales to very odd topics."],["合集","人格类型"],4,"https://www.idrlabs.com/static/i/logo-fb.jpg"),
+  X("arealme","心理测试","https://www.arealme.com/",["A Real Me 趣味测试","一大堆趣味测试的合集，有中文版。"],["A Real Me","A big collection of fun self-tests, available in many languages."],["合集","中文"],3),
+  X("trolley","心理测试","https://neal.fun/absurd-trolley-problems/",["荒诞电车难题","电车难题，但每一关都比上一关更离谱，做完能看到别人怎么选。"],["Absurd Trolley Problems","Trolley problems that get more ridiculous each level, with stats on what others chose."],["烧脑","没用"],5),
+  X("circle","能力挑战","https://neal.fun/perfect-circle/",["画一个完美的圆","徒手画圆，网站给你打分。比想象中难。"],["Draw a Perfect Circle","Draw a circle freehand and get scored. Harder than it sounds."],["手速","画画"],4),
 
 
   /* —— 奶娃专题：网友做的奶娃（大笑奶龙梗）同人小游戏，和奶龙官方无关 —— */
@@ -710,6 +816,14 @@ const EXT = [
 
 /* 作者信息：只填了有把握的，没填的在预览里只显示网址 */
 const BY = {
+  "q-hhyq1":"111lucky（GitHub）", "q-hhyq2":"zhangzhang1221（GitHub）", "q-hhyq3":"Tangzhou30766（GitHub）", "q-hhyq4":"hali6779（GitHub）", "q-hhyq5":"huanbao008（GitHub）", "q-hhyq6":"self-explore（GitHub）",
+  "q-sbti2":"第三方复刻；原作者是 B 站 UP 主「蛆肉儿串儿」", "q-sbti3":"第三方复刻；原作者是 B 站 UP 主「蛆肉儿串儿」",
+  "q-age":"A Real Me", "q-brain":"A Real Me", "q-eq":"A Real Me", arealme:"A Real Me", "q-apesk":"才储 APESK",
+  "q-osp":"Open-Source Psychometrics Project", "q-char":"Open-Source Psychometrics Project", "q-big5a":"Open-Source Psychometrics Project", "q-dark":"Open-Source Psychometrics Project", "q-oejts":"Open-Source Psychometrics Project",
+  "q-ennea1":"Truity", "q-big5b":"Truity", "q-holland":"Truity", "q-ennea2":"Eclectic Energies", "q-similar":"SimilarMinds", "q-hm":"Humanmetrics", "q-saki":"Sakinorva", "q-pmax":"PersonalityMax", "q-disc":"Crystal",
+  "q-difficult":"IDRlabs", "q-attach1":"IDRlabs", "q-align":"IDRlabs", "q-dark2":"IDRlabs", "q-8v2":"IDRlabs", idrlabs:"IDRlabs", "q-8v":"8values（开源）", "q-9a":"9Axes（开源）",
+  "q-iat":"Project Implicit", "q-love":"The 5 Love Languages", "q-attach2":"The Attachment Project", "q-gottman":"The Gottman Institute", "q-clear":"ClearerThinking",
+  "q-queen":"Queendom", "q-123":"123test", "s-mensa1":"Mensa Norway", "s-mensa2":"Mensa International", humanbench:"Human Benchmark", compass:"The Political Compass",
   quickdraw:"Google", autodraw:"Google", musiclab:"Google", "16p":"NERIS Analytics", monkeytype:"Miodec", colorgame:"Method of Action", kerntype:"Method of Action",
   trolley:"Neal Agarwal", circle:"Neal Agarwal", infinitecraft:"Neal Agarwal", password:"Neal Agarwal", stimclicker:"Neal Agarwal", spend:"Neal Agarwal", deepsea:"Neal Agarwal",
   "100b":"神户小德", liferestart:"神户小德", play2048:"Gabriele Cirulli", wordle:"Josh Wardle / The New York Times", townscaper:"Oskar Stålberg", sandspiel:"Max Bittker", orbfarm:"Max Bittker",
@@ -725,7 +839,7 @@ const NW_IMG = {"nw-naiwa-kuaipao":"https://game.0z.hk/covers/4.png","nw-naiwa-x
 EXT.forEach(p => { if (NW_IMG[p.id]) p.img = NW_IMG[p.id]; });
 
 /* 没有分享图的网站，用站长截的图（放在 thumbs/ 里） */
-const SHOTS = ["arealme", "bullshit", "compass", "geofs", "hey", "koalas", "liferestart", "murmur", "nandgame", "nbnhhsh", "paperclips", "sand", "sandspiel", "slop", "tonematrix", "townscaper", "wikigame"];
+const SHOTS = ["arealme", "bullshit", "compass", "geofs", "hey", "koalas", "liferestart", "murmur", "nandgame", "nbnhhsh", "paperclips", "sand", "sandspiel", "slop", "tonematrix", "townscaper", "wikigame", "q-8v", "q-9a", "q-age", "q-all", "q-apesk", "q-big5a", "q-big5d", "q-brain", "q-char", "q-clear", "q-dark", "q-ennea2", "q-ennea3", "q-eq", "q-goto", "q-hm", "q-iat", "q-love", "q-oejts", "q-osp", "q-quizly", "q-saki", "q-sbti3", "q-similar", "s-mensa1", "s-mensa2", "s-vocab"];
 EXT.forEach(p => { if (!p.img && SHOTS.includes(p.id)) p.img = "thumbs/" + p.id + ".jpg"; });
 
 const PROJECTS = [...EXT, ...HOME];
@@ -807,6 +921,7 @@ function renderStatic(){
       `<div class="grid">${rest.map(p => card(p)).join("")}</div>`;
   }
 
+  renderPsy();
   const nw = PROJECTS.filter(p => p.cat === "奶娃专题").sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
   $("naiwa").innerHTML = nw.map((p, i) => `<button type="button" class="nw-card" data-open="${esc(p.id)}" title="${esc(pdesc(p))}">${thumb(p, "")}<span class="nw-no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(pname(p))}</span></button>`).join("");
   $("nw-all").textContent = L(`查看全部 ${nw.length} 个`, `See all ${nw.length}`);
@@ -836,6 +951,18 @@ function renderRandom(){
   const all = PROJECTS.filter(p => p.url), pool = [];
   while (pool.length < Math.min(10, all.length)){ const p = all[Math.floor(Math.random() * all.length)]; if (!pool.includes(p)) pool.push(p); }
   $("newest").innerHTML = pool.map(p => `<li>${link(p, "linkbtn", esc(pname(p)))}<span class="stars">${esc(catName(p.cat))}</span></li>`).join("");
+}
+
+let psyTag = "";
+function renderPsy(){
+  const all = PROJECTS.filter(p => p.cat === "心理测试");
+  const chips = ["", "最像谁", "梗测试", "人格类型", "九型", "大五", "恋爱关系", "黑暗人格", "立场", "职业", "合集"];
+  $("psy-chips").innerHTML = chips.map(t => `<button type="button" data-psy="${esc(t)}" aria-pressed="${t === psyTag}">${t ? esc(tagName(t)) : L("全部", "All")}</button>`).join("");
+  const hot = all.filter(p => (p.tags || []).includes("综艺同款"));
+  $("psy-hot").innerHTML = hot.map((p, i) => `<button type="button" data-open="${esc(p.id)}" title="${esc(pname(p))}">${L("版本", "Version")} ${i + 1}</button>`).join("");
+  const list = all.filter(p => !psyTag || (p.tags || []).includes(psyTag)).sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0) || b.abs - a.abs);
+  $("psy-grid").innerHTML = list.slice(0, 8).map(p => card(p)).join("");
+  $("psy-all").textContent = L(`查看全部 ${all.length} 个测试`, `See all ${all.length} tests`);
 }
 
 function renderSub(){
@@ -1423,6 +1550,7 @@ document.addEventListener("click", e => {
   if (t.id === "dlg-close") return closeProject();
   if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.id === "shuffle") return renderRandom();
+  if (t.dataset.psy !== undefined){ psyTag = t.dataset.psy; return renderPsy(); }
   if (t.id === "nw-random"){ const nw = PROJECTS.filter(p => p.cat === "奶娃专题"); return openProject(nw[Math.floor(Math.random() * nw.length)].id); }
   if (t.id === "nw-prev" || t.id === "nw-next"){ const r = $("naiwa"); r.scrollBy({left: (t.id === "nw-next" ? 1 : -1) * r.clientWidth * 0.8, behavior: "smooth"}); return; }
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
