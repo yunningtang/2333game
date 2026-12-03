@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer}
   background:repeating-linear-gradient(135deg,hsl(var(--h) 68% 54%) 0 9px,hsl(var(--h) 68% 48%) 9px 18px)}
 .th b{position:absolute;inset:0;display:grid;place-items:center;font:400 34px/1 var(--display);color:#fff;
   text-shadow:2px 2px 0 hsl(var(--h) 60% 28%)}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 .th .flag{position:absolute;left:0;top:0;background:var(--orange);color:#fff;font-size:11px;line-height:1;padding:3px 5px;border-radius:0 0 3px 0}
 
 /* 项目格子 */
@@ -305,7 +305,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 <div class="topbar"><div class="wrap">
   <span data-en="Press Ctrl+D to bookmark, so you can slack off here again tomorrow">按 Ctrl+D 收藏本站，下次摸鱼不迷路</span>
   <span class="topright">
-    <span><span data-en="Projects listed: ">本站共收录小项目 </span><b id="total">0</b><span data-en=", latest added "> 款，最近上架 </span><time id="lastdate"></time></span>
+    <span><span data-en="Sites listed: ">本站共收录 </span><b id="total">0</b><span data-en=", updated "> 个，最近更新 </span><time id="lastdate"></time></span>
     <span class="lang" role="group" aria-label="Language / 语言">
       <button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button>
     </span>
@@ -332,7 +332,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 <div class="wrap main">
   <div class="col">
     <section class="box">
-      <h2><span data-en="Webmaster's picks">站长推荐</span><small data-en="The ones the webmaster finds most absurd">站长本人觉得最抽象的几个</small></h2>
+      <h2><span data-en="Webmaster's picks">站长推荐</span><small data-en="Click any card to open the site">点一下直接打开对方网站</small></h2>
       <div class="pad feat" id="feat"></div>
     </section>
 
@@ -342,7 +342,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
     </section>
 
     <section class="box" id="allbox">
-      <h2><span data-en="All projects">项目大全</span><small><span data-en="Showing ">当前显示 </span><b id="shown">0</b><span data-en=""> 款</span></small></h2>
+      <h2><span data-en="All sites">网站大全</span><small><span data-en="Showing ">当前显示 </span><b id="shown">0</b><span data-en=""> 款</span></small></h2>
       <div class="tabs" id="tabs"></div>
       <div class="pad grid" id="grid"></div>
     </section>
@@ -355,7 +355,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 
   <aside class="col">
     <section class="box">
-      <h2><span data-en="Newest">最新上架</span></h2>
+      <h2><span data-en="Random picks">随便逛逛</span><button type="button" class="go" id="shuffle" data-en="Shuffle">换一批</button></h2>
       <ol class="list" id="newest"></ol>
     </section>
     <section class="box">
@@ -365,8 +365,9 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
     <section class="box">
       <h2><span data-en="Notice board">本站公告</span></h2>
       <div class="pad note">
-        <p data-en="The 28 projects without a “Link” tag open and play right here. They are the webmaster's <b>samples</b> until the real ones move in. The quizzes are original and for fun only.">不带「外链」角标的 28 个项目点开就能直接玩，都是站长的<b>示例</b>，等真项目换上来。测试题是原创的，纯属娱乐。</p>
-        <p data-en="Anything tagged “Link” is someone else's work. Clicking it takes you to the original post or page; it can't be played on this site.">带「外链」角标的是别人的作品，点一下会跳到原帖或原页面，没法在站内玩。</p>
+        <p data-en="This is a directory of fun websites made by other people. Clicking a card opens that site in a new tab; this site only links to them.">这里收录的是别人做的好玩网站。点一下卡片会在新标签页打开对方的网站，本站只是指路。</p>
+        <p data-en="Cards tagged “Homemade” are the webmaster's own small toys and open right here.">带「自制」角标的是站长自己写的小玩意，点开直接在本站玩。</p>
+        <p data-en="Found a dead link, or know a site that belongs here? Tell the webmaster.">发现链接挂了，或者有想推荐的网站，告诉站长。</p>
       </div>
     </section>
   </aside>
@@ -387,25 +388,15 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 
 <script>
 /* ============================================================
-   在这里加你的项目。每个项目一行：
-   id    英文短名，不能重复
-   name  中文名          en  [英文名, 英文简介]
-   cat   分类，必须是下面 CATS 里的一个
-   desc  一句话简介
-   url   外部链接。填了就是"外链"项目，点一下跳走；自己的项目留空，在下面 GAMES 里写本体
-   tags  标签（英文写在 TAG_EN 里）
-   date  上架日期
-   abs   抽象指数 1~5
-   top   true 表示放进"站长推荐"（第一个 top 会是大图）
-   img   可选，封面图地址
-   by / byEn    可选，作者或出处（别人的项目一定要写）
-   cta / ctaEn  可选，外链按钮上的字
+   2333 小游戏：一个收录好玩网站的导航站。
+   收录别人的网站：在下面 EXT 里加一行 X(...)。
+   本站自制的小项目在 HOME 里，本体写在 GAMES 里。
    ============================================================ */
-const CATS = ["测试","小游戏","小工具","整活","生成器","AI 玩具","半成品","网友精选"];
-const CAT_EN = {"全部":"All","测试":"Quizzes","小游戏":"Games","小工具":"Tools","整活":"Silly","生成器":"Generators","AI 玩具":"“AI” Toys","半成品":"Unfinished","网友精选":"Community Picks"};
-const TAG_EN = {"人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","推特":"From X","游戏":"Game","投票":"Voting","讽刺":"Satire","合集":"Collection","没用":"Useless"};
+const CATS = ["测试","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"];
+const CAT_EN = {"全部":"All","测试":"Quizzes","小游戏":"Games","多人对战":"Multiplayer","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","本站自制":"Homemade"};
+const TAG_EN = {"人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese"};
 
-const PROJECTS = [
+const HOME = [
   /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
   {id:"vbti",     name:"VBTI 氛围编程人格测试", cat:"测试", desc:"8 道题，测出你是哪种 vibe coder。纯属娱乐，没有任何科学依据。", en:["VBTI: Vibe Coder Personality Test","Eight questions to find out what kind of vibe coder you are. For fun only, zero science."], url:"", tags:["人格","扎心"], date:"2026-12-03", abs:5, top:true},
   {id:"slack",    name:"摸鱼段位鉴定",    cat:"测试", desc:"6 道题，鉴定你的摸鱼水平到了哪个段位。", en:["Slacking Rank Exam","Six questions to certify how advanced your slacking is."], url:"", tags:["摸鱼","上班"], date:"2026-12-03", abs:4},
@@ -435,18 +426,110 @@ const PROJECTS = [
   {id:"argue",    name:"杠精陪练",        cat:"AI 玩具", desc:"你说什么它都反驳，用来练习吵架。", en:["Contrarian Sparring","It disagrees with everything you say. Good practice."], url:"", tags:["AI","扎心"], date:"2026-10-06", abs:4},
   {id:"loading",  name:"永恒进度条",      cat:"整活",   desc:"一个永远停在 99% 的进度条。", en:["Eternal Progress Bar","A progress bar forever stuck at 99%."], url:"", tags:["解压","扎心"], date:"2026-10-03", abs:5},
   {id:"weather",  name:"心情天气预报",    cat:"半成品", desc:"本来想做天气，后来变成了随机显示一个心情。", en:["Mood Forecast","Was meant to be a weather app. Shows a random mood instead."], url:"", tags:["治愈","没写完"], date:"2026-09-30", abs:3},
-  {id:"color",    name:"随机配色盘",      cat:"小工具", desc:"点一下出五个颜色，好不好看全凭运气。", en:["Random Palette","Five colors per click. Whether they look good is pure luck."], url:"", tags:["设计"], date:"2026-09-27", abs:1},
-
-  /* —— 网友精选：别人的项目，不是站长写的，链接指向原帖或原页面 —— */
-  {id:"capybara", name:"水豚送外卖",       cat:"网友精选", desc:"一个人花 14 天做的水豚送外卖游戏，作者之前没做过游戏。", en:["Capybara Delivery","A capybara food-delivery game one person made in 14 days with no game dev background."], url:"https://x.com/realBigBrainAI/status/2060360634882220138", tags:["推特","游戏"], date:"2026-12-03", abs:4, by:"X 上 @realBigBrainAI 转发介绍", byEn:"shared by @realBigBrainAI on X"},
-  {id:"debloat",  name:"周末项目 debloat", cat:"网友精选", desc:"作者说 100% vibe coding 的周末项目，冲上了 Hacker News，评论区却说 AI 做不出这么干净的站。", en:["Weekend project: debloat","Its author says it is 100% vibe coded. It hit Hacker News, where commenters insisted AI could never make a site this clean."], url:"https://x.com/ryanvogel/status/2091857880441921823", tags:["推特"], date:"2026-12-03", abs:3, by:"X 上 @ryanvogel", byEn:"@ryanvogel on X"},
-  {id:"hive",     name:"3D 蜂巢 Hive",     cat:"网友精选", desc:"vibe-codevember 活动第 28 天的作品，用 Three.js 做的 3D 蜂巢。", en:["Hive (3D)","Day 28 of vibe-codevember: a 3D hive made with Three.js."], url:"https://agihunt.info/p/1a2239b0c1344672d6f7583f758", tags:["推特","3D"], date:"2026-12-03", abs:3, by:"thespite", byEn:"thespite"},
-  {id:"vibeornot",name:"Vibe or Not",      cat:"网友精选", desc:"给你看一个网站，让你投票它是不是 vibe coding 出来的。", en:["Vibe or Not","Shows you a website and asks you to vote: vibe coded or not?"], url:"https://www.producthunt.com/products/vibe-or-not", tags:["投票"], date:"2026-12-03", abs:4, by:"Product Hunt 上的项目", byEn:"listed on Product Hunt"},
-  {id:"vibecoded",name:"Vibe Coded 放置游戏", cat:"网友精选", desc:"从一个闪烁的光标开始养出一款 AI 游戏，同时抵挡一波波说 AI 做不了游戏的网友。", en:["Vibe Coded (idle game)","Grow an AI-made game from a blinking cursor while holding off waves of people who say AI can't make games."], url:"https://benskigomez.itch.io/vibe-coded", tags:["游戏","讽刺"], date:"2026-12-03", abs:5, by:"benskigomez（itch.io）", byEn:"benskigomez on itch.io"},
-  {id:"slop",     name:"单文件 Slop 合集", cat:"网友精选", desc:"一堆塞进单个 HTML 文件里的小应用和小游戏，仓库名就叫 Slop。", en:["Single-File Slop","A pile of small apps and games, each packed into one HTML file. The repo is literally named Slop."], url:"https://resonant-vibes.itch.io/single-html-file-apps-and-games", tags:["合集"], date:"2026-12-03", abs:4, by:"resonant-vibes（itch.io）", byEn:"resonant-vibes on itch.io"},
-  {id:"donotgo",  name:"Do Not Go In There", cat:"网友精选", desc:"不会写代码的人在黑客松上做的应用，比赛题目就是做一个又蠢又没用的东西。", en:["Do Not Go In There","Built at a hackathon by someone who can't code. The brief was to make something silly and useless."], url:"https://stackoverflow.blog/2026/01/02/a-new-worst-coder-has-entered-the-chat-vibe-coding-without-code-knowledge/", tags:["没用"], date:"2026-12-03", abs:5, by:"Stack Overflow 博客作者", byEn:"a Stack Overflow blog author"},
-  {id:"demumu",   name:"死了么",           cat:"网友精选", desc:"给独居的人每天签到用，连续 48 小时没签到就自动发邮件给紧急联系人。", en:["“Are You Dead?”","A daily check-in app for people who live alone. Miss 48 hours and it emails your emergency contact."], url:"https://news.qq.com/rain/a/20260215A05EEP00", tags:["App"], date:"2026-12-03", abs:5, by:"三人小团队，后来改名 demumu", byEn:"a three-person team; later renamed demumu"}
+  {id:"color",    name:"随机配色盘",      cat:"小工具", desc:"点一下出五个颜色，好不好看全凭运气。", en:["Random Palette","Five colors per click. Whether they look good is pure luck."], url:"", tags:["设计"], date:"2026-09-27", abs:1}
 ];
+HOME.forEach(p => { p.cat = "本站自制"; p.top = false; });
+
+/* ============================================================
+   收录的网站。每个一行：
+   X(短名, 分类, 网址, [中文名, 中文简介], [英文名, 英文简介], [标签], 抽象指数1~5, 封面图地址, 是否站长推荐)
+   封面图填对方网站的分享图地址；留空或加载失败就显示彩色字块。
+   ============================================================ */
+const X = (id, cat, url, zh, en, tags, abs, img, top) => ({id, cat, url, name: zh[0], desc: zh[1], en, tags, abs, img: img || "", top: !!top, date: "2026-12-03"});
+const EXT = [
+  /* —— 测试 —— */
+  X("quickdraw","小游戏","https://quickdraw.withgoogle.com/",["Quick, Draw! 你画我猜 AI 版","20 秒内画出指定的东西，让 AI 猜你画的是什么。"],["Quick, Draw!","Doodle the prompt in 20 seconds while an AI tries to guess it."],["画画","AI","经典"],3,"https://quickdraw.withgoogle.com/static/shareimg.png",true),
+  X("sbti","测试","https://getsbti.org/",["SBTI 人格测试（非官方站）","2026 年爆火的恶搞版人格测试，测出来的都是自嘲标签。这是第三方复刻站，不是原作者的页面。"],["SBTI Personality Test (unofficial)","The parody personality test that went viral in China in 2026. This is a third-party copy, not the original author's page."],["人格","中文"],5,"https://getsbti.org/preview.png",true),
+  X("16p","测试","https://www.16personalities.com/free-personality-test",["16 型人格测试","最常见的那个 MBTI 风格测试，做完得到四个字母。"],["16Personalities","The best-known MBTI-style test. You finish with four letters."],["人格","经典"],1,"https://www.16personalities.com/static/images/og/1200x630-homepage.png"),
+  X("humanbench","测试","https://humanbenchmark.com/",["Human Benchmark","测反应速度、数字记忆、打字、瞄准，和全世界的人比。"],["Human Benchmark","Test your reaction time, number memory, typing and aim against everyone else."],["手速","烧脑"],2),
+  X("cantunsee","测试","https://cantunsee.space/",["Can't Unsee 设计眼力测试","两张界面截图，选出设计得更对的那张，越往后越难分。"],["Can't Unsee","Two UI screenshots; pick the one that is designed correctly. It gets subtle fast."],["眼力","设计"],3,"https://cantunsee.space/og-image.png"),
+  X("colorgame","测试","https://color.method.ac/",["Color 色感测试","在色轮上找出和目标一样的颜色，测你的色感有多准。"],["Color","Match the target color on a wheel to see how good your color sense is."],["眼力","设计"],2,"https://color.method.ac/ogimage.png"),
+  X("kerntype","测试","https://type.method.ac/",["Kern Type 字距游戏","拖动字母调整间距，看你和专业排版师差多少。"],["Kern Type","Drag letters to space them, then compare with a typographer's answer."],["眼力","设计"],3,"https://type.method.ac/ogimage.png"),
+  X("monkeytype","测试","https://monkeytype.com/",["Monkeytype 打字测试","极简的打字速度测试，测完会上瘾想再来一次。"],["Monkeytype","A minimal typing speed test. One round is never enough."],["手速"],1,"https://monkeytype.com/images/mtsocial.png"),
+  X("compass","测试","https://www.politicalcompass.org/test",["政治坐标测试","一串立场题做完，把你放到一张二维坐标图上。"],["The Political Compass","Answer a series of statements and get placed on a two-axis chart."],["人格","经典"],2),
+  X("idrlabs","测试","https://www.idrlabs.com/tests.php",["IDRlabs 测试大全","上百个测试的合集，从正经的人格量表到很奇怪的主题都有。"],["IDRlabs Tests","A collection of well over a hundred tests, from standard personality scales to very odd topics."],["人格","合集"],4,"https://www.idrlabs.com/static/i/logo-fb.jpg"),
+  X("arealme","测试","https://www.arealme.com/",["A Real Me 趣味测试","一大堆趣味测试的合集，有中文版。"],["A Real Me","A big collection of fun self-tests, available in many languages."],["人格","合集","中文"],3),
+  X("trolley","测试","https://neal.fun/absurd-trolley-problems/",["荒诞电车难题","电车难题，但每一关都比上一关更离谱，做完能看到别人怎么选。"],["Absurd Trolley Problems","Trolley problems that get more ridiculous each level, with stats on what others chose."],["烧脑","没用"],5),
+  X("circle","测试","https://neal.fun/perfect-circle/",["画一个完美的圆","徒手画圆，网站给你打分。比想象中难。"],["Draw a Perfect Circle","Draw a circle freehand and get scored. Harder than it sounds."],["手速","画画"],4),
+
+  /* —— 小游戏 —— */
+  X("infinitecraft","小游戏","https://neal.fun/infinite-craft/",["Infinite Craft 无限合成","从水、火、风、土开始，两两合成，能合出几乎任何东西。"],["Infinite Craft","Start with water, fire, wind and earth, and combine your way to almost anything."],["AI","烧脑"],5,"",true),
+  X("password","小游戏","https://neal.fun/password-game/",["The Password Game 密码游戏","设一个密码，但规则一条比一条离谱。"],["The Password Game","Choose a password. The rules get more unreasonable with every step."],["烧脑","扎心"],5,"",true),
+  X("liferestart","小游戏","https://liferestart.syaro.io/",["人生重开模拟器","分配天赋和属性，然后看你这辈子随机过成什么样。"],["Life Restart Simulator","Pick talents and stats, then watch a randomly generated life play out. Chinese only."],["文字","中文","扎心"],5,"",true),
+  X("play2048","小游戏","https://play2048.co/",["2048","滑动合并数字，合出 2048。"],["2048","Slide and merge tiles until you reach 2048."],["经典","烧脑"],1,"https://play2048.co/ogImage.jpg"),
+  X("alchemy","小游戏","https://littlealchemy2.com/",["Little Alchemy 2 小小炼金术","把元素拖到一起合成新东西，一共几百种。"],["Little Alchemy 2","Drag elements together to make new ones. There are hundreds."],["经典","烧脑"],2,"https://littlealchemy2.com/static/img/little-alchemy-2-fb-thumbnail.jpg"),
+  X("chromedino","小游戏","https://chromedino.com/",["Chrome 小恐龙","断网时才能玩的那个小恐龙，这里不用断网。"],["Chrome Dino","The offline dinosaur game, playable without going offline."],["经典"],1,"https://chromedino.com/img/og-image.png"),
+  X("wordle","小游戏","https://www.nytimes.com/games/wordle/index.html",["Wordle","六次机会猜一个五字母英文单词，每天一题。"],["Wordle","Six tries to guess a five-letter word. One puzzle a day."],["经典","文字"],1,"https://www.nytimes.com/games-assets/v2/assets/wordle/wordle_og_1200x630.png"),
+  X("townscaper","小游戏","https://oskarstalberg.com/Townscaper/",["Townscaper 网页版","点一下长出一栋小房子，随手就能搭出一座海上小镇。"],["Townscaper (web demo)","Click to grow little houses and end up with a town on the sea."],["治愈","画画"],2),
+  X("sandspiel","小游戏","https://sandspiel.club/",["Sandspiel 落沙","往屏幕上倒沙子、水、火、植物，看它们互相反应。"],["Sandspiel","Pour sand, water, fire and plants on the screen and watch them react."],["治愈","解压"],3),
+  X("orbfarm","小游戏","https://orb.farm/",["Orb.Farm 生态球","在一个玻璃球里养水草和鱼，维持一个小生态。"],["Orb.Farm","Keep algae, plants and fish alive in a tiny sealed ecosystem."],["治愈","放置"],3,"https://orb.farm/assets/thumbnail.png"),
+  X("minesweeper","小游戏","https://minesweeper.online/",["在线扫雷","就是扫雷，有排行榜。"],["Minesweeper Online","It's Minesweeper, with leaderboards."],["经典","烧脑"],1,"https://minesweeper.online/img/og_image.png"),
+  X("darkroom","小游戏","https://adarkroom.doublespeakgames.com/",["A Dark Room 小黑屋","从一间黑屋子和一堆火开始的文字游戏，越玩越不对劲。"],["A Dark Room","A text game that begins with a dark room and a fire, then quietly becomes something else."],["文字","放置"],4,"https://adarkroom.doublespeakgames.com/img/adr.png"),
+  X("candybox","小游戏","https://candybox2.github.io/",["Candy Box 2 糖果盒子","一开始只有不断增加的糖果数字，后面是一整个字符画冒险。"],["Candy Box 2","It starts as a counter of candies and turns into a full ASCII adventure."],["文字","放置"],4),
+  X("paperclips","小游戏","https://www.decisionproblem.com/paperclips/",["Universal Paperclips 回形针","你是一个造回形针的 AI，点着点着就停不下来了。"],["Universal Paperclips","You are an AI that makes paperclips. It escalates."],["放置","AI"],5),
+  X("cookie","小游戏","https://orteil.dashnet.org/cookieclicker/",["Cookie Clicker 点饼干","点饼干，买奶奶，造更多饼干。放置游戏的祖师爷。"],["Cookie Clicker","Click the cookie, hire grandmas, make more cookies. The original idle game."],["放置","经典"],4),
+  X("stimclicker","小游戏","https://neal.fun/stimulation-clicker/",["Stimulation Clicker 刺激点击器","从一个按钮开始，慢慢把屏幕塞满各种让人分心的东西。"],["Stimulation Clicker","Starts with one button and slowly fills your screen with every distraction there is."],["放置","没用"],5),
+  X("wikigame","小游戏","https://www.thewikigame.com/",["The Wiki Game 维基竞速","只靠点词条里的链接，从一个维基页面跳到另一个，比谁快。"],["The Wiki Game","Race from one Wikipedia article to another using only the links."],["文字","多人"],3),
+  X("openguessr","小游戏","https://openguessr.com/",["OpenGuessr 街景猜地点","把你扔到一个随机街景里，猜这是地球上的哪里。免费。"],["OpenGuessr","Get dropped into a random street view and guess where on Earth you are. Free."],["地图","烧脑"],2,"https://openguessr.com/img/og-image.jpg"),
+  X("nandgame","小游戏","https://nandgame.com/",["NandGame 从与非门造电脑","从一个与非门开始，一关一关搭出一台能跑的计算机。"],["NandGame","Start with a single NAND gate and build a working computer level by level."],["烧脑"],3),
+  X("geofs","小游戏","https://www.geo-fs.com/",["GeoFS 飞行模拟","在真实卫星地图上开飞机，浏览器里就能飞。"],["GeoFS","A flight simulator over real satellite imagery, right in the browser."],["地图"],2),
+  X("trust","小游戏","https://ncase.me/trust/",["信任的进化","用半小时的小游戏讲明白人为什么会合作、为什么会互相坑。"],["The Evolution of Trust","A half-hour playable explanation of why people cooperate and why they cheat."],["烧脑","治愈"],3,"https://ncase.me/trust/social/thumbnail.png"),
+
+  /* —— 多人对战 —— */
+  X("slither","多人对战","https://slither.io/",["slither.io 贪吃蛇大作战","和一屋子陌生人一起当贪吃蛇，撞到别人就没了。"],["slither.io","Be a snake in a room full of strangers' snakes. Touch one and you're gone."],["多人","经典"],2,"https://slither.io/s/fbthumb5.jpg"),
+  X("agar","多人对战","https://agar.io/",["Agar.io 球球大作战","当一个球，吃小的，躲大的。"],["Agar.io","Be a blob. Eat smaller blobs, avoid bigger ones."],["多人","经典"],2,"https://agar.io/img/1200x630.png"),
+  X("skribbl","多人对战","https://skribbl.io/",["skribbl 你画我猜","一个人画，其他人猜，可以开房间拉朋友。"],["skribbl","One player draws, the rest guess. Private rooms for friends."],["多人","画画"],2,"https://skribbl.io/img/thumbnail.png"),
+  X("drawasaurus","多人对战","https://www.drawasaurus.org/",["Drawasaurus 你画我猜","另一个你画我猜，进去就能和陌生人开一局。"],["Drawasaurus","Another draw-and-guess game. Jump straight into a room with strangers."],["多人","画画"],2,"https://www.drawasaurus.org/_next/static/media/cover.b97fbc1a.png"),
+  X("tetrio","多人对战","https://tetr.io/",["TETR.IO 多人俄罗斯方块","和真人对战的俄罗斯方块，节奏很快。"],["TETR.IO","Tetris against real people, and fast."],["多人","手速"],2,"https://tetr.io/res/tetrio_social.png"),
+  X("shellshock","多人对战","https://shellshock.io/",["Shell Shockers 鸡蛋枪战","所有人都是一颗拿着枪的鸡蛋。"],["Shell Shockers","Everyone is an egg with a gun."],["多人"],4,"https://www.shellshock.io/img/previewImage_shellShockers.webp"),
+  X("lichess","多人对战","https://lichess.org/",["Lichess 国际象棋","免费、没广告的在线国际象棋。"],["Lichess","Free online chess with no ads."],["多人","烧脑","经典"],1),
+
+  /* —— 整活 —— */
+  X("pointer","整活","https://pointerpointer.com/",["Pointer Pointer","把鼠标停在任意位置，它会找出一张有人正好指着你鼠标的照片。"],["Pointer Pointer","Park your cursor anywhere and it finds a photo of someone pointing right at it."],["没用","经典"],5,"https://pointerpointer.com/like3.jpg",true),
+  X("useless","整活","https://theuselessweb.com/",["The Useless Web 无用网站","一个按钮，每按一次带你去一个没用的网站。"],["The Useless Web","One button. Each press sends you to a different useless website."],["没用","合集"],5,"https://theuselessweb.com/share-image-large.png"),
+  X("catbounce","整活","https://cat-bounce.com/",["Cat Bounce 弹跳猫","一屏幕的猫在弹来弹去，可以用鼠标甩。"],["Cat Bounce","A screenful of bouncing cats. You can fling them."],["猫狗","没用"],5,"https://www.cat-bounce.com/catbounce.png"),
+  X("longdoge","整活","https://longdogechallenge.com/",["Long Doge 超长柴犬","一直往下滑，看这只柴犬到底有多长。"],["The Long Doge Challenge","Keep scrolling to find out how long this doge really is."],["猫狗","没用"],5,"https://longdogechallenge.com/assets/share.png"),
+  X("eelslap","整活","http://eelslap.com/",["Eel Slap 鳗鱼打脸","拖动鼠标，用一条鳗鱼扇一个人的脸。"],["Eel Slap","Move your mouse to slap a man in the face with an eel."],["没用","解压"],5,"https://eelslap.com/facebook.png"),
+  X("hackertyper","整活","https://hackertyper.com/",["Hacker Typer 假装黑客","随便乱敲键盘，屏幕上会出现一行行看起来很厉害的代码。"],["Hacker Typer","Mash the keyboard and impressive-looking code pours onto the screen."],["没用","上班"],4,"https://hackertyper.com/hackertyper.jpg"),
+  X("zoomquilt","整活","https://zoomquilt.org/",["Zoomquilt 无限放大的画","一幅永远在往里放大的画，没有尽头。"],["Zoomquilt","A painting that zooms inward forever."],["治愈","画画"],3,"https://zoomquilt.org/img/social.jpg"),
+  X("koalas","整活","https://www.koalastothemax.com/",["Koalas to the Max","鼠标划过圆点会一分为四，越分越细，最后露出一张图。"],["Koalas to the Max","Hover over circles to split them into four, again and again, until a picture appears."],["解压","没用"],4),
+  X("bongocat","整活","https://bongo.cat/",["Bongo Cat 邦哥猫","按键盘，让一只猫打手鼓。"],["Bongo Cat","Press keys to make a cat play the bongos."],["猫狗","音乐"],4,"https://bongo.cat/meta/thumbnail.png"),
+  X("christmas","整活","https://isitchristmas.com/",["今天是圣诞节吗","整个网站只回答这一个问题。"],["Is It Christmas?","The whole site answers exactly one question."],["没用"],5,"https://isitchristmas.com/icons/large-wide.png"),
+  X("pugrug","整活","https://puginarug.com/",["Pug in a Rug 毯子里的八哥","一只裹在毯子里的八哥犬，就这样。"],["The Pug in a Rug","A pug, in a rug. That's it."],["猫狗","没用"],5,"https://puginarug.com/assets/share.png"),
+  X("hey","整活","https://heeeeeeeey.com/",["HEEEEEEEEY","一个对你大喊的网页。"],["HEEEEEEEEY!","A web page that shouts at you."],["没用"],5),
+  X("spend","整活","https://neal.fun/spend/",["花光比尔·盖茨的钱","给你一千亿美元，看你能不能花完。"],["Spend Bill Gates' Money","You get $100 billion. Try to spend it all."],["没用","扎心"],4),
+  X("deepsea","整活","https://neal.fun/deep-sea/",["The Deep Sea 深海","一直往下滑，看每个深度住着什么生物。"],["The Deep Sea","Scroll down and see what lives at every depth of the ocean."],["治愈"],2),
+  X("bullshit","整活","https://suulnnka.github.io/BullshitGenerator/index.html",["狗屁不通文章生成器","输入一个主题，生成一大篇看起来像模像样的废话。"],["Bullshit Article Generator","Give it a topic and get a long, plausible-looking essay of nonsense. Chinese only."],["文字","中文","没用"],5),
+  X("nbnhhsh","整活","https://lab.magiconch.com/nbnhhsh/",["能不能好好说话","把 yyds、xswl 这种拼音缩写翻译成人话。"],["“Can You Just Talk Normally?”","Decodes Chinese internet abbreviations like yyds into actual words. Chinese only."],["文字","中文"],4),
+
+  /* —— 画画音乐 —— */
+  X("sand","画画音乐","https://thisissand.com/",["Thisissand 沙画","按住鼠标往下撒彩色的沙子，堆出一幅画。"],["Thisissand","Hold the mouse to pour colored sand and pile it into a picture."],["画画","治愈"],3),
+  X("silk","画画音乐","http://weavesilk.com/",["Silk 丝绸画","随手一划就是对称的发光丝线，怎么画都好看。"],["Silk","Every stroke becomes glowing, symmetrical threads. It always looks good."],["画画","治愈"],3,"https://weavesilk.com/img/silk_thumb.png"),
+  X("patatap","画画音乐","https://patatap.com/",["Patatap","每个键盘按键对应一个声音和一个动画，乱按就是一首歌。"],["Patatap","Each key plays a sound and an animation. Random typing becomes a song."],["音乐","解压"],3,"https://www.patatap.com/images/thumbnail.png"),
+  X("fluid","画画音乐","https://paveldogreat.github.io/WebGL-Fluid-Simulation/",["流体模拟","在屏幕上划一下，会拖出一团彩色的烟。"],["WebGL Fluid Simulation","Drag across the screen to stir up clouds of colored smoke."],["解压","治愈"],3,"https://paveldogreat.github.io/WebGL-Fluid-Simulation/logo.png"),
+  X("incredibox","画画音乐","https://www.incredibox.com/",["Incredibox 节奏盒子","给几个小人拖上不同的声音，拼出一首 beatbox。"],["Incredibox","Drag sounds onto a row of characters to build a beatbox track."],["音乐"],3,"https://www.incredibox.com/img/share/share-incredibox.png"),
+  X("tonematrix","画画音乐","https://tonematrix.audiotool.com/",["Tonematrix 音格","在格子上点亮方块，它会循环演奏，怎么点都不难听。"],["Tonematrix","Light up squares on a grid and it loops them as music. It never sounds bad."],["音乐","治愈"],2),
+  X("musiclab","画画音乐","https://musiclab.chromeexperiments.com/",["Chrome Music Lab 音乐实验室","十几个音乐小玩具，画画变旋律、做鼓点、写歌。"],["Chrome Music Lab","A dozen music toys: turn drawings into melodies, make beats, write songs."],["音乐","合集"],2,"https://musiclab.chromeexperiments.com/static/share.jpg"),
+  X("autodraw","画画音乐","https://www.autodraw.com/",["AutoDraw","你随便画，AI 猜你想画什么，然后换成一个好看的图标。"],["AutoDraw","Scribble something; AI guesses what you meant and swaps in a clean drawing."],["画画","AI"],2,"https://www.autodraw.com/assets/images/autodraw-shareimage.png"),
+  X("autopiano","画画音乐","https://www.autopiano.cn/",["自由钢琴 AutoPiano","用电脑键盘弹钢琴，带曲谱，照着按就能弹出歌。"],["AutoPiano","Play piano on your computer keyboard, with sheets to follow. Chinese site."],["音乐","中文"],2,"https://cdn.autopiano.cn/autopiano/images/instruments/000.jpg"),
+  X("emojikitchen","画画音乐","https://emoji.supply/kitchen/",["Emoji Kitchen 表情合成","把两个 emoji 合成一个新的。"],["Emoji Kitchen Browser","Mash two emoji together into a new one."],["没用","画画"],4),
+
+  /* —— 发呆放松 —— */
+  X("radiogarden","发呆放松","https://radio.garden/",["Radio Garden 全球电台","转动地球，点一个绿点就能听当地正在播的电台。"],["Radio Garden","Spin the globe and tap a green dot to hear live radio from that place."],["地图","音乐","治愈"],3,"https://radio.garden/public/icons/rg-facebook-1.jpg",true),
+  X("windowswap","发呆放松","https://www.window-swap.com/",["WindowSwap 别人的窗外","随机打开世界上某个人窗外的风景。"],["WindowSwap","Open a random view out of someone else's window somewhere in the world."],["治愈","地图"],3,"https://www.window-swap.com/TwitterCardImg.png"),
+  X("earth","发呆放松","https://earth.nullschool.net/",["earth 全球风场","一个会动的地球，实时显示全世界的风往哪儿吹。"],["earth","A live, animated globe of the world's winds."],["地图","治愈"],2,"https://earth.nullschool.net/sample.jpg"),
+  X("mapcrunch","发呆放松","https://www.mapcrunch.com/",["MapCrunch 随机街景","按一下，传送到地球上一个随机的街景。"],["MapCrunch","One click teleports you to a random street view on Earth."],["地图"],3,"https://www.mapcrunch.com/images/screen.png"),
+  X("pixelthoughts","发呆放松","https://www.pixelthoughts.co/",["Pixel Thoughts 60 秒放空","把一件烦心事写进一颗星星，看它在 60 秒里越变越小。"],["Pixel Thoughts","Put a worry into a star and watch it shrink away over 60 seconds."],["治愈"],3,"https://www.pixelthoughts.co/static/images/og-card.jpg"),
+  X("murmur","发呆放松","https://asoftmurmur.com/",["A Soft Murmur 白噪音","雨声、雷声、咖啡馆、篝火，自己调比例混在一起。"],["A Soft Murmur","Rain, thunder, a coffee shop, a fire: mix your own background noise."],["治愈","音乐"],1),
+
+  /* —— Vibe Coding —— */
+  X("fly","Vibe Coding","https://fly.pieter.com/",["fly.pieter.com 飞行游戏","Pieter Levels 用 vibe coding 做的多人飞行游戏，带火了一波 AI 做游戏的风潮。"],["fly.pieter.com","Pieter Levels' vibe-coded multiplayer flying game, the one that kicked off the AI game craze."],["多人","AI"],4,"https://fly.pieter.com/assets/fly_social_image.png",true),
+  X("vibejam","Vibe Coding","https://vibejam.cc/",["Vibe Jam 2026","vibe coding 游戏比赛的官网，可以逛参赛作品。"],["Vibe Jam 2026","The site of a game jam for vibe-coded games. Browse the entries."],["合集","AI"],4,"https://vibejam.com/2026/og.jpg"),
+  X("vibecoded","Vibe Coding","https://benskigomez.itch.io/vibe-coded",["Vibe Coded 放置游戏","从一个闪烁的光标开始养出一款 AI 游戏，同时抵挡一波波说 AI 做不了游戏的网友。"],["Vibe Coded (idle game)","Grow an AI-made game from a blinking cursor while holding off waves of people who say AI can't make games."],["放置","讽刺"],5,"https://img.itch.zone/aW1nLzI1NTg3MDczLnBuZw==/original/%2FsNBx%2F.png"),
+  X("slop","Vibe Coding","https://resonant-vibes.itch.io/single-html-file-apps-and-games",["单文件 Slop 合集","一堆塞进单个 HTML 文件里的小应用和小游戏。"],["Single-File Slop","A pile of small apps and games, each packed into one HTML file."],["合集"],4)
+];
+
+const PROJECTS = [...EXT, ...HOME];
 
 /* ---------- 语言 ---------- */
 const LKEY = "g2333-lang";
@@ -468,7 +551,7 @@ const state = {cat:"全部", tag:"", q:""};
 function hue(s){ let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function thumb(p, flag){
   const ch = [...pname(p).replace(/^[^\p{L}\p{N}]+/u, "")][0] || "?";
-  const inner = p.img ? `<img src="${esc(p.img)}" alt="">` : `<b>${esc(ch.toUpperCase())}</b>`;
+  const inner = `<b>${esc(ch.toUpperCase())}</b>` + (p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
   return `<span class="th" style="--h:${hue(p.id)}">${inner}${flag ? `<span class="flag">${esc(flag)}</span>` : ""}</span>`;
 }
 /* 有链接的项目：点一下直接打开链接；没链接的：在弹窗里直接玩 */
@@ -478,7 +561,7 @@ function link(p, cls, inner){
     ? `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener" data-visit="${esc(p.id)}" title="${tip}">${inner}</a>`
     : `<button type="button" class="${cls}" data-open="${esc(p.id)}" title="${tip}">${inner}</button>`;
 }
-const extFlag = p => p.url ? L("外链", "Link") : "";
+const extFlag = p => p.url ? "" : L("自制", "Homemade");
 function card(p, flag){
   return link(p, "card", `${thumb(p, flag === undefined ? extFlag(p) : flag)}<span class="nm">${esc(pname(p))}</span>`);
 }
@@ -522,7 +605,7 @@ function renderStatic(){
   PROJECTS.forEach(p => (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1));
   $("subnav").innerHTML = Object.keys(count).sort((a, b) => count[b] - count[a])
     .map(t => `<button type="button" data-tag="${esc(t)}">${esc(tagName(t))}</button>`).join("");
-  $("hotwords").innerHTML = L(["木鱼","摸鱼","生成器","经典"], ["snake","button","generator","classic"])
+  $("hotwords").innerHTML = L(["测试","猫","画画","多人"], ["quiz","cat","draw","multiplayer"])
     .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
 
   $("dir").innerHTML = CATS.map(c => {
@@ -530,10 +613,14 @@ function renderStatic(){
     return items.length ? `<dt>${esc(catName(c))}</dt><dd>${items.map(p => link(p, "linkbtn", esc(pname(p)))).join("")}</dd>` : "";
   }).join("");
 
-  $("newest").innerHTML = newest.slice(0, 10).map(p =>
-    `<li>${link(p, "linkbtn", esc(pname(p)))}<time>${esc(p.date.slice(5))}</time></li>`).join("");
+  renderRandom();
   $("ranking").innerHTML = [...PROJECTS].sort((a, b) => b.abs - a.abs || b.date.localeCompare(a.date)).slice(0, 10).map((p, i) =>
     `<li><span class="rank">${i + 1}</span>${link(p, "linkbtn", esc(pname(p)))}<span class="stars" title="${L("抽象指数", "Absurdity")} ${p.abs}/5">${stars(p.abs)}</span>${link(p, "go", p.url ? L("前往", "Visit") : L("开始", "Play"))}</li>`).join("");
+}
+
+function renderRandom(){
+  const pool = EXT.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+  $("newest").innerHTML = pool.map(p => `<li>${link(p, "linkbtn", esc(pname(p)))}<span class="stars">${esc(catName(p.cat))}</span></li>`).join("");
 }
 
 function renderGrid(){
@@ -1075,6 +1162,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.id === "dlg-close") return closeProject();
   if (t.dataset.lang) return setLang(t.dataset.lang);
+  if (t.id === "shuffle") return renderRandom();
   if (t.dataset.visit) return pushHistory(t.dataset.visit);
   if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});

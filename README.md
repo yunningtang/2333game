@@ -1,10 +1,11 @@
 # 2333 小游戏 / 2333 Games
 
-能跑就行。一个仿老式小游戏门户的单页站，收录 vibe coding 出来的抽象小项目，点开就能直接玩。中文和英文可以在右上角切换。
+一个仿老式小游戏门户的导航站，收录别人做的好玩网站：趣味测试、小游戏、没用的网站、画画和音乐玩具。点一下卡片直接打开对方的网站。中文和英文可以在右上角切换。
 
-If it runs, it ships. A single-page, old-school game portal for absurd vibe-coded projects that open and play in place. Switch between Chinese and English in the top-right corner.
+An old-school portal that lists fun websites made by other people: quizzes, browser games, useless sites, art and music toys. Click a card to open the site. Chinese and English, switchable in the top-right corner.
 
 - 整个站就是 `index.html` 一个文件，没有构建步骤，没有数据库。
-- 加项目：在 `index.html` 脚本顶部的 `PROJECTS` 里加一行（`en` 填英文名和简介），再在 `GAMES` 里写本体，文字用 `L("中文", "English")`。
-- 带「外链」角标的是别人的作品，点击跳转到原页面。
+- 收录新网站：在 `index.html` 的 `EXT` 里加一行 `X(短名, 分类, 网址, [中文名, 中文简介], [英文名, 英文简介], [标签], 抽象指数, 封面图地址)`。
+- 封面图用的是对方网站自己的分享图地址，加载不出来会自动换成彩色字块。
+- 「本站自制」分类是站长自己写的小玩意，本体在 `GAMES` 里。
 - 网站从 `gh-pages` 分支发布，改动要推到这个分支才会上线。
