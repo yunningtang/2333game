@@ -69,6 +69,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pop-menu button[aria-pressed="true"]{font-weight:700}
 .pop-menu button[aria-pressed="true"]::after{content:"✓";float:right;color:var(--green)}
 
+/* 分类页 */
+.catview{padding-top:24px;padding-bottom:60px;min-height:60vh}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.crumbs a{color:var(--mute)}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumbs b{color:var(--ink);font-weight:600}
+.catview h1{margin:0;font:800 36px/1.15 var(--display);letter-spacing:-.5px}
+.catview .recent-head{justify-content:flex-start;align-items:baseline;gap:14px}
+.ccount{color:var(--mute);font-size:14px}
+.ccount b{color:var(--orange-deep);font-variant-numeric:tabular-nums}
+.csub{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+.csub a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--ink)}
+.csub a:hover{border-color:var(--ink)}
+.csub a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
 /* 「看过的」页面 */
 .recent{padding-top:28px;padding-bottom:60px;min-height:60vh}
 .back{display:inline-block;font-size:14px;color:var(--mute);margin-bottom:14px}
@@ -213,7 +228,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dir dd .linkbtn:hover{background:var(--green-wash);color:var(--green-deep);text-decoration:none}
 .dir .linkbtn[aria-pressed="true"]{background:var(--orange);color:#fff}
 .cat-toggle{display:none;width:100%;border:0;background:none;padding:10px 0;font-size:13px;font-weight:600;color:var(--green-deep)}
-.linkbtn{border:0;background:none;padding:0;color:var(--mute);text-align:left}
+.linkbtn{display:inline-block;border:0;background:none;padding:0;color:var(--mute);text-align:left}
 .linkbtn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 #clear{margin-left:auto}
 
@@ -384,6 +399,10 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   #langlabel b{display:none}
   #langlabel em{display:inline;font-weight:700;font-size:13px}
   .recent h1{font-size:28px}
+  .catview h1{font-size:30px}
+  .csub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}
+  .csub::-webkit-scrollbar{display:none}
+  .csub a{flex:none;white-space:nowrap;font-size:14px;padding:6px 14px}
   .cats{margin:16px 0 22px;padding:2px 12px}
   .dir{font-size:13.5px;gap:0 10px}
   .dir dt{padding:8px 0}
@@ -518,6 +537,16 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   </div>
   <p class="recent-note" data-en="The last 40 sites you opened, newest first. Saved only in this browser on this device.">你最近点开过的 40 个网站，新的在前。只记在你这台设备的浏览器里。</p>
   <div class="grid" id="history"></div>
+</div>
+
+<div class="wrap catview" id="catview" data-view="cat" hidden>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <div class="recent-head">
+    <h1 id="ctitle"></h1>
+    <span class="ccount"><b id="ccount">0</b><span data-en=" sites"> 个</span></span>
+  </div>
+  <div class="csub" id="csub"></div>
+  <div class="grid" id="cgrid"></div>
 </div>
 
 <div class="wrap main" data-view="home">
@@ -934,7 +963,22 @@ const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
 const PAGE = 60;
 const state = {cat:"全部", group:"", tag:"", q:"", limit: PAGE};
 const groupOf = id => GROUPS.find(g => g.id === id);
+/* 每个大类、专区、标签都有自己的页面，地址形如 #tag-snake、#group-action、#cat-psych-tests */
+const ROUTES = {}, HREF = {};
+const slugify = x => String(x).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function hrefOf(kind, val){
+  const key = kind + ":" + val;
+  if (HREF[key]) return HREF[key];
+  const en = kind === "group" ? (groupOf(val) || {}).en : kind === "cat" ? CAT_EN[val] : (TAG_EN[val] || val);
+  let h = kind + "-" + (slugify(en) || "x"), n = 2;
+  while (ROUTES[h]) h = kind + "-" + (slugify(en) || "x") + "-" + n++;
+  ROUTES[h] = {kind, val};
+  return HREF[key] = "#" + h;
+}
 const groupName = g => LANG === "en" ? g.en : g.id;
+GROUPS.forEach(g => { hrefOf("group", g.id); (g.cats || []).forEach(c => hrefOf("cat", c)); (g.tags || []).forEach(t => hrefOf("tag", t)); });
+Object.keys(TAG_EN).forEach(t => hrefOf("tag", t));
+const cstate = {key: "", limit: 60};
 
 function hue(s){ let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function thumb(p, flag){
@@ -991,9 +1035,9 @@ function renderStatic(){
   PROJECTS.forEach(p => { ccount[p.cat] = (ccount[p.cat] || 0) + 1; (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1); });
   state.count = count; state.ccount = ccount;
   $("dir").innerHTML = GROUPS.map(g => {
-    const items = g.cats ? g.cats.filter(c => ccount[c]).map(c => `<button type="button" class="linkbtn" data-cat="${esc(c)}">${esc(catName(c))}</button>`)
-                         : g.tags.filter(t => count[t]).map(t => `<button type="button" class="linkbtn" data-tag="${esc(t)}" data-g="${esc(g.id)}" title="${count[t]}">${esc(tagName(t))}</button>`);
-    return items.length ? `<dt><button type="button" class="linkbtn" data-group="${esc(g.id)}">${esc(groupName(g))}</button></dt><dd>${items.join("")}</dd>` : "";
+    const items = g.cats ? g.cats.filter(c => ccount[c]).map(c => `<a class="linkbtn" href="${hrefOf("cat", c)}">${esc(catName(c))}</a>`)
+                         : g.tags.filter(t => count[t]).map(t => `<a class="linkbtn" href="${hrefOf("tag", t)}" title="${count[t]}">${esc(tagName(t))}</a>`);
+    return items.length ? `<dt><a class="linkbtn" href="${hrefOf("group", g.id)}">${esc(groupName(g))}</a></dt><dd>${items.join("")}</dd>` : "";
   }).join("");
   renderToggle();
   $("hotwords").innerHTML = L(["测试","猫","画画","多人"], ["quiz","cat","draw","multiplayer"])
@@ -1027,32 +1071,46 @@ function renderToggle(){
 }
 
 function renderGrid(){
-  const q = state.q.trim().toLowerCase(), g = groupOf(state.group);
-  const gt = g && g.tags ? new Set(g.tags) : null, gc = g && g.cats ? new Set(g.cats) : null;
+  const q = state.q.trim().toLowerCase();
   const list = PROJECTS.filter(p => {
-    if (state.cat !== "全部" && p.cat !== state.cat) return false;
-    if (state.tag && !(p.tags || []).includes(state.tag)) return false;
-    if (!state.tag && state.cat === "全部" && gt && !(p.tags || []).some(t => gt.has(t))) return false;
-    if (!state.tag && state.cat === "全部" && gc && !gc.has(p.cat)) return false;
-    if (q){
-      if (!p.s) p.s = [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase();
-      if (!p.s.includes(q)) return false;
-    }
-    return true;
+    if (!q) return true;
+    if (!p.s) p.s = [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase();
+    return p.s.includes(q);
   });
-  const plain = state.cat === "全部" && !state.tag && !state.group && !q;
-  if (plain) list.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+  if (!q) list.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
   $("shown").textContent = list.length;
-  const crumbs = [state.group && groupOf(state.group) ? groupName(groupOf(state.group)) : "", state.cat !== "全部" ? catName(state.cat) : "", state.tag ? tagName(state.tag) : "", q ? `“${state.q.trim()}”` : ""].filter(Boolean);
-  $("alltitle").textContent = crumbs.length ? crumbs.join(" · ") : L("全部网站", "All sites");
-  $("clear").hidden = plain;
+  $("alltitle").textContent = q ? L(`搜索“${state.q.trim()}”`, `Search: “${state.q.trim()}”`) : L("全部网站", "All sites");
+  $("clear").hidden = !q;
   const rest = list.length - state.limit;
   $("grid").innerHTML = list.length
     ? list.slice(0, state.limit).map(p => card(p)).join("") + (rest > 0 ? `<p class="empty"><button type="button" class="g-btn" id="more">${L(`再加载 ${Math.min(PAGE, rest)} 个（还剩 ${rest} 个）`, `Load ${Math.min(PAGE, rest)} more (${rest} left)`)}</button></p>` : "")
     : `<p class="empty">${L("没找到。换个词试试，或者催站长去收录一个。", "Nothing found. Try another word, or nag the webmaster to add it.")}</p>`;
-  document.querySelectorAll("#dir [data-group]").forEach(b => b.setAttribute("aria-pressed", b.dataset.group === state.group && !state.tag && state.cat === "全部"));
-  document.querySelectorAll("#dir [data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
-  document.querySelectorAll("#dir [data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag && (!b.dataset.g || b.dataset.g === state.group)));
+}
+
+/* 分类页：只显示这一类的网站 */
+function renderCat(r){
+  const g = r.kind === "group" ? groupOf(r.val) : GROUPS.find(x => (r.kind === "cat" ? x.cats : x.tags || []) && (r.kind === "cat" ? (x.cats || []) : (x.tags || [])).includes(r.val));
+  const name = r.kind === "group" ? groupName(g) : r.kind === "cat" ? catName(r.val) : tagName(r.val);
+  const gt = r.kind === "group" && g.tags ? new Set(g.tags) : null, gc = r.kind === "group" && g.cats ? new Set(g.cats) : null;
+  const list = PROJECTS.filter(p =>
+    r.kind === "cat" ? p.cat === r.val :
+    r.kind === "tag" ? (p.tags || []).includes(r.val) :
+    gt ? (p.tags || []).some(t => gt.has(t)) : gc.has(p.cat));
+  list.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+  $("ctitle").textContent = name;
+  $("ccount").textContent = list.length;
+  $("crumbs").innerHTML = `<a href="#home">${L("首页", "Home")}</a>` +
+    (g && r.kind !== "group" ? `<span>›</span><a href="${hrefOf("group", g.id)}">${esc(groupName(g))}</a>` : "") + `<span>›</span><b>${esc(name)}</b>`;
+  const count = state.count || {}, ccount = state.ccount || {};
+  const sub = !g ? [] : g.cats
+    ? g.cats.filter(c => ccount[c]).map(c => `<a href="${hrefOf("cat", c)}"${r.kind === "cat" && c === r.val ? ' aria-current="page"' : ""}>${esc(catName(c))}</a>`)
+    : g.tags.filter(t => count[t]).map(t => `<a href="${hrefOf("tag", t)}"${r.kind === "tag" && t === r.val ? ' aria-current="page"' : ""}>${esc(tagName(t))}</a>`);
+  $("csub").innerHTML = g ? `<a href="${hrefOf("group", g.id)}"${r.kind === "group" ? ' aria-current="page"' : ""}>${L("全部", "All")}</a>` + sub.join("") : "";
+  const rest = list.length - cstate.limit;
+  $("cgrid").innerHTML = list.length
+    ? list.slice(0, cstate.limit).map(p => card(p)).join("") + (rest > 0 ? `<p class="empty"><button type="button" class="g-btn" id="cmore">${L(`再加载 ${Math.min(PAGE, rest)} 个（还剩 ${rest} 个）`, `Load ${Math.min(PAGE, rest)} more (${rest} left)`)}</button></p>` : "")
+    : `<p class="empty">${L("这一类的网站还在加载，或者暂时没有。", "Still loading this category, or nothing here yet.")}</p>`;
+  return name;
 }
 
 /* 我玩过的：只存在这台设备的浏览器里，存不了也不影响页面 */
@@ -1072,11 +1130,22 @@ function renderHistory(h){
     : `<p class="empty">${L("还没有点开过任何网站。回首页逛逛吧。", "You haven't opened anything yet. Head back and explore.")}</p>`;
 }
 /* 两个页面：首页，和「看过的」（地址是 #recent） */
-function route(){
-  const view = location.hash === "#recent" ? "recent" : "home";
-  document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== view);
-  $("histbtn").setAttribute("aria-current", view === "recent" ? "page" : "false");
-  if (view === "recent"){ renderHistory(loadHistory()); window.scrollTo(0, 0); }
+function currentRoute(){
+  const h = location.hash.slice(1);
+  if (h === "recent") return {view: "recent"};
+  if (ROUTES[h]) return {view: "cat", key: h, ...ROUTES[h]};
+  return {view: "home"};
+}
+function route(e){
+  const r = currentRoute(), moved = !!(e && e.type === "hashchange");
+  document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== r.view);
+  $("histbtn").setAttribute("aria-current", r.view === "recent" ? "page" : "false");
+  let title = "";
+  if (r.view === "recent"){ renderHistory(loadHistory()); title = L("看过的", "Recent"); }
+  if (r.view === "cat"){ if (cstate.key !== r.key){ cstate.key = r.key; cstate.limit = PAGE; } title = renderCat(r); }
+  document.title = (title ? title + " · " : "") + L("2333 小游戏", "2333 Games");
+  if (moved && r.view !== "home") window.scrollTo(0, 0);
+  if (moved && r.view === "home" && !state.q) window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 function toggleLang(force){
@@ -1622,35 +1691,25 @@ document.addEventListener("click", e => {
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
   if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
-  if (t.dataset.cat !== undefined && location.hash === "#recent") location.hash = "#home";
-  const reset = () => { state.cat = "全部"; state.group = ""; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE; };
-  if (t.id === "clear"){ reset(); renderGrid(); return; }
+  const reset = () => { state.q = ""; $("q").value = ""; state.limit = PAGE; };
+  if (t.id === "clear"){ reset(); return renderGrid(); }
+  if (t.id === "cmore"){ cstate.limit += PAGE; return route(); }
   if (t.id === "cat-toggle"){ $("catbox").classList.toggle("open"); return renderToggle(); }
   if (t.id === "langbtn") return toggleLang();
   if (t.id === "histclear"){ try { localStorage.removeItem(HKEY); } catch (e) {} return renderHistory([]); }
-  if (t.dataset.group !== undefined){ reset(); state.group = t.dataset.group; renderGrid(); toAll(); return; }
-  if (t.dataset.cat !== undefined){
-    const same = state.cat === t.dataset.cat && t.closest("#dir");
-    const g = GROUPS.find(x => x.cats && x.cats.includes(t.dataset.cat));
-    reset(); if (!same){ state.cat = t.dataset.cat; state.group = g ? g.id : ""; }
-    renderGrid(); toAll(); return;
-  }
-  if (t.dataset.tag !== undefined){
-    const same = state.tag === t.dataset.tag && t.closest("#dir"), keep = t.dataset.g || state.group;
-    reset(); state.group = keep; if (!same) state.tag = t.dataset.tag;
-    if (!groupOf(state.group) || !(groupOf(state.group).tags || []).includes(t.dataset.tag)){ const g = GROUPS.find(x => x.tags && x.tags.includes(t.dataset.tag)); state.group = g ? g.id : ""; }
-    renderGrid(); toAll(); return;
-  }
+  if (t.dataset.group !== undefined){ location.hash = hrefOf("group", t.dataset.group); return; }
+  if (t.dataset.cat !== undefined){ location.hash = hrefOf("cat", t.dataset.cat); return; }
+  if (t.dataset.tag !== undefined){ location.hash = hrefOf("tag", t.dataset.tag); return; }
   if (t.dataset.word !== undefined){
-    reset(); $("q").value = state.q = t.dataset.word;
+    reset(); $("q").value = state.q = t.dataset.word; if (currentRoute().view !== "home") location.hash = "#home";
     renderGrid(); toAll();
   }
 });
 $("naiwa").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); e.currentTarget.scrollBy({left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth"}); } });
 document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("mask").classList.contains("on")) closeProject(); else toggleLang(false); });
-$("q").addEventListener("input", e => { state.q = e.target.value; state.limit = PAGE; renderGrid(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; state.limit = PAGE; if (currentRoute().view !== "home") location.hash = "#home"; renderGrid(); });
 $("searchform").addEventListener("submit", e => {
-  e.preventDefault(); state.q = $("q").value; renderGrid();
+  e.preventDefault(); state.q = $("q").value; if (currentRoute().view !== "home") location.hash = "#home"; renderGrid();
   $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
