@@ -35,7 +35,7 @@ a{color:var(--ink);text-decoration:none}
 a:hover{color:var(--green-deep)}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
 
 /* 站头：吸顶 */
 .head{position:sticky;top:0;z-index:5;background:rgba(244,245,241,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
@@ -115,7 +115,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .subnav button[aria-pressed="true"]{color:var(--orange-deep);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* 主体 */
-.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding-top:6px;padding-bottom:48px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;padding-top:6px;padding-bottom:48px;align-items:start}
 .col{display:flex;flex-direction:column;gap:36px;min-width:0}
 .box>h2{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:800 21px/1.2 var(--display);letter-spacing:-.2px}
 .box>h2 small{font:400 13px/1.4 var(--body);color:var(--mute);letter-spacing:0}
@@ -124,18 +124,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* 封面：有图用图，没图用柔和的色块加首字 */
 .th{display:block;aspect-ratio:16/10;position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 62% 93%),hsl(var(--h) 56% 85%))}
-.th b{position:absolute;inset:0;display:grid;place-items:center;font:800 36px/1 var(--display);color:hsl(var(--h) 46% 36%)}
+.th b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px/1 var(--display);color:hsl(var(--h) 46% 36%)}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--panel)}
 .th .flag{position:absolute;left:8px;top:8px;background:rgba(21,26,18,.78);color:#fff;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px}
 
 /* 卡片 */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px}
-.card{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:0;overflow:hidden;min-width:0;transition:transform .16s,box-shadow .16s}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:0;border-radius:11px;box-shadow:var(--shadow);padding:0;overflow:hidden;min-width:0;transition:transform .16s,box-shadow .16s}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-up)}
-.card .nm{padding:10px 12px 0;font-size:14px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
-.card .ds{padding:3px 12px 12px;font-size:12px;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .nm{padding:8px 10px 0;font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.card .ds{padding:2px 10px 10px;font-size:11.5px;line-height:1.45;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .empty{grid-column:1/-1;margin:0;color:var(--mute);text-align:center;padding:14px 0}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+.main .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 
 /* 站长推荐 */
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
@@ -240,9 +242,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 .list li:last-child{border-bottom:0}
 .list .linkbtn{flex:1;min-width:0;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
 .list .stars{flex:none;font-size:12px;color:var(--mute)}
-#ranking .stars{color:var(--orange);letter-spacing:-1px}
-.rank{flex:none;width:22px;height:22px;line-height:22px;text-align:center;font-size:12px;font-weight:700;border-radius:50%;background:var(--green-wash);color:var(--green-deep);font-variant-numeric:tabular-nums}
-.list li:nth-child(-n+3) .rank{background:var(--ink);color:#fff}
+
 .go{flex:none;border:1px solid var(--line);background:var(--panel);font:400 12px/1.6 var(--body);padding:1px 10px;border-radius:999px;color:var(--ink)}
 .go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .note{font-size:13px;color:var(--mute);padding-bottom:8px}
@@ -293,7 +293,6 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 .pv-meta dt{color:var(--mute)}
 .pv-meta dd{margin:0;overflow-wrap:anywhere}
 .pv-meta a{color:var(--green-deep);text-decoration:underline}
-.pv-stars{color:var(--orange)}
 .pv-go{align-self:center;font-size:16px;padding:9px 34px;text-decoration:none}
 .pv-go:hover{color:#fff;text-decoration:none}
 .pv .g-sub{text-align:center}
@@ -373,11 +372,13 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 .theme-naiwa .empty .g-btn{background:#4a3900}
 .theme-naiwa .empty .g-btn:hover{background:#2e2400}
 
-@media (max-width:1040px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .main{grid-template-columns:minmax(0,1fr) 270px;gap:24px}
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .main .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .main{grid-template-columns:minmax(0,1fr) 230px;gap:22px}
 }
 @media (max-width:860px){
+  .grid,.main .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .main{grid-template-columns:minmax(0,1fr)}
   .feat{grid-template-columns:minmax(0,1fr)}
 }
@@ -425,14 +426,14 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .subnav .wrap{font-size:14px;gap:4px 18px;padding-bottom:16px}
   .col{gap:32px}
   .box>h2{font-size:22px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .card .nm{font-size:15px}
-  .card .ds{font-size:13px}
+  .grid,.main .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+  .card .nm{font-size:13px;padding:7px 8px 8px}
+  .card .ds{display:none}
   .feat-big .th{min-height:0;aspect-ratio:16/10}
   .feat-big h3{font-size:22px}
   .feat-big p{font-size:15px}
-  .feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .feat .grid .nm{font-size:14px}
+  .feat .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feat .grid .nm{font-size:13px}
   .psy{border-radius:22px;padding:22px 16px 18px;margin-left:-6px;margin-right:-6px}
   .psy h2{font-size:32px}
   .psy-sub{font-size:15px}
@@ -456,7 +457,6 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .list li{padding:12px 0}
   .list .linkbtn{font-size:16px}
   .list .stars{font-size:13px}
-  .rank{width:26px;height:26px;line-height:26px;font-size:13px}
   .go{font-size:14px;padding:3px 14px}
   .note{font-size:14px}
   .foot{font-size:14px}
@@ -614,7 +614,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       <h2><span data-en="About this site">关于本站</span></h2>
       <div class="note">
         <p data-en="This is a directory of fun websites made by other people. Tap a card for a preview, description and author, then “Open the site” to go there. This site only links to them.">这里收录的是别人做的好玩网站。点卡片先看预览、简介和作者，再点「打开网站」跳过去，本站只是指路。</p>
-        <p data-en="Most entries are imported in bulk: “itch.io Games” from the public itch.io feeds of top-rated free browser games, “Vibe Jam Games” from the 2025 and 2026 entry lists, and “Open-Source Games” from a public list on GitHub. The webmaster has not played them one by one.">绝大部分是批量收录的：「itch.io 游戏」来自 itch.io 公开订阅源里评分靠前的免费网页游戏，「Vibe Jam 游戏」来自 2025 和 2026 两届的参赛名单，「开源小游戏」来自 GitHub 上的公开清单。站长没有逐个玩过。</p>
+        <p data-en="Most entries are imported in bulk: “itch.io Games” from the public itch.io feeds of free browser games, “Vibe Jam Games” from the 2025 and 2026 entry lists, and “Open-Source Games” from a public list on GitHub. The webmaster has not played them one by one.">绝大部分是批量收录的：「itch.io 游戏」来自 itch.io 公开订阅源里的免费网页游戏，「Vibe Jam 游戏」来自 2025 和 2026 两届的参赛名单，「开源小游戏」来自 GitHub 上的公开清单。站长没有逐个玩过。</p>
         <p data-en="Cards tagged “Homemade” are the webmaster's own small toys and open right here.">带「自制」角标的是站长自己写的小玩意，点开直接在本站玩。</p>
         <p data-en="Found a dead link, or know a site that belongs here? Tell the webmaster.">发现链接挂了，或者有想推荐的网站，告诉站长。</p>
       </div>
@@ -646,66 +646,78 @@ const CAT_EN = {"全部":"All","心理测试":"Psych Tests","能力挑战":"Skil
 const GROUPS = [
   {id:"精选", en:"Picks", cats:["心理测试","能力挑战","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"]},
   {id:"心理测试", en:"Psych Tests", tags:["最像谁","梗测试","人格类型","大五","九型","恋爱关系","黑暗人格","立场","职业","综艺同款","人格","脑力"]},
-  {id:"动作", en:"Action", tags:["动作","格斗","平台跳跃","高难平台","解谜平台","跑酷","砍杀","清版动作","弹幕","Boss 战","肉鸽","银河城","忍者","武士","横版","潜行","速通","破坏","剑","武术","拳击","摔跤","攀爬"]},
-  {id:"射击", en:"Shooter", tags:["射击","FPS","第一人称","第三人称","俯视角","双摇杆射击","清版射击","太空","僵尸","坦克","塔防","飞行","飞机","机甲","军事","战争","射箭"]},
-  {id:"冒险", en:"Adventure", tags:["冒险","探索","点击解谜","密室逃脱","找东西","悬疑","侦探","惊悚","步行模拟","奇幻","科幻","海盗","地牢","赛博朋克","蒸汽朋克","末日","时间旅行","西部","中世纪","海底"]},
-  {id:"角色剧情", en:"RPG & Story", tags:["RPG","回合制","战棋","剧情","叙事","多结局","视觉小说","互动小说","文字","恋爱","乙女","动漫","校园"]},
-  {id:"益智", en:"Puzzle", tags:["解谜","消除","推箱子","物理","重力","数学","迷宫","记忆","拼图","数独","扫雷","文字游戏","填字","猜词","猜单词","打字","问答","烧脑","极简","手速","眼力"]},
+  {id:"动作", en:"Action", tags:["动作","格斗","砍杀","清版动作","弹幕","Boss 战","肉鸽","幸存者类","潜行","破坏","剑","武术","拳击","摔跤"]},
+  {id:"平台跳跃", en:"Platformers", tags:["平台跳跃","高难平台","解谜平台","银河城","横版","跑酷","攀爬","钩索","喷气背包","弹跳","像素鸟","速通"]},
+  {id:"射击", en:"Shooters", tags:["射击","FPS","第一人称","第三人称","俯视角","双摇杆射击","清版射击","练枪","塔防","坦克","机甲","军事","战争","海战","射箭"]},
+  {id:"冒险解谜", en:"Adventure", tags:["冒险","探索","开放世界","点击解谜","密室逃脱","找东西","悬疑","侦探","惊悚","步行模拟","地牢","收集"]},
+  {id:"角色剧情", en:"RPG & Story", tags:["RPG","回合制","战棋","剧情","叙事","多结局","视觉小说","互动小说","文字","文字指令","恋爱","乙女","动漫","校园"]},
+  {id:"益智", en:"Puzzle", tags:["解谜","逻辑","消除","泡泡龙","合成","2048","推箱子","数织","数独","扫雷","拼图","迷宫","记忆","数学","烧脑","极简"]},
+  {id:"文字问答", en:"Words & Trivia", tags:["文字游戏","填字","猜词","猜单词","打字","问答","脑力训练","反应力","手速","眼力"]},
   {id:"棋牌", en:"Cards & Board", tags:["卡牌","卡组构筑","纸牌接龙","麻将","桌游","棋类","跳棋","骰子","自走棋"]},
-  {id:"策略经营", en:"Strategy & Sim", tags:["策略","即时战略","经营","模拟","建造","工厂","自动化","挖矿","合成制作","贸易","种田","园艺","做饭","钓鱼","生活模拟","沙盒","升级养成","电子宠物","宠物","收集怪物"]},
-  {id:"休闲", en:"Casual", tags:["休闲","放置","点击","街机","无尽","一键","单手玩","短篇","治愈","放松","禅","可爱","换装","时尚","解压","经典","贪吃蛇","俄罗斯方块","打砖块","弹珠台"]},
-  {id:"体育竞速", en:"Sports & Racing", tags:["体育","足球","篮球","棒球","冰球","高尔夫","网球","台球","保龄球","飞镖","滑板","滑雪","游泳","自行车","竞速","驾驶","汽车","火车","航海"]},
-  {id:"恐怖", en:"Horror", tags:["恐怖","心理恐怖","诡异","克苏鲁","生存","黑暗","氛围","幽灵","吸血鬼","怪物","万圣节"]},
-  {id:"抽象整活", en:"Weird & Funny", tags:["抽象","沙雕","搞笑","恶搞","实验","没用","讽刺","扎心","程序生成"]},
-  {id:"画风", en:"Art Style", tags:["像素","3D","低模","体素","等距视角","手绘","绘画","字符画","黑白","多彩","霓虹","蒸汽波","复古"]},
-  {id:"主题", en:"Themes", tags:["猫","狗","动物","鸟","鱼","兔子","熊","昆虫","青蛙","恐龙","龙","机器人","外星人","魔法","巫师","女巫","骑士","维京","神话","超级英雄","自然","冬天","圣诞","美食","咖啡"]},
-  {id:"音乐创作", en:"Music & Making", tags:["音乐","音乐节奏","钢琴","吉他","芯片音乐","跳舞","画画","拍照"]},
-  {id:"学习", en:"Learning & More", tags:["教育","编程","黑客","科学","历史","地理","人格","抽卡","AI","地图","合集","中文"]},
-  {id:"多人", en:"Multiplayer", tags:["多人","双人","合作","本地合作","对战","派对","全年龄","触屏","手柄"]},
+  {id:"策略", en:"Strategy", tags:["策略","即时战略","基地建设","殖民模拟","上帝模拟","政治","商业","贸易","架空历史"]},
+  {id:"经营模拟", en:"Sim & Management", tags:["经营","模拟","建造","工厂","自动化","挖矿","合成制作","种田","园艺","做饭","餐厅","商店","钓鱼","送货","生活模拟","太空模拟","沙盒"]},
+  {id:"放置休闲", en:"Idle & Casual", tags:["休闲","放置","点击","升级养成","街机","无尽","短篇","治愈","放松","禅","可爱","解压","经典"]},
+  {id:"经典街机", en:"Arcade Classics", tags:["贪吃蛇","俄罗斯方块","打砖块","乒乓","弹珠台","滚球","堆叠","平衡","刷分","排行榜","计时"]},
+  {id:"体育", en:"Sports", tags:["体育","足球","篮球","棒球","冰球","高尔夫","网球","台球","保龄球","飞镖","滑板","滑雪","游泳","自行车"]},
+  {id:"竞速交通", en:"Racing & Vehicles", tags:["竞速","驾驶","汽车","火车","飞行","飞机","直升机","航海","潜艇","火箭","飞船","UFO"]},
+  {id:"恐怖", en:"Horror", tags:["恐怖","心理恐怖","诡异","克苏鲁","生存","黑暗","氛围","万圣节","永久死亡"]},
+  {id:"抽象整活", en:"Weird & Funny", tags:["抽象","沙雕","搞笑","恶搞","实验","没用","讽刺","扎心","玩具","生成器"]},
+  {id:"动物", en:"Animals", tags:["猫","狗","动物","鸟","鸭子","鸡","企鹅","鱼","鲨鱼","乌龟","青蛙","兔子","老鼠","狐狸","狼","熊","猴子","牛","猪","羊","蜜蜂","蜘蛛","昆虫","恐龙","龙","宠物","电子宠物","收集怪物","动物园"]},
+  {id:"角色", en:"Characters", tags:["机器人","外星人","史莱姆","骷髅","天使","哥布林","幽灵","吸血鬼","怪物","僵尸","巫师","女巫","魔法","骑士","武士","忍者","海盗","维京","超级英雄","间谍"]},
+  {id:"世界观", en:"Settings", tags:["奇幻","科幻","赛博朋克","蒸汽朋克","太阳朋克","反乌托邦","末日","中世纪","西部","神话","民间传说","童话","埃及","日本","中国","黑色电影","时间旅行","时间循环","传送门"]},
+  {id:"场景", en:"Places", tags:["太空","月亮","行星","星星","海底","森林","沙漠","岛","山","洞穴","城市","村庄","城堡","自然"]},
+  {id:"自然节日", en:"Nature & Seasons", tags:["植物","花","树","蘑菇","天气","雨","雪","冬天","火","水","冰","光","影子","圣诞"]},
+  {id:"情感生活", en:"Feelings & Life", tags:["情感","爱","友情","家庭","梦","睡觉","哲学","诗","书","写作","美食","咖啡","时尚","换装","捏人"]},
+  {id:"画风", en:"Art Style", tags:["像素","3D","低模","体素","等距视角","手绘","绘画","涂色","字符画","黑白","多彩","霓虹","蒸汽波","复古","Game Boy"]},
+  {id:"音乐创作", en:"Music & Making", tags:["音乐","音乐节奏","钢琴","吉他","鼓","合成器","芯片音乐","跳舞","画画","拍照","工具","可视化"]},
+  {id:"机制", en:"Mechanics", tags:["物理","重力","磁力","粒子","元胞自动机","程序生成","高难度","简单","快节奏","原型","试玩版"]},
+  {id:"电脑网络", en:"Tech & Learning", tags:["编程","黑客","终端","模拟系统","电脑","互联网","AI","教育","科学","历史","地理","地图","抽卡","合集","中文"]},
+  {id:"引擎", en:"Made With", tags:["PICO-8","Bitsy","Twine","Godot","Unity","GB Studio","RPG Maker","Ren’Py","PuzzleScript","Three.js","Phaser","GameMaker","Scratch","JavaScript","WebGL","开源","游戏创作节","Ludum Dare","GMTK","GGJ","js13k"]},
+  {id:"玩法人数", en:"Players & Controls", tags:["单人","多人","双人","合作","本地合作","对战","派对","全年龄","触屏","手柄","键盘","单手玩","一键"]},
   {id:"来源", en:"Sources", cats:["itch.io 游戏","Vibe Jam 游戏","开源小游戏"]}
 ];
-const TAG_EN = {"最像谁":"Which one are you","梗测试":"Parody tests","人格类型":"Type tests","大五":"Big Five","九型":"Enneagram","恋爱关系":"Love & attachment","黑暗人格":"Dark traits","立场":"Politics & morals","职业":"Career","综艺同款":"TV show","脑力":"Brain power","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button","动漫":"Anime","中世纪":"Medieval","西部":"Western","战争":"War","军事":"Military","机甲":"Mecha","吸血鬼":"Vampire","幽灵":"Ghosts","怪物":"Monsters","外星人":"Aliens","龙":"Dragons","魔法":"Magic","侦探":"Detective","校园":"School","蒸汽朋克":"Steampunk","末日":"Post apocalyptic","海底":"Underwater","自然":"Nature","园艺":"Gardening","冬天":"Winter","圣诞":"Christmas","万圣节":"Halloween","鸟":"Birds","鱼":"Fish","兔子":"Rabbits","熊":"Bears","昆虫":"Insects","马":"Horses","火车":"Trains","汽车":"Cars","飞机":"Airplanes","航海":"Sailing","足球":"Soccer","篮球":"Basketball","高尔夫":"Golf","网球":"Tennis","滑板":"Skateboarding","保龄球":"Bowling","弹珠台":"Pinball","打砖块":"Breakout","贪吃蛇":"Snake","俄罗斯方块":"Tetris","扫雷":"Minesweeper","纸牌接龙":"Solitaire","麻将":"Mahjong","数独":"Sudoku","拼图":"Jigsaw","迷宫":"Maze","记忆":"Memory","编程":"Programming","黑客":"Hacking","科学":"Science","历史":"History","地理":"Geography","体素":"Voxel","等距视角":"Isometric","字符画":"ASCII","黑白":"Black and white","多彩":"Colorful","霓虹":"Neon","蒸汽波":"Vaporwave","放松":"Chill","禅":"Zen","步行模拟":"Walking simulator","叙事":"Narrative","多结局":"Multiple endings","乙女":"Otome","惊悚":"Thriller","心理恐怖":"Psychological horror","诡异":"Creepy","克苏鲁":"Lovecraftian","密室逃脱":"Escape room","找东西":"Hidden object","升级养成":"Upgrades","自动化":"Automation","工厂":"Factory","挖矿":"Mining","合成制作":"Crafting","贸易":"Trading","即时战略":"RTS","自走棋":"Auto battler","卡组构筑":"Deckbuilding","骰子":"Dice","Boss 战":"Boss rush","速通":"Speedrun","高难平台":"Precision platformer","解谜平台":"Puzzle platformer","双摇杆射击":"Twin stick shooter","清版射击":"Shoot 'em up","FPS":"FPS","第三人称":"Third person","清版动作":"Beat 'em up","拳击":"Boxing","摔跤":"Wrestling","武术":"Martial arts","剑":"Swords","射箭":"Archery","破坏":"Destruction","重力":"Gravity","时间旅行":"Time travel","程序生成":"Procedural generation","跳舞":"Dancing","触屏":"Touch friendly","手柄":"Gamepad","全年龄":"Family friendly","合作":"Co-op","对战":"PvP","本地合作":"Local co-op","派对":"Party game","填字":"Crossword","跳棋":"Checkers","武士":"Samurai","骑士":"Knights","巫师":"Wizards","女巫":"Witches","超级英雄":"Superhero","维京":"Vikings","神话":"Mythology","咖啡":"Coffee","绘画":"Painting","拍照":"Photography","时尚":"Fashion","宠物":"Pets","电子宠物":"Virtual pet","收集怪物":"Creature collector","滑雪":"Skiing","攀爬":"Climbing","游泳":"Swimming","自行车":"Cycling","棒球":"Baseball","冰球":"Hockey","台球":"Pool","飞镖":"Darts","钢琴":"Piano","吉他":"Guitar","芯片音乐":"Chiptune","猜单词":"Hangman","猜词":"Wordle"};
+const TAG_EN = {"最像谁":"Which one are you","梗测试":"Parody tests","人格类型":"Type tests","大五":"Big Five","九型":"Enneagram","恋爱关系":"Love & attachment","黑暗人格":"Dark traits","立场":"Politics & morals","职业":"Career","综艺同款":"TV show","脑力":"Brain power","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button","动漫":"Anime","中世纪":"Medieval","西部":"Western","战争":"War","军事":"Military","机甲":"Mecha","吸血鬼":"Vampire","幽灵":"Ghosts","怪物":"Monsters","外星人":"Aliens","龙":"Dragons","魔法":"Magic","侦探":"Detective","校园":"School","蒸汽朋克":"Steampunk","末日":"Post apocalyptic","海底":"Underwater","自然":"Nature","园艺":"Gardening","冬天":"Winter","圣诞":"Christmas","万圣节":"Halloween","鸟":"Birds","鱼":"Fish","兔子":"Rabbits","熊":"Bears","昆虫":"Insects","马":"Horses","火车":"Trains","汽车":"Cars","飞机":"Airplanes","航海":"Sailing","足球":"Soccer","篮球":"Basketball","高尔夫":"Golf","网球":"Tennis","滑板":"Skateboarding","保龄球":"Bowling","弹珠台":"Pinball","打砖块":"Breakout","贪吃蛇":"Snake","俄罗斯方块":"Tetris","扫雷":"Minesweeper","纸牌接龙":"Solitaire","麻将":"Mahjong","数独":"Sudoku","拼图":"Jigsaw","迷宫":"Maze","记忆":"Memory","编程":"Programming","黑客":"Hacking","科学":"Science","历史":"History","地理":"Geography","体素":"Voxel","等距视角":"Isometric","字符画":"ASCII","黑白":"Black and white","多彩":"Colorful","霓虹":"Neon","蒸汽波":"Vaporwave","放松":"Chill","禅":"Zen","步行模拟":"Walking simulator","叙事":"Narrative","多结局":"Multiple endings","乙女":"Otome","惊悚":"Thriller","心理恐怖":"Psychological horror","诡异":"Creepy","克苏鲁":"Lovecraftian","密室逃脱":"Escape room","找东西":"Hidden object","升级养成":"Upgrades","自动化":"Automation","工厂":"Factory","挖矿":"Mining","合成制作":"Crafting","贸易":"Trading","即时战略":"RTS","自走棋":"Auto battler","卡组构筑":"Deckbuilding","骰子":"Dice","Boss 战":"Boss rush","速通":"Speedrun","高难平台":"Precision platformer","解谜平台":"Puzzle platformer","双摇杆射击":"Twin stick shooter","清版射击":"Shoot 'em up","FPS":"FPS","第三人称":"Third person","清版动作":"Beat 'em up","拳击":"Boxing","摔跤":"Wrestling","武术":"Martial arts","剑":"Swords","射箭":"Archery","破坏":"Destruction","重力":"Gravity","时间旅行":"Time travel","程序生成":"Procedural generation","跳舞":"Dancing","触屏":"Touch friendly","手柄":"Gamepad","全年龄":"Family friendly","合作":"Co-op","对战":"PvP","本地合作":"Local co-op","派对":"Party game","填字":"Crossword","跳棋":"Checkers","武士":"Samurai","骑士":"Knights","巫师":"Wizards","女巫":"Witches","超级英雄":"Superhero","维京":"Vikings","神话":"Mythology","咖啡":"Coffee","绘画":"Painting","拍照":"Photography","时尚":"Fashion","宠物":"Pets","电子宠物":"Virtual pet","收集怪物":"Creature collector","滑雪":"Skiing","攀爬":"Climbing","游泳":"Swimming","自行车":"Cycling","棒球":"Baseball","冰球":"Hockey","台球":"Pool","飞镖":"Darts","钢琴":"Piano","吉他":"Guitar","芯片音乐":"Chiptune","猜单词":"Hangman","猜词":"Wordle","鸭子":"Ducks","企鹅":"Penguins","狐狸":"Foxes","狼":"Wolves","老鼠":"Rats","蜜蜂":"Bees","蜘蛛":"Spiders","鲨鱼":"Sharks","乌龟":"Turtles","鸡":"Chickens","牛":"Cows","猪":"Pigs","羊":"Sheep","猴子":"Monkeys","史莱姆":"Slime","骷髅":"Skeletons","恶魔":"Demons","天使":"Angels","哥布林":"Goblins","蘑菇":"Mushrooms","植物":"Plants","花":"Flowers","树":"Trees","森林":"Forest","沙漠":"Desert","岛":"Island","山":"Mountains","洞穴":"Cave","城市":"City","村庄":"Village","城堡":"Castle","餐厅":"Restaurant","商店":"Shop","动物园":"Zoo","月亮":"Moon","星星":"Stars","行星":"Planets","火箭":"Rockets","飞船":"Spaceship","天气":"Weather","雨":"Rain","雪":"Snow","火":"Fire","水":"Water","冰":"Ice","光":"Light","影子":"Shadow","梦":"Dreams","睡觉":"Sleep","爱":"Love","友情":"Friendship","家庭":"Family","情感":"Emotional","哲学":"Philosophical","诗":"Poetry","书":"Books","写作":"Writing","互联网":"Internet","电脑":"Computers","模拟系统":"Fake OS","终端":"Terminal","游戏创作节":"Game jam","原型":"Prototype","试玩版":"Demo","刷分":"High score","排行榜":"Leaderboard","高难度":"Difficult","简单":"Easy","快节奏":"Fast-paced","计时":"Time attack","永久死亡":"Permadeath","单人":"Singleplayer","键盘":"Keyboard","文字指令":"Parser","开放世界":"Open world","收集":"Collectathon","基地建设":"Base building","殖民模拟":"Colony sim","上帝模拟":"God game","送货":"Delivery","潜艇":"Submarine","直升机":"Helicopter","间谍":"Spy","海战":"Naval","幸存者类":"Survivors-like","商业":"Business","政治":"Politics","架空历史":"Alternate history","埃及":"Egypt","日本":"Japan","中国":"China","民间传说":"Folklore","童话":"Fairy tale","黑色电影":"Noir","太阳朋克":"Solarpunk","反乌托邦":"Dystopian","时间循环":"Time loop","传送门":"Portal","磁力":"Magnet","钩索":"Grappling hook","喷气背包":"Jetpack","滚球":"Rolling ball","弹跳":"Bouncing","堆叠":"Stacking","平衡":"Balancing","涂色":"Coloring","捏人":"Character creator","玩具":"Toys","生成器":"Generators","工具":"Tools","可视化":"Visualization","元胞自动机":"Cellular automata","粒子":"Particles","太空模拟":"Space sim","合成":"Merge","泡泡龙":"Bubble shooter","乒乓":"Pong","像素鸟":"Flappy-style","数织":"Nonogram","逻辑":"Logic","脑力训练":"Brain training","反应力":"Reaction","练枪":"Aim trainer","合成器":"Synth","鼓":"Drum"};
 
 const HOME = [
   /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
-  {id:"vbti",     name:"VBTI 氛围编程人格测试", cat:"测试", desc:"8 道题，测出你是哪种 vibe coder。纯属娱乐，没有任何科学依据。", en:["VBTI: Vibe Coder Personality Test","Eight questions to find out what kind of vibe coder you are. For fun only, zero science."], url:"", tags:["人格","扎心"], date:"2026-12-03", abs:5, top:true},
-  {id:"slack",    name:"摸鱼段位鉴定",    cat:"测试", desc:"6 道题，鉴定你的摸鱼水平到了哪个段位。", en:["Slacking Rank Exam","Six questions to certify how advanced your slacking is."], url:"", tags:["摸鱼","上班"], date:"2026-12-03", abs:4},
-  {id:"chat",     name:"群聊物种鉴定",    cat:"测试", desc:"6 道题，看看你在群聊里是哪种生物。", en:["Group Chat Species Test","Six questions to identify what kind of creature you are in a group chat."], url:"", tags:["人格"], date:"2026-12-03", abs:4},
-  {id:"appliance",name:"你上辈子是什么家电", cat:"测试", desc:"6 道题，测出你上辈子是冰箱还是路由器。", en:["Your Past Life as an Appliance","Six questions to learn whether you were a fridge or a router in a past life."], url:"", tags:["人格","玄学"], date:"2026-12-03", abs:5},
+  {id:"vbti",     name:"VBTI 氛围编程人格测试", cat:"测试", desc:"8 道题，测出你是哪种 vibe coder。纯属娱乐，没有任何科学依据。", en:["VBTI: Vibe Coder Personality Test","Eight questions to find out what kind of vibe coder you are. For fun only, zero science."], url:"", tags:["人格","扎心"], date:"2026-12-03", top:true},
+  {id:"slack",    name:"摸鱼段位鉴定",    cat:"测试", desc:"6 道题，鉴定你的摸鱼水平到了哪个段位。", en:["Slacking Rank Exam","Six questions to certify how advanced your slacking is."], url:"", tags:["摸鱼","上班"], date:"2026-12-03"},
+  {id:"chat",     name:"群聊物种鉴定",    cat:"测试", desc:"6 道题，看看你在群聊里是哪种生物。", en:["Group Chat Species Test","Six questions to identify what kind of creature you are in a group chat."], url:"", tags:["人格"], date:"2026-12-03"},
+  {id:"appliance",name:"你上辈子是什么家电", cat:"测试", desc:"6 道题，测出你上辈子是冰箱还是路由器。", en:["Your Past Life as an Appliance","Six questions to learn whether you were a fridge or a router in a past life."], url:"", tags:["人格","玄学"], date:"2026-12-03"},
 
-  {id:"muyu",     name:"电子木鱼",        cat:"整活",   desc:"敲一下功德加一。", en:["Digital Wooden Fish","Tap it. Merit +1."], url:"", tags:["解压","功德"], date:"2026-12-01", abs:5, top:true},
-  {id:"boss",     name:"老板来了",        cat:"小工具", desc:"一键把屏幕切成一张看起来很忙的表格。", en:["Boss Is Coming","One click turns your screen into a very busy-looking spreadsheet."], url:"", tags:["摸鱼","上班"], date:"2026-11-28", abs:4, top:true},
-  {id:"eat",      name:"今天吃什么",      cat:"小工具", desc:"转盘决定午饭，转到不想吃的可以无限重转。", en:["What's for Lunch","A wheel picks your lunch. Don't like it? Spin again, forever."], url:"", tags:["选择困难"], date:"2026-11-25", abs:2, top:true},
-  {id:"fortune",  name:"赛博算命",        cat:"AI 玩具", desc:"输入生日，得到一段完全不准的运势。", en:["Cyber Fortune","Enter your birthday, get a completely inaccurate reading."], url:"", tags:["玄学","AI"], date:"2026-11-22", abs:4, top:true},
-  {id:"snake",    name:"贪吃蛇但蛇会累",  cat:"小游戏", desc:"吃太多会越爬越慢，最后原地躺平。", en:["Snake, but It Gets Tired","The more it eats the slower it crawls, until it lies down for good."], url:"", tags:["经典","躺平"], date:"2026-11-20", abs:4, top:true},
-  {id:"nonsense", name:"废话生成器",      cat:"生成器", desc:"输入一个词，生成一段什么都没说的文章。", en:["Nonsense Generator","Type a word, get a paragraph that says nothing at all."], url:"", tags:["文字","上班"], date:"2026-11-18", abs:3, top:true},
-  {id:"jargon",   name:"黑话翻译机",      cat:"生成器", desc:"把人话翻译成汇报用语，也能翻回来。", en:["Corporate Speak Translator","Turns plain talk into meeting talk, and back again."], url:"", tags:["文字","上班"], date:"2026-11-15", abs:3},
-  {id:"button",   name:"无用按钮",        cat:"整活",   desc:"一个按钮，按了什么都不会发生，但有计数。", en:["Useless Button","A button. Pressing it does nothing. It does keep count."], url:"", tags:["解压"], date:"2026-11-12", abs:5},
-  {id:"fish",     name:"摸鱼倒计时",      cat:"小工具", desc:"距离下班、周末、发工资还有多久。", en:["Slack-Off Countdown","Time left until clock-out, the weekend and payday."], url:"", tags:["摸鱼","上班"], date:"2026-11-10", abs:2},
-  {id:"retreat",  name:"退堂鼓评级器",    cat:"AI 玩具", desc:"描述你想做的事，它判断你几天后会放弃。", en:["Quit Predictor","Tell it your goal. It predicts the day you give up."], url:"", tags:["AI","扎心"], date:"2026-11-08", abs:4},
-  {id:"tomato",   name:"反向番茄钟",      cat:"小工具", desc:"休息 25 分钟，工作 5 分钟。", en:["Reverse Pomodoro","Rest for 25 minutes, work for 5."], url:"", tags:["躺平","效率"], date:"2026-11-05", abs:4},
-  {id:"2048",     name:"2048 但只有 2",   cat:"小游戏", desc:"永远合不出 4，考验的是心态。", en:["2048, but Only 2s","You will never make a 4. It's a test of character."], url:"", tags:["经典","扎心"], date:"2026-11-02", abs:5},
-  {id:"catkey",   name:"猫踩键盘模拟器",  cat:"整活",   desc:"你打字的时候，猫会帮你多打几个。", en:["Cat on Keyboard","While you type, the cat types too."], url:"", tags:["猫","解压"], date:"2026-10-30", abs:4},
-  {id:"excuse",   name:"迟到理由生成器",  cat:"生成器", desc:"每次一个不重样的迟到理由。", en:["Late Excuse Generator","A fresh excuse for being late, every time."], url:"", tags:["文字","上班"], date:"2026-10-27", abs:3},
-  {id:"dino",     name:"小恐龙不想跳",    cat:"小游戏", desc:"按空格它会犹豫一下再跳，有时候干脆不跳。", en:["Dino Won't Jump","Press space. It hesitates. Sometimes it just refuses."], url:"", tags:["经典","躺平"], date:"2026-10-24", abs:4},
-  {id:"praise",   name:"彩虹屁机器人",    cat:"AI 玩具", desc:"不管你说什么，它都夸你。", en:["Flattery Bot","Whatever you say, it praises you."], url:"", tags:["AI","治愈"], date:"2026-10-21", abs:2},
-  {id:"pixelfish",name:"像素鱼缸",        cat:"半成品", desc:"鱼会游，但还没写喂食，所以它们一直很饿。", en:["Pixel Fish Tank","The fish swim. Feeding isn't built yet, so they stay hungry."], url:"", tags:["治愈","没写完"], date:"2026-10-18", abs:3},
-  {id:"name",     name:"项目起名器",      cat:"生成器", desc:"专门给还没开始写的项目起一个很厉害的名字。", en:["Project Namer","Grand names for projects you haven't started yet."], url:"", tags:["文字"], date:"2026-10-15", abs:3},
-  {id:"mine",     name:"扫雷但全是雷",    cat:"小游戏", desc:"第一下必炸，记录的是你点开之前犹豫了多久。", en:["Minesweeper, All Mines","The first click always explodes. It times how long you hesitated."], url:"", tags:["经典","扎心"], date:"2026-10-12", abs:5},
-  {id:"todo",     name:"永远做不完清单",  cat:"半成品", desc:"勾掉一项会自动长出两项。删除功能还没写。", en:["Never-Ending To-Do","Check one off and two more appear. Delete isn't built yet."], url:"", tags:["效率","没写完"], date:"2026-10-09", abs:4},
-  {id:"argue",    name:"杠精陪练",        cat:"AI 玩具", desc:"你说什么它都反驳，用来练习吵架。", en:["Contrarian Sparring","It disagrees with everything you say. Good practice."], url:"", tags:["AI","扎心"], date:"2026-10-06", abs:4},
-  {id:"loading",  name:"永恒进度条",      cat:"整活",   desc:"一个永远停在 99% 的进度条。", en:["Eternal Progress Bar","A progress bar forever stuck at 99%."], url:"", tags:["解压","扎心"], date:"2026-10-03", abs:5},
-  {id:"weather",  name:"心情天气预报",    cat:"半成品", desc:"本来想做天气，后来变成了随机显示一个心情。", en:["Mood Forecast","Was meant to be a weather app. Shows a random mood instead."], url:"", tags:["治愈","没写完"], date:"2026-09-30", abs:3},
-  {id:"color",    name:"随机配色盘",      cat:"小工具", desc:"点一下出五个颜色，好不好看全凭运气。", en:["Random Palette","Five colors per click. Whether they look good is pure luck."], url:"", tags:["设计"], date:"2026-09-27", abs:1}
+  {id:"muyu",     name:"电子木鱼",        cat:"整活",   desc:"敲一下功德加一。", en:["Digital Wooden Fish","Tap it. Merit +1."], url:"", tags:["解压","功德"], date:"2026-12-01", top:true},
+  {id:"boss",     name:"老板来了",        cat:"小工具", desc:"一键把屏幕切成一张看起来很忙的表格。", en:["Boss Is Coming","One click turns your screen into a very busy-looking spreadsheet."], url:"", tags:["摸鱼","上班"], date:"2026-11-28", top:true},
+  {id:"eat",      name:"今天吃什么",      cat:"小工具", desc:"转盘决定午饭，转到不想吃的可以无限重转。", en:["What's for Lunch","A wheel picks your lunch. Don't like it? Spin again, forever."], url:"", tags:["选择困难"], date:"2026-11-25", top:true},
+  {id:"fortune",  name:"赛博算命",        cat:"AI 玩具", desc:"输入生日，得到一段完全不准的运势。", en:["Cyber Fortune","Enter your birthday, get a completely inaccurate reading."], url:"", tags:["玄学","AI"], date:"2026-11-22", top:true},
+  {id:"snake",    name:"贪吃蛇但蛇会累",  cat:"小游戏", desc:"吃太多会越爬越慢，最后原地躺平。", en:["Snake, but It Gets Tired","The more it eats the slower it crawls, until it lies down for good."], url:"", tags:["经典","躺平"], date:"2026-11-20", top:true},
+  {id:"nonsense", name:"废话生成器",      cat:"生成器", desc:"输入一个词，生成一段什么都没说的文章。", en:["Nonsense Generator","Type a word, get a paragraph that says nothing at all."], url:"", tags:["文字","上班"], date:"2026-11-18", top:true},
+  {id:"jargon",   name:"黑话翻译机",      cat:"生成器", desc:"把人话翻译成汇报用语，也能翻回来。", en:["Corporate Speak Translator","Turns plain talk into meeting talk, and back again."], url:"", tags:["文字","上班"], date:"2026-11-15"},
+  {id:"button",   name:"无用按钮",        cat:"整活",   desc:"一个按钮，按了什么都不会发生，但有计数。", en:["Useless Button","A button. Pressing it does nothing. It does keep count."], url:"", tags:["解压"], date:"2026-11-12"},
+  {id:"fish",     name:"摸鱼倒计时",      cat:"小工具", desc:"距离下班、周末、发工资还有多久。", en:["Slack-Off Countdown","Time left until clock-out, the weekend and payday."], url:"", tags:["摸鱼","上班"], date:"2026-11-10"},
+  {id:"retreat",  name:"退堂鼓评级器",    cat:"AI 玩具", desc:"描述你想做的事，它判断你几天后会放弃。", en:["Quit Predictor","Tell it your goal. It predicts the day you give up."], url:"", tags:["AI","扎心"], date:"2026-11-08"},
+  {id:"tomato",   name:"反向番茄钟",      cat:"小工具", desc:"休息 25 分钟，工作 5 分钟。", en:["Reverse Pomodoro","Rest for 25 minutes, work for 5."], url:"", tags:["躺平","效率"], date:"2026-11-05"},
+  {id:"2048",     name:"2048 但只有 2",   cat:"小游戏", desc:"永远合不出 4，考验的是心态。", en:["2048, but Only 2s","You will never make a 4. It's a test of character."], url:"", tags:["经典","扎心"], date:"2026-11-02"},
+  {id:"catkey",   name:"猫踩键盘模拟器",  cat:"整活",   desc:"你打字的时候，猫会帮你多打几个。", en:["Cat on Keyboard","While you type, the cat types too."], url:"", tags:["猫","解压"], date:"2026-10-30"},
+  {id:"excuse",   name:"迟到理由生成器",  cat:"生成器", desc:"每次一个不重样的迟到理由。", en:["Late Excuse Generator","A fresh excuse for being late, every time."], url:"", tags:["文字","上班"], date:"2026-10-27"},
+  {id:"dino",     name:"小恐龙不想跳",    cat:"小游戏", desc:"按空格它会犹豫一下再跳，有时候干脆不跳。", en:["Dino Won't Jump","Press space. It hesitates. Sometimes it just refuses."], url:"", tags:["经典","躺平"], date:"2026-10-24"},
+  {id:"praise",   name:"彩虹屁机器人",    cat:"AI 玩具", desc:"不管你说什么，它都夸你。", en:["Flattery Bot","Whatever you say, it praises you."], url:"", tags:["AI","治愈"], date:"2026-10-21"},
+  {id:"pixelfish",name:"像素鱼缸",        cat:"半成品", desc:"鱼会游，但还没写喂食，所以它们一直很饿。", en:["Pixel Fish Tank","The fish swim. Feeding isn't built yet, so they stay hungry."], url:"", tags:["治愈","没写完"], date:"2026-10-18"},
+  {id:"name",     name:"项目起名器",      cat:"生成器", desc:"专门给还没开始写的项目起一个很厉害的名字。", en:["Project Namer","Grand names for projects you haven't started yet."], url:"", tags:["文字"], date:"2026-10-15"},
+  {id:"mine",     name:"扫雷但全是雷",    cat:"小游戏", desc:"第一下必炸，记录的是你点开之前犹豫了多久。", en:["Minesweeper, All Mines","The first click always explodes. It times how long you hesitated."], url:"", tags:["经典","扎心"], date:"2026-10-12"},
+  {id:"todo",     name:"永远做不完清单",  cat:"半成品", desc:"勾掉一项会自动长出两项。删除功能还没写。", en:["Never-Ending To-Do","Check one off and two more appear. Delete isn't built yet."], url:"", tags:["效率","没写完"], date:"2026-10-09"},
+  {id:"argue",    name:"杠精陪练",        cat:"AI 玩具", desc:"你说什么它都反驳，用来练习吵架。", en:["Contrarian Sparring","It disagrees with everything you say. Good practice."], url:"", tags:["AI","扎心"], date:"2026-10-06"},
+  {id:"loading",  name:"永恒进度条",      cat:"整活",   desc:"一个永远停在 99% 的进度条。", en:["Eternal Progress Bar","A progress bar forever stuck at 99%."], url:"", tags:["解压","扎心"], date:"2026-10-03"},
+  {id:"weather",  name:"心情天气预报",    cat:"半成品", desc:"本来想做天气，后来变成了随机显示一个心情。", en:["Mood Forecast","Was meant to be a weather app. Shows a random mood instead."], url:"", tags:["治愈","没写完"], date:"2026-09-30"},
+  {id:"color",    name:"随机配色盘",      cat:"小工具", desc:"点一下出五个颜色，好不好看全凭运气。", en:["Random Palette","Five colors per click. Whether they look good is pure luck."], url:"", tags:["设计"], date:"2026-09-27"}
 ];
 HOME.forEach(p => { p.cat = "本站自制"; p.top = false; });
 
 /* ============================================================
    收录的网站。每个一行：
-   X(短名, 分类, 网址, [中文名, 中文简介], [英文名, 英文简介], [标签], 抽象指数1~5, 封面图地址, 是否站长推荐)
+   X(短名, 分类, 网址, [中文名, 中文简介], [英文名, 英文简介], [标签], 0, 封面图地址, 是否站长推荐)
    封面图填对方网站的分享图地址；留空或加载失败就显示彩色字块。
    ============================================================ */
-const X = (id, cat, url, zh, en, tags, abs, img, top) => ({id, cat, url, name: zh[0], desc: zh[1], en, tags, abs, img: img || "", top: !!top, date: "2026-12-03"});
+const X = (id, cat, url, zh, en, tags, _unused, img, top) => ({id, cat, url, name: zh[0], desc: zh[1], en, tags, img: img || "", top: !!top, date: "2026-12-03"});
 const EXT = [
   /* —— 心理测试专栏 —— */
   X("q-hhyq1","心理测试","https://111lucky.github.io/",["你是《后会友期》里的谁（45 题版）", "综艺《后会友期》的同人测试：45 道生活化小题，凭直觉选，看你最像哪位嘉宾。非官方。"],["Which “Hou Hui You Qi” Guest Are You? (45 questions)", "A fan quiz for the hit Chinese reunion show: 45 everyday questions to match you with a guest. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
@@ -934,13 +946,11 @@ const PROJECTS = [...EXT, ...HOME];
 const SRC = {vj26:["Vibe Jam 2026 参赛作品","Vibe Jam 2026 entry"], vj25:["Vibe Jam 2025 参赛作品","Vibe Jam 2025 entry"], osg:["开源网页小游戏","Open-source browser game"]};
 function fromBulk(s){
   const src = SRC[s.y] || SRC.osg, tags = s.t || [];
-  const rank = s.r && s.r <= 100 ? s.r : 0;
   const who = s.y === "osg" ? (s.x ? {name: s.x, href: s.gh, where: "GitHub"} : null) : (s.x ? {name: "@" + s.x, href: "https://x.com/" + s.x, where: "X"} : null);
   return {id: s.i, url: s.u, name: s.n, tags, bulk: true, img: s.g || "", who, src: src,
     cat: s.y === "osg" ? "开源小游戏" : "Vibe Jam 游戏",
-    desc: src[0] + (s.a ? `，获奖：${s.a}` : rank ? `，最终排名第 ${rank}` : "") + (tags.length ? `。类型：${tags.join(" / ")}` : ""),
-    en: [s.n, (s.d || src[1]) + (s.a ? ` (${src[1]}, award: ${s.a})` : rank ? ` (${src[1]}, ranked #${rank})` : s.d ? ` (${src[1]})` : "")],
-    abs: s.a || (rank && rank <= 10) ? 5 : rank && rank <= 50 ? 4 : s.y === "osg" ? 2 : 3,
+    desc: src[0] + (tags.length ? `。类型：${tags.join(" / ")}` : ""),
+    en: [s.n, s.d ? `${s.d} (${src[1]})` : src[1]],
     date: s.y === "vj25" ? "2025-04-01" : "2026-12-03"};
 }
 
@@ -960,7 +970,7 @@ const tagName = t => LANG === "en" ? (TAG_EN[t] || t) : t;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
-const PAGE = 60;
+const PAGE = 72;
 const state = {cat:"全部", group:"", tag:"", q:"", limit: PAGE};
 const groupOf = id => GROUPS.find(g => g.id === id);
 /* 每个大类、专区、标签都有自己的页面，地址形如 #tag-snake、#group-action、#cat-psych-tests */
@@ -994,7 +1004,6 @@ const extFlag = p => p.url ? "" : L("自制", "Homemade");
 function card(p, flag){
   return link(p, "card", `${thumb(p, flag === undefined ? extFlag(p) : flag)}<span class="nm">${esc(pname(p))}</span><span class="ds">${esc(pdesc(p))}</span>`);
 }
-const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
 const newest = [...PROJECTS].sort((a, b) => b.date.localeCompare(a.date));
 
 function applyStatic(){
@@ -1036,7 +1045,7 @@ function renderStatic(){
   state.count = count; state.ccount = ccount;
   $("dir").innerHTML = GROUPS.map(g => {
     const items = g.cats ? g.cats.filter(c => ccount[c]).map(c => `<a class="linkbtn" href="${hrefOf("cat", c)}">${esc(catName(c))}</a>`)
-                         : g.tags.filter(t => count[t]).map(t => `<a class="linkbtn" href="${hrefOf("tag", t)}" title="${count[t]}">${esc(tagName(t))}</a>`);
+                         : g.tags.filter(t => count[t] >= 5).map(t => `<a class="linkbtn" href="${hrefOf("tag", t)}" title="${count[t]}">${esc(tagName(t))}</a>`);
     return items.length ? `<dt><a class="linkbtn" href="${hrefOf("group", g.id)}">${esc(groupName(g))}</a></dt><dd>${items.join("")}</dd>` : "";
   }).join("");
   renderToggle();
@@ -1104,7 +1113,7 @@ function renderCat(r){
   const count = state.count || {}, ccount = state.ccount || {};
   const sub = !g ? [] : g.cats
     ? g.cats.filter(c => ccount[c]).map(c => `<a href="${hrefOf("cat", c)}"${r.kind === "cat" && c === r.val ? ' aria-current="page"' : ""}>${esc(catName(c))}</a>`)
-    : g.tags.filter(t => count[t]).map(t => `<a href="${hrefOf("tag", t)}"${r.kind === "tag" && t === r.val ? ' aria-current="page"' : ""}>${esc(tagName(t))}</a>`);
+    : g.tags.filter(t => count[t] >= 5).map(t => `<a href="${hrefOf("tag", t)}"${r.kind === "tag" && t === r.val ? ' aria-current="page"' : ""}>${esc(tagName(t))}</a>`);
   $("csub").innerHTML = g ? `<a href="${hrefOf("group", g.id)}"${r.kind === "group" ? ' aria-current="page"' : ""}>${L("全部", "All")}</a>` + sub.join("") : "";
   const rest = list.length - cstate.limit;
   $("cgrid").innerHTML = list.length
@@ -1719,13 +1728,13 @@ function fromItch(a){
   return {id: "it-" + au + "-" + sl, url: `https://${au}.itch.io/${sl}`, name: n, tags: t, bulk: true, cat: "itch.io 游戏",
     img: g ? "https://img.itch.zone/" + g : "", who: {name: au, href: `https://${au}.itch.io`, where: "itch.io"},
     desc: "itch.io 上的免费网页游戏" + (t.length ? `。标签：${t.join(" / ")}` : ""), en: [n, d || "A free browser game on itch.io"],
-    abs: t.some(x => ["抽象","沙雕","梗"].includes(x)) ? 5 : t.some(x => ["搞笑","恶搞","实验"].includes(x)) ? 4 : 3, date: "2026-12-03"};
+    date: "2026-12-03"};
 }
 function addAll(list, conv){ list.forEach(s => { const p = conv(s); if (byId[p.id]) return; PROJECTS.push(p); byId[p.id] = p; }); renderAll(); }
 const getJSON = f => fetch(f).then(r => r.ok ? r.json() : []).catch(() => []);
 (async () => {
   addAll(await getJSON("sites.json"), fromBulk);
-  for (let k = 1; k <= 8; k++) addAll(await getJSON(`itch-${k}.json`), fromItch);
+  for (let k = 1; k <= 10; k++) addAll(await getJSON(`itch-${k}.json`), fromItch);
 })();
 </script>
 </body>
