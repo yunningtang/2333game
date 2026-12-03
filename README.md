@@ -4,7 +4,8 @@
 
 An old-school portal that lists fun websites made by other people: quizzes, browser games, useless sites, art and music toys. Click a card to open the site. Chinese and English, switchable in the top-right corner.
 
-- 整个站就是 `index.html` 一个文件，没有构建步骤，没有数据库。
+- 整个站是 `index.html` 加一个数据文件 `sites.json`，没有构建步骤，没有数据库。
+- `sites.json` 是批量收录的网站：2025 和 2026 两届 Vibe Jam 的公开参赛游戏，以及 GitHub 上 leereilly/games 清单里能在浏览器里玩的开源游戏。只收了检查时能打开的链接。
 - 收录新网站：在 `index.html` 的 `EXT` 里加一行 `X(短名, 分类, 网址, [中文名, 中文简介], [英文名, 英文简介], [标签], 抽象指数, 封面图地址)`。
 - 封面图用的是对方网站自己的分享图地址，加载不出来会自动换成彩色字块。
 - 「本站自制」分类是站长自己写的小玩意，本体在 `GAMES` 里。

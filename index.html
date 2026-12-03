@@ -47,15 +47,20 @@ button{font:inherit;cursor:pointer}
 .head .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:14px;padding-bottom:14px}
 .logo{display:flex;align-items:center;gap:14px}
 .logo:hover{text-decoration:none}
-.logo-tiles{display:flex;gap:5px}
+.logo-tiles{display:flex;gap:7px;padding:6px 14px 16px 4px}
 .logo-tiles b{width:40px;height:46px;display:grid;place-items:center;font:400 34px/1 var(--display);color:#fff;
-  background:var(--orange);border:2px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink);transition:transform .15s}
-.logo-tiles b:nth-child(1){background:var(--green);transform:rotate(-6deg)}
-.logo-tiles b:nth-child(2){transform:rotate(4deg) translateY(-2px)}
-.logo-tiles b:nth-child(3){transform:rotate(-3deg) translateY(2px)}
-.logo-tiles b:nth-child(4){transform:rotate(7deg)}
-.logo:hover .logo-tiles b{transform:translateY(-4px)}
-@media (prefers-reduced-motion:reduce){.logo-tiles b{transition:none}}
+  background:var(--orange);border:2px solid var(--ink);border-radius:8px;box-shadow:0 4px 0 var(--ink)}
+.logo-tiles b:nth-child(1){background:var(--green);transform:rotate(-14deg) translateY(-4px);border-radius:50% 8px 8px 8px}
+.logo-tiles b:nth-child(2){transform:rotate(90deg);background:var(--panel);color:var(--orange-deep)}
+.logo-tiles b:nth-child(3){transform:scaleX(-1) rotate(-8deg) translateY(5px);background:var(--ink);border-radius:8px 8px 50% 8px}
+.logo-tiles b:nth-child(4){transform-origin:0 0;transform:rotate(24deg) translate(4px,6px);animation:dangle 2.4s ease-in-out infinite alternate}
+@keyframes dangle{from{transform:rotate(16deg) translate(4px,6px)}to{transform:rotate(34deg) translate(4px,6px)}}
+.logo:hover .logo-tiles b:nth-child(2){transform:rotate(450deg);transition:transform .6s}
+@media (prefers-reduced-motion:reduce){.logo-tiles b:nth-child(4){animation:none}.logo:hover .logo-tiles b:nth-child(2){transition:none;transform:rotate(90deg)}}
+.logo-name span{display:inline-block}
+.logo-name span:nth-child(1){transform:translateY(-5px) rotate(-8deg);font-size:1.25em}
+.logo-name span:nth-child(2){transform:translateY(6px) rotate(6deg);font-size:.8em;color:var(--orange-deep)}
+.logo-name span:nth-child(3){transform:rotate(-3deg) scaleY(1.3)}
 .logo-name{font:400 30px/1 var(--display);color:var(--green-deep);letter-spacing:2px}
 .logo-sub{display:block;font:12px/1.4 var(--body);color:var(--mute);letter-spacing:3px;margin-top:4px}
 .search{flex:1 1 300px;min-width:0}
@@ -128,6 +133,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 /* 分类速查：文字链接列表 */
 .dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:12px}
 .dir dt{font-weight:700;color:#fff;background:var(--green);padding:0 8px;border-radius:2px;align-self:start;white-space:nowrap}
+.dir .more{color:var(--orange-deep);font-weight:700}
 .dir dd{margin:0;display:flex;flex-wrap:wrap;gap:0 12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
 .linkbtn{border:0;background:none;padding:0;color:var(--ink)}
 .linkbtn:hover{color:var(--orange-deep);text-decoration:underline}
@@ -315,7 +321,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 <div class="head"><div class="wrap">
   <a class="logo" href="#top" id="top">
     <span class="logo-tiles"><b>2</b><b>3</b><b>3</b><b>3</b></span>
-    <span><span class="logo-name" data-en="games">小游戏</span><span class="logo-sub" data-en="IF IT RUNS, IT SHIPS">能跑就行 · VIBE CODING</span></span>
+    <span><span class="logo-name" data-en="<span>g</span><span>a</span><span>mes</span>"><span>小</span><span>游</span><span>戏</span></span><span class="logo-sub" data-en="IF IT RUNS, IT SHIPS">能跑就行 · VIBE CODING</span></span>
   </a>
   <div class="search">
     <form id="searchform" role="search">
@@ -367,6 +373,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
       <div class="pad note">
         <p data-en="This is a directory of fun websites made by other people. Clicking a card opens that site in a new tab; this site only links to them.">这里收录的是别人做的好玩网站。点一下卡片会在新标签页打开对方的网站，本站只是指路。</p>
         <p data-en="Cards tagged “Homemade” are the webmaster's own small toys and open right here.">带「自制」角标的是站长自己写的小玩意，点开直接在本站玩。</p>
+        <p data-en="The “Vibe Jam Games” category is imported in bulk from the public entry lists of the 2025 and 2026 Vibe Jam, and “Open-Source Games” from a public list on GitHub. The webmaster has not played them one by one.">「Vibe Jam 游戏」是从 2025 和 2026 两届 Vibe Jam 的公开参赛名单批量收录的，「开源小游戏」来自 GitHub 上的公开清单，站长没有逐个玩过。</p>
         <p data-en="Found a dead link, or know a site that belongs here? Tell the webmaster.">发现链接挂了，或者有想推荐的网站，告诉站长。</p>
       </div>
     </section>
@@ -392,9 +399,9 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
    收录别人的网站：在下面 EXT 里加一行 X(...)。
    本站自制的小项目在 HOME 里，本体写在 GAMES 里。
    ============================================================ */
-const CATS = ["测试","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"];
-const CAT_EN = {"全部":"All","测试":"Quizzes","小游戏":"Games","多人对战":"Multiplayer","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","本站自制":"Homemade"};
-const TAG_EN = {"人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese"};
+const CATS = ["测试","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","Vibe Jam 游戏","开源小游戏","本站自制"];
+const CAT_EN = {"全部":"All","测试":"Quizzes","小游戏":"Games","多人对战":"Multiplayer","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games","本站自制":"Homemade"};
+const TAG_EN = {"抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese"};
 
 const HOME = [
   /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
@@ -453,8 +460,9 @@ const EXT = [
   X("circle","测试","https://neal.fun/perfect-circle/",["画一个完美的圆","徒手画圆，网站给你打分。比想象中难。"],["Draw a Perfect Circle","Draw a circle freehand and get scored. Harder than it sounds."],["手速","画画"],4),
 
   /* —— 小游戏 —— */
+  X("100b","小游戏","https://100bcards.com/",["1000亿分之一（人生抽卡）","《人生重开模拟器》作者的新作：把历史上存在过的约 1000 亿人做成一个卡池，免费撕卡包，看你能抽到谁。"],["1 in 100 Billion","From the maker of Life Restart Simulator: every human who ever lived, about 100 billion, in one card pool. Open free packs and see who you pull."],["抽卡","中文","扎心"],5,"",true),
   X("infinitecraft","小游戏","https://neal.fun/infinite-craft/",["Infinite Craft 无限合成","从水、火、风、土开始，两两合成，能合出几乎任何东西。"],["Infinite Craft","Start with water, fire, wind and earth, and combine your way to almost anything."],["AI","烧脑"],5,"",true),
-  X("password","小游戏","https://neal.fun/password-game/",["The Password Game 密码游戏","设一个密码，但规则一条比一条离谱。"],["The Password Game","Choose a password. The rules get more unreasonable with every step."],["烧脑","扎心"],5,"",true),
+  X("password","小游戏","https://neal.fun/password-game/",["The Password Game 密码游戏","设一个密码，但规则一条比一条离谱。"],["The Password Game","Choose a password. The rules get more unreasonable with every step."],["烧脑","扎心"],5,""),
   X("liferestart","小游戏","https://liferestart.syaro.io/",["人生重开模拟器","分配天赋和属性，然后看你这辈子随机过成什么样。"],["Life Restart Simulator","Pick talents and stats, then watch a randomly generated life play out. Chinese only."],["文字","中文","扎心"],5,"",true),
   X("play2048","小游戏","https://play2048.co/",["2048","滑动合并数字，合出 2048。"],["2048","Slide and merge tiles until you reach 2048."],["经典","烧脑"],1,"https://play2048.co/ogImage.jpg"),
   X("alchemy","小游戏","https://littlealchemy2.com/",["Little Alchemy 2 小小炼金术","把元素拖到一起合成新东西，一共几百种。"],["Little Alchemy 2","Drag elements together to make new ones. There are hundreds."],["经典","烧脑"],2,"https://littlealchemy2.com/static/img/little-alchemy-2-fb-thumbnail.jpg"),
@@ -531,6 +539,19 @@ const EXT = [
 
 const PROJECTS = [...EXT, ...HOME];
 
+/* 批量收录的网站放在 sites.json 里（Vibe Jam 参赛游戏、开源网页小游戏），页面打开后再加载 */
+const SRC = {vj26:["Vibe Jam 2026 参赛作品","Vibe Jam 2026 entry"], vj25:["Vibe Jam 2025 参赛作品","Vibe Jam 2025 entry"], osg:["开源网页小游戏","Open-source browser game"]};
+function fromBulk(s){
+  const src = SRC[s.y] || SRC.osg, tags = s.t || [];
+  const rank = s.r && s.r <= 100 ? s.r : 0;
+  return {id: s.i, url: s.u, name: s.n, tags, bulk: true,
+    cat: s.y === "osg" ? "开源小游戏" : "Vibe Jam 游戏",
+    desc: src[0] + (s.a ? `，获奖：${s.a}` : rank ? `，最终排名第 ${rank}` : "") + (tags.length ? `。类型：${tags.join(" / ")}` : ""),
+    en: [s.n, (s.d || src[1]) + (s.a ? ` (${src[1]}, award: ${s.a})` : rank ? ` (${src[1]}, ranked #${rank})` : s.d ? ` (${src[1]})` : "")],
+    abs: s.a || (rank && rank <= 10) ? 5 : rank && rank <= 50 ? 4 : s.y === "osg" ? 2 : 3,
+    date: s.y === "vj25" ? "2025-04-01" : "2026-12-03"};
+}
+
 /* ---------- 语言 ---------- */
 const LKEY = "g2333-lang";
 let LANG = "zh";
@@ -546,7 +567,8 @@ const tagName = t => LANG === "en" ? (TAG_EN[t] || t) : t;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
-const state = {cat:"全部", tag:"", q:""};
+const PAGE = 60;
+const state = {cat:"全部", tag:"", q:"", limit: PAGE};
 
 function hue(s){ let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function thumb(p, flag){
@@ -603,14 +625,15 @@ function renderStatic(){
 
   const count = {};
   PROJECTS.forEach(p => (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1));
-  $("subnav").innerHTML = Object.keys(count).sort((a, b) => count[b] - count[a])
+  $("subnav").innerHTML = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 30)
     .map(t => `<button type="button" data-tag="${esc(t)}">${esc(tagName(t))}</button>`).join("");
   $("hotwords").innerHTML = L(["测试","猫","画画","多人"], ["quiz","cat","draw","multiplayer"])
     .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
 
   $("dir").innerHTML = CATS.map(c => {
     const items = PROJECTS.filter(p => p.cat === c);
-    return items.length ? `<dt>${esc(catName(c))}</dt><dd>${items.map(p => link(p, "linkbtn", esc(pname(p)))).join("")}</dd>` : "";
+    const more = items.length > 24 ? `<button type="button" class="linkbtn more" data-cat="${esc(c)}">${L(`查看全部 ${items.length} 个 »`, `See all ${items.length} »`)}</button>` : "";
+    return items.length ? `<dt>${esc(catName(c))}</dt><dd>${items.slice(0, 24).map(p => link(p, "linkbtn", esc(pname(p)))).join("")}${more}</dd>` : "";
   }).join("");
 
   renderRandom();
@@ -619,7 +642,8 @@ function renderStatic(){
 }
 
 function renderRandom(){
-  const pool = EXT.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+  const all = PROJECTS.filter(p => p.url), pool = [];
+  while (pool.length < Math.min(10, all.length)){ const p = all[Math.floor(Math.random() * all.length)]; if (!pool.includes(p)) pool.push(p); }
   $("newest").innerHTML = pool.map(p => `<li>${link(p, "linkbtn", esc(pname(p)))}<span class="stars">${esc(catName(p.cat))}</span></li>`).join("");
 }
 
@@ -630,9 +654,10 @@ function renderGrid(){
     (!state.tag || (p.tags || []).includes(state.tag)) &&
     (!q || [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase().includes(q)));
   $("shown").textContent = list.length;
+  const rest = list.length - state.limit;
   $("grid").innerHTML = list.length
-    ? list.map(p => card(p)).join("")
-    : `<p class="empty">${L("没找到。换个词试试，或者催站长去写一个。", "Nothing found. Try another word, or nag the webmaster to build it.")}</p>`;
+    ? list.slice(0, state.limit).map(p => card(p)).join("") + (rest > 0 ? `<p class="empty"><button type="button" class="g-btn" id="more">${L(`再加载 ${Math.min(PAGE, rest)} 个（还剩 ${rest} 个）`, `Load ${Math.min(PAGE, rest)} more (${rest} left)`)}</button></p>` : "")
+    : `<p class="empty">${L("没找到。换个词试试，或者催站长去收录一个。", "Nothing found. Try another word, or nag the webmaster to add it.")}</p>`;
   document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
   document.querySelectorAll("[data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag));
 }
@@ -1163,33 +1188,38 @@ document.addEventListener("click", e => {
   if (t.id === "dlg-close") return closeProject();
   if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.id === "shuffle") return renderRandom();
+  if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
   if (t.dataset.visit) return pushHistory(t.dataset.visit);
   if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
   if (t.dataset.cat !== undefined){
-    state.cat = t.dataset.cat; state.tag = ""; state.q = ""; $("q").value = "";
+    state.cat = t.dataset.cat; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE;
     renderGrid();
-    if (t.closest("#nav") && state.cat !== "全部") toAll();
+    if ((t.closest("#nav") || t.closest("#dir")) && state.cat !== "全部") toAll();
     return;
   }
   if (t.dataset.tag !== undefined){
-    state.tag = state.tag === t.dataset.tag ? "" : t.dataset.tag; state.cat = "全部";
+    state.tag = state.tag === t.dataset.tag ? "" : t.dataset.tag; state.cat = "全部"; state.limit = PAGE;
     renderGrid(); toAll();
     return;
   }
   if (t.dataset.word !== undefined){
-    $("q").value = state.q = t.dataset.word; state.cat = "全部"; state.tag = "";
+    $("q").value = state.q = t.dataset.word; state.cat = "全部"; state.tag = ""; state.limit = PAGE;
     renderGrid(); toAll();
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("mask").classList.contains("on")) closeProject(); });
-$("q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; state.limit = PAGE; renderGrid(); });
 $("searchform").addEventListener("submit", e => {
   e.preventDefault(); state.q = $("q").value; renderGrid();
   $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
 renderAll();
+fetch("sites.json").then(r => r.ok ? r.json() : []).then(list => {
+  list.forEach(s => { if (byId[s.i]) return; const p = fromBulk(s); PROJECTS.push(p); byId[p.id] = p; });
+  renderAll();
+}).catch(() => {});
 </script>
 </body>
 </html>
