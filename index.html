@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2333 小游戏</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23f26a1b'/%3E%3Cg fill='none' stroke='%23151a12' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 12.5l5.5 3.6-5.5 3.6'/%3E%3Cpath d='M29.5 12.5L24 16.1l5.5 3.6'/%3E%3Cpath d='M11.5 24.5c0 5.2 2.4 7.8 5 7.8s3.5-2.4 3.5-5.3c0 2.9.9 5.3 3.5 5.3s5-2.6 5-7.8' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -38,20 +39,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* 站头：吸顶 */
 .head{position:sticky;top:0;z-index:5;background:rgba(244,245,241,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .head .wrap{display:flex;align-items:center;gap:20px;padding-top:10px;padding-bottom:10px}
-.logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo-tiles{display:flex;gap:4px;padding:2px 8px 6px 2px}
-.logo-tiles b{width:27px;height:31px;display:grid;place-items:center;font:800 19px/1 var(--display);color:#fff;background:var(--orange);border-radius:7px}
-.logo-tiles b:nth-child(1){background:var(--green);transform:rotate(-14deg) translateY(-2px);border-radius:50% 7px 7px 7px}
-.logo-tiles b:nth-child(2){transform:rotate(90deg);background:var(--panel);color:var(--orange-deep);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.logo-tiles b:nth-child(3){transform:scaleX(-1) rotate(-8deg) translateY(3px);background:var(--ink);border-radius:7px 7px 50% 7px}
-.logo-tiles b:nth-child(4){transform-origin:0 0;transform:rotate(24deg) translate(3px,4px);animation:dangle 2.4s ease-in-out infinite alternate}
-@keyframes dangle{from{transform:rotate(16deg) translate(3px,4px)}to{transform:rotate(34deg) translate(3px,4px)}}
-.logo:hover .logo-tiles b:nth-child(2){transform:rotate(450deg);transition:transform .6s}
-@media (prefers-reduced-motion:reduce){.logo-tiles b:nth-child(4){animation:none}.logo:hover .logo-tiles b:nth-child(2){transition:none;transform:rotate(90deg)}}
-.logo-name{font:800 19px/1 var(--display);color:var(--ink);letter-spacing:.5px}
-.logo-name span{display:inline-block}
-.logo-name span:nth-child(1){transform:translateY(-2px) rotate(-6deg)}
-.logo-name span:nth-child(2){transform:translateY(2px) rotate(5deg);color:var(--orange-deep)}
+.logo{display:flex;align-items:center;gap:9px;flex:none}
+.logo-mark{width:38px;height:38px;flex:none;transform:rotate(-7deg);transition:transform .3s}
+.logo:hover .logo-mark{transform:rotate(7deg) scale(1.06)}
+.logo-word{display:flex;font:800 25px/1 var(--display);letter-spacing:-.5px;color:var(--ink)}
+.logo-word i{font-style:normal;display:inline-block;transform-origin:50% 90%}
+.logo-word i:nth-child(3){transform:rotate(11deg) translateY(1px)}
+.logo-word i:nth-child(4){transform:rotate(26deg) translate(2px,3px);color:var(--orange-deep)}
+.logo-name{font:600 14px/1 var(--body);color:var(--mute);margin-left:6px;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){.logo-mark{transition:none}}
 .search{flex:1;min-width:0;max-width:520px;margin-left:auto}
 .search form{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 16px;transition:border-color .15s,box-shadow .15s}
 .search form:focus-within{border-color:var(--green);box-shadow:0 0 0 4px var(--green-wash)}
@@ -365,8 +361,9 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 
 <header class="head"><div class="wrap">
   <a class="logo" href="#top" aria-label="2333">
-    <span class="logo-tiles" aria-hidden="true"><b>2</b><b>3</b><b>3</b><b>3</b></span>
-    <span class="logo-name" data-en="<span>ga</span><span>mes</span>"><span>小</span><span>游戏</span></span>
+    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f26a1b"/><g fill="none" stroke="#151a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 12.5l5.5 3.6-5.5 3.6"/><path d="M29.5 12.5L24 16.1l5.5 3.6"/><path d="M11.5 24.5c0 5.2 2.4 7.8 5 7.8s3.5-2.4 3.5-5.3c0 2.9.9 5.3 3.5 5.3s5-2.6 5-7.8" stroke="#fff"/></g></svg>
+    <span class="logo-word" aria-hidden="true"><i>2</i><i>3</i><i>3</i><i>3</i></span>
+    <span class="logo-name" data-en="games">小游戏</span>
   </a>
   <div class="search">
     <form id="searchform" role="search">
@@ -656,6 +653,10 @@ const BY = {
 };
 EXT.forEach(p => { if (BY[p.id]) p.who = {name: BY[p.id]}; else if (p.cat === "奶娃专题") p.who = {name: "game.0z.hk 奶娃游戏合集", href: "https://game.0z.hk/"}; });
 
+/* 没有分享图的网站，用站长截的图（放在 thumbs/ 里） */
+const SHOTS = ["arealme", "bullshit", "compass", "geofs", "hey", "koalas", "liferestart", "murmur", "nandgame", "nbnhhsh", "paperclips", "sand", "sandspiel", "slop", "tonematrix", "townscaper", "wikigame"];
+EXT.forEach(p => { if (!p.img && SHOTS.includes(p.id)) p.img = "thumbs/" + p.id + ".jpg"; });
+
 const PROJECTS = [...EXT, ...HOME];
 
 /* 批量收录的网站放在 sites.json 里（Vibe Jam 参赛游戏、开源网页小游戏），页面打开后再加载 */
@@ -774,6 +775,7 @@ function renderGrid(){
     (state.cat === "全部" || p.cat === state.cat) &&
     (!state.tag || (p.tags || []).includes(state.tag)) &&
     (!q || [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase().includes(q)));
+  if (state.cat === "全部" && !state.tag && !q) list.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
   $("shown").textContent = list.length;
   const rest = list.length - state.limit;
   $("grid").innerHTML = list.length
