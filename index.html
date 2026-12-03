@@ -135,7 +135,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dir dt:last-of-type,.dir dd:last-of-type{border-bottom:0}
 .linkbtn{border:0;background:none;padding:0;color:var(--mute);text-align:left}
 .linkbtn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.dir .more{color:var(--green-deep);font-weight:700}
+.dir dt .linkbtn{color:var(--ink);font-weight:700}
+.dir dd .linkbtn i{font-style:normal;font-size:11px;color:#a9b0a2;margin-left:3px;font-variant-numeric:tabular-nums}
+#clear{margin-left:auto}
 
 /* 侧栏 */
 aside .box{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 18px 10px}
@@ -380,7 +382,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 </div></div>
 
 <nav class="nav" aria-label="Categories"><div class="wrap" id="nav"></div></nav>
-<div class="subnav"><div class="wrap"><span data-en="Tags">标签</span><span id="subnav" class="taglist"></span></div></div>
+<div class="subnav"><div class="wrap"><span id="sublabel"></span><span id="subnav" class="taglist"></span></div></div>
 
 <div class="wrap main">
   <div class="col">
@@ -401,13 +403,12 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
     </section>
 
     <section class="box" id="allbox">
-      <h2><span data-en="All sites">全部网站</span><small><span data-en="Showing ">共 </span><b id="shown">0</b><span data-en=""> 个</span></small></h2>
-      <div class="tabs" id="tabs"></div>
+      <h2><span id="alltitle">全部网站</span><small><span data-en="">共 </span><b id="shown">0</b><span data-en=" sites"> 个</span></small><button type="button" class="go" id="clear" data-en="Clear filter" hidden>清除筛选</button></h2>
       <div class="pad grid" id="grid"></div>
     </section>
 
     <section class="box">
-      <h2><span data-en="Directory">分类速查</span><small data-en="No pictures, just names">不看图，直接点名字</small></h2>
+      <h2><span data-en="All categories">全部分类</span><small data-en="Pick a category on the left, or a tag on the right">点左边的大类，或者右边的小标签</small></h2>
       <dl class="dir" id="dir"></dl>
     </section>
   </div>
@@ -425,7 +426,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       <h2><span data-en="About this site">关于本站</span></h2>
       <div class="note">
         <p data-en="This is a directory of fun websites made by other people. Tap a card for a preview, description and author, then “Open the site” to go there. This site only links to them.">这里收录的是别人做的好玩网站。点卡片先看预览、简介和作者，再点「打开网站」跳过去，本站只是指路。</p>
-        <p data-en="“Vibe Jam Games” are imported in bulk from the public entry lists of the 2025 and 2026 Vibe Jam, and “Open-Source Games” from a public list on GitHub. The webmaster has not played them one by one.">「Vibe Jam 游戏」来自 2025 和 2026 两届 Vibe Jam 的公开参赛名单，「开源小游戏」来自 GitHub 上的公开清单，站长没有逐个玩过。</p>
+        <p data-en="Most entries are imported in bulk: “itch.io Games” from the public itch.io feeds of top-rated free browser games, “Vibe Jam Games” from the 2025 and 2026 entry lists, and “Open-Source Games” from a public list on GitHub. The webmaster has not played them one by one.">绝大部分是批量收录的：「itch.io 游戏」来自 itch.io 公开订阅源里评分靠前的免费网页游戏，「Vibe Jam 游戏」来自 2025 和 2026 两届的参赛名单，「开源小游戏」来自 GitHub 上的公开清单。站长没有逐个玩过。</p>
         <p data-en="Cards tagged “Homemade” are the webmaster's own small toys and open right here.">带「自制」角标的是站长自己写的小玩意，点开直接在本站玩。</p>
         <p data-en="Found a dead link, or know a site that belongs here? Tell the webmaster.">发现链接挂了，或者有想推荐的网站，告诉站长。</p>
       </div>
@@ -457,9 +458,27 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
    收录别人的网站：在下面 EXT 里加一行 X(...)。
    本站自制的小项目在 HOME 里，本体写在 GAMES 里。
    ============================================================ */
-const CATS = ["测试","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","Vibe Jam 游戏","开源小游戏","本站自制"];
-const CAT_EN = {"全部":"All","奶娃专题":"Naiwa Special","测试":"Quizzes","小游戏":"Games","多人对战":"Multiplayer","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games","本站自制":"Homemade"};
-const TAG_EN = {"抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese"};
+const CATS = ["测试","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制","itch.io 游戏","Vibe Jam 游戏","开源小游戏"];
+const CAT_EN = {"全部":"All","测试":"Quizzes","奶娃专题":"Naiwa Special","小游戏":"Hand-picked Games","多人对战":"Multiplayer Picks","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","本站自制":"Homemade","itch.io 游戏":"itch.io Games","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games"};
+/* 大类 → 小标签，参考老牌小游戏站的分类方式。cats 是专区，tags 是标签 */
+const GROUPS = [
+  {id:"精选", en:"Picks", cats:["测试","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"]},
+  {id:"动作", en:"Action", tags:["动作","格斗","平台跳跃","跑酷","砍杀","弹幕","肉鸽","银河城","忍者","横版","潜行"]},
+  {id:"射击", en:"Shooter", tags:["射击","第一人称","俯视角","太空","僵尸","坦克","塔防","飞行"]},
+  {id:"冒险", en:"Adventure", tags:["冒险","探索","点击解谜","悬疑","奇幻","科幻","海盗","地牢","赛博朋克"]},
+  {id:"角色剧情", en:"RPG & Story", tags:["RPG","回合制","战棋","剧情","视觉小说","互动小说","文字","恋爱"]},
+  {id:"益智", en:"Puzzle", tags:["解谜","消除","推箱子","物理","数学","文字游戏","打字","棋类","烧脑","极简","问答","手速","眼力"]},
+  {id:"策略经营", en:"Strategy & Sim", tags:["策略","经营","模拟","建造","种田","做饭","钓鱼","生活模拟","沙盒","卡牌","桌游"]},
+  {id:"休闲", en:"Casual", tags:["休闲","放置","点击","街机","无尽","一键","单手玩","短篇","治愈","可爱","换装","解压","经典"]},
+  {id:"体育竞速", en:"Sports & Racing", tags:["体育","竞速","驾驶"]},
+  {id:"恐怖", en:"Horror", tags:["恐怖","生存","黑暗","氛围"]},
+  {id:"抽象整活", en:"Weird & Funny", tags:["抽象","沙雕","搞笑","恶搞","实验","没用","讽刺","扎心"]},
+  {id:"画风", en:"Art Style", tags:["像素","3D","低模","手绘","复古"]},
+  {id:"主题", en:"Themes", tags:["猫","狗","动物","青蛙","恐龙","机器人","美食","音乐","音乐节奏","画画","教育","人格","抽卡","AI","地图","合集","中文"]},
+  {id:"多人", en:"Multiplayer", tags:["多人","双人"]},
+  {id:"来源", en:"Sources", cats:["itch.io 游戏","Vibe Jam 游戏","开源小游戏"]}
+];
+const TAG_EN = {"人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button"};
 
 const HOME = [
   /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
@@ -689,7 +708,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
 const PAGE = 60;
-const state = {cat:"全部", tag:"", q:"", limit: PAGE};
+const state = {cat:"全部", group:"", tag:"", q:"", limit: PAGE};
+const groupOf = id => GROUPS.find(g => g.id === id);
+const groupName = g => LANG === "en" ? g.en : g.id;
 
 function hue(s){ let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function thumb(p, flag){
@@ -738,25 +759,21 @@ function renderStatic(){
   $("naiwa").innerHTML = nw.slice(0, 12).map(p => card(p)).join("") +
     `<p class="empty"><button type="button" class="g-btn" data-cat="奶娃专题">${L(`查看全部 ${nw.length} 个奶娃游戏`, `See all ${nw.length} Naiwa games`)}</button></p>`;
 
-  const cats = ["全部", ...CATS];
-  $("nav").innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}">${c === "全部" ? L("首页", "Home") : esc(catName(c))}</button>`).join("");
-  $("tabs").innerHTML = cats.map(c => {
-    const n = c === "全部" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c).length;
-    return `<button type="button" data-cat="${esc(c)}">${esc(catName(c))} (${n})</button>`;
-  }).join("");
+  // 顶部一排：大类
+  $("nav").innerHTML = `<button type="button" data-home="1">${L("首页", "Home")}</button>` +
+    GROUPS.map(g => `<button type="button" data-group="${esc(g.id)}">${esc(groupName(g))}</button>`).join("");
 
-  const count = {};
-  PROJECTS.forEach(p => (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1));
-  $("subnav").innerHTML = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 30)
-    .map(t => `<button type="button" data-tag="${esc(t)}">${esc(tagName(t))}</button>`).join("");
+  // 最下面：全部分类一览
+  const count = {}, ccount = {};
+  PROJECTS.forEach(p => { ccount[p.cat] = (ccount[p.cat] || 0) + 1; (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1); });
+  state.count = count; state.ccount = ccount;
+  $("dir").innerHTML = GROUPS.map(g => {
+    const items = g.cats ? g.cats.filter(c => ccount[c]).map(c => `<button type="button" class="linkbtn" data-cat="${esc(c)}">${esc(catName(c))}<i>${ccount[c]}</i></button>`)
+                         : g.tags.filter(t => count[t]).map(t => `<button type="button" class="linkbtn" data-tag="${esc(t)}" data-g="${esc(g.id)}">${esc(tagName(t))}<i>${count[t]}</i></button>`);
+    return items.length ? `<dt><button type="button" class="linkbtn" data-group="${esc(g.id)}">${esc(groupName(g))}</button></dt><dd>${items.join("")}</dd>` : "";
+  }).join("");
   $("hotwords").innerHTML = L(["测试","猫","画画","多人"], ["quiz","cat","draw","multiplayer"])
     .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
-
-  $("dir").innerHTML = CATS.map(c => {
-    const items = PROJECTS.filter(p => p.cat === c);
-    const more = items.length > 24 ? `<button type="button" class="linkbtn more" data-cat="${esc(c)}">${L(`查看全部 ${items.length} 个 »`, `See all ${items.length} »`)}</button>` : "";
-    return items.length ? `<dt>${esc(catName(c))}</dt><dd>${items.slice(0, 24).map(p => link(p, "linkbtn", esc(pname(p)))).join("")}${more}</dd>` : "";
-  }).join("");
 
   renderRandom();
   $("ranking").innerHTML = [...PROJECTS].sort((a, b) => b.abs - a.abs || b.date.localeCompare(a.date)).slice(0, 10).map((p, i) =>
@@ -769,20 +786,44 @@ function renderRandom(){
   $("newest").innerHTML = pool.map(p => `<li>${link(p, "linkbtn", esc(pname(p)))}<span class="stars">${esc(catName(p.cat))}</span></li>`).join("");
 }
 
+function renderSub(){
+  // 第二排：当前大类下面的小标签；没选大类时显示「精选」里的专区
+  const g = groupOf(state.group) || GROUPS[0], count = state.count || {}, ccount = state.ccount || {};
+  $("sublabel").textContent = groupName(g);
+  $("subnav").innerHTML = g.cats
+    ? g.cats.filter(c => ccount[c]).map(c => `<button type="button" data-cat="${esc(c)}">${esc(catName(c))}</button>`).join("")
+    : g.tags.filter(t => count[t]).map(t => `<button type="button" data-tag="${esc(t)}">${esc(tagName(t))}</button>`).join("");
+}
+
 function renderGrid(){
-  const q = state.q.trim().toLowerCase();
-  const list = PROJECTS.filter(p =>
-    (state.cat === "全部" || p.cat === state.cat) &&
-    (!state.tag || (p.tags || []).includes(state.tag)) &&
-    (!q || [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase().includes(q)));
-  if (state.cat === "全部" && !state.tag && !q) list.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+  const q = state.q.trim().toLowerCase(), g = groupOf(state.group);
+  const gt = g && g.tags ? new Set(g.tags) : null, gc = g && g.cats ? new Set(g.cats) : null;
+  const list = PROJECTS.filter(p => {
+    if (state.cat !== "全部" && p.cat !== state.cat) return false;
+    if (state.tag && !(p.tags || []).includes(state.tag)) return false;
+    if (!state.tag && state.cat === "全部" && gt && !(p.tags || []).some(t => gt.has(t))) return false;
+    if (!state.tag && state.cat === "全部" && gc && !gc.has(p.cat)) return false;
+    if (q){
+      if (!p.s) p.s = [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase();
+      if (!p.s.includes(q)) return false;
+    }
+    return true;
+  });
+  const plain = state.cat === "全部" && !state.tag && !state.group && !q;
+  if (plain) list.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
   $("shown").textContent = list.length;
+  const crumbs = [state.group && groupOf(state.group) ? groupName(groupOf(state.group)) : "", state.cat !== "全部" ? catName(state.cat) : "", state.tag ? tagName(state.tag) : "", q ? `“${state.q.trim()}”` : ""].filter(Boolean);
+  $("alltitle").textContent = crumbs.length ? crumbs.join(" · ") : L("全部网站", "All sites");
+  $("clear").hidden = plain;
   const rest = list.length - state.limit;
   $("grid").innerHTML = list.length
     ? list.slice(0, state.limit).map(p => card(p)).join("") + (rest > 0 ? `<p class="empty"><button type="button" class="g-btn" id="more">${L(`再加载 ${Math.min(PAGE, rest)} 个（还剩 ${rest} 个）`, `Load ${Math.min(PAGE, rest)} more (${rest} left)`)}</button></p>` : "")
     : `<p class="empty">${L("没找到。换个词试试，或者催站长去收录一个。", "Nothing found. Try another word, or nag the webmaster to add it.")}</p>`;
-  document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
-  document.querySelectorAll("[data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag));
+  renderSub();
+  document.querySelectorAll("#nav [data-group]").forEach(b => b.setAttribute("aria-pressed", b.dataset.group === state.group));
+  document.querySelectorAll("#nav [data-home]").forEach(b => b.setAttribute("aria-pressed", plain));
+  document.querySelectorAll("#subnav [data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
+  document.querySelectorAll("#subnav [data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag));
 }
 
 /* 我玩过的：只存在这台设备的浏览器里，存不了也不影响页面 */
@@ -1333,19 +1374,23 @@ document.addEventListener("click", e => {
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
   if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
+  const reset = () => { state.cat = "全部"; state.group = ""; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE; };
+  if (t.dataset.home || t.id === "clear"){ reset(); renderGrid(); if (t.id === "clear") toAll(); else window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  if (t.dataset.group !== undefined){ reset(); state.group = t.dataset.group; renderGrid(); toAll(); return; }
   if (t.dataset.cat !== undefined){
-    state.cat = t.dataset.cat; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE;
-    renderGrid();
-    if ((t.closest("#nav") || t.closest("#dir") || t.closest("#naiwabox")) && state.cat !== "全部") toAll();
-    return;
+    const same = state.cat === t.dataset.cat && t.closest("#subnav");
+    const g = GROUPS.find(x => x.cats && x.cats.includes(t.dataset.cat));
+    reset(); if (!same){ state.cat = t.dataset.cat; state.group = g ? g.id : ""; }
+    renderGrid(); toAll(); return;
   }
   if (t.dataset.tag !== undefined){
-    state.tag = state.tag === t.dataset.tag ? "" : t.dataset.tag; state.cat = "全部"; state.limit = PAGE;
-    renderGrid(); toAll();
-    return;
+    const same = state.tag === t.dataset.tag && t.closest("#subnav"), keep = t.dataset.g || state.group;
+    reset(); state.group = keep; if (!same) state.tag = t.dataset.tag;
+    if (!groupOf(state.group) || !(groupOf(state.group).tags || []).includes(t.dataset.tag)){ const g = GROUPS.find(x => x.tags && x.tags.includes(t.dataset.tag)); state.group = g ? g.id : ""; }
+    renderGrid(); toAll(); return;
   }
   if (t.dataset.word !== undefined){
-    $("q").value = state.q = t.dataset.word; state.cat = "全部"; state.tag = ""; state.limit = PAGE;
+    reset(); $("q").value = state.q = t.dataset.word;
     renderGrid(); toAll();
   }
 });
@@ -1357,10 +1402,19 @@ $("searchform").addEventListener("submit", e => {
 });
 
 renderAll();
-fetch("sites.json").then(r => r.ok ? r.json() : []).then(list => {
-  list.forEach(s => { if (byId[s.i]) return; const p = fromBulk(s); PROJECTS.push(p); byId[p.id] = p; });
-  renderAll();
-}).catch(() => {});
+function fromItch(a){
+  const [au, sl, n, d, g, t] = a;
+  return {id: "it-" + au + "-" + sl, url: `https://${au}.itch.io/${sl}`, name: n, tags: t, bulk: true, cat: "itch.io 游戏",
+    img: g ? "https://img.itch.zone/" + g : "", who: {name: au, href: `https://${au}.itch.io`, where: "itch.io"},
+    desc: "itch.io 上的免费网页游戏" + (t.length ? `。标签：${t.join(" / ")}` : ""), en: [n, d || "A free browser game on itch.io"],
+    abs: t.some(x => ["抽象","沙雕","梗"].includes(x)) ? 5 : t.some(x => ["搞笑","恶搞","实验"].includes(x)) ? 4 : 3, date: "2026-12-03"};
+}
+function addAll(list, conv){ list.forEach(s => { const p = conv(s); if (byId[p.id]) return; PROJECTS.push(p); byId[p.id] = p; }); renderAll(); }
+const getJSON = f => fetch(f).then(r => r.ok ? r.json() : []).catch(() => []);
+(async () => {
+  addAll(await getJSON("sites.json"), fromBulk);
+  for (let k = 1; k <= 4; k++) addAll(await getJSON(`itch-${k}.json`), fromItch);
+})();
 </script>
 </body>
 </html>
