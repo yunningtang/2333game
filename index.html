@@ -97,6 +97,12 @@ button{font:inherit;cursor:pointer}
 .box>h2 small{font-weight:400;font-size:12px;color:var(--mute)}
 .box>h2 small b{color:var(--orange-deep)}
 .pad{padding:10px}
+.theme-naiwa{border-color:#e0b400}
+.theme-naiwa>h2{background:linear-gradient(#fff3b8,#ffd84a);color:#5a4300;border-bottom-color:#e0b400}
+.theme-naiwa>h2 small{color:#7a6200}
+.theme-naiwa .th{--h:48}
+.theme-intro{margin:0;padding:10px 12px 0;font-size:13px;max-width:65ch}
+.theme-naiwa .empty{padding:6px 0 4px}
 
 /* 缩略图 */
 .th{display:block;aspect-ratio:4/3;border:1px solid var(--line);border-radius:3px;overflow:hidden;position:relative;
@@ -292,6 +298,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
   .g-huge{font-size:28px;padding:26px 56px}
   .g-in,.g-ta{font-size:16px;padding:10px}
   .g-out{font-size:15px}
+  .theme-intro{font-size:15px}
   .qz-q{font-size:19px}
   .qz-opt{font-size:16px;padding:14px}
   .dpad{gap:6px}
@@ -340,6 +347,12 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
     <section class="box">
       <h2><span data-en="Webmaster's picks">站长推荐</span><small data-en="Click any card to open the site">点一下直接打开对方网站</small></h2>
       <div class="pad feat" id="feat"></div>
+    </section>
+
+    <section class="box theme-naiwa" id="naiwabox">
+      <h2><span data-en="Special: Naiwa">奶娃专题</span><small data-en="Fan-made games, not affiliated with the official character">网友做的同人小游戏，和官方无关</small></h2>
+      <p class="theme-intro" data-en="Naiwa (also “Milk Frog” or the laughing Nailong) is the 2026 meme version of a yellow cartoon dragon: big head, tiny body, unhinged laugh. People have built a whole shelf of browser games around it, and here they are.">奶娃，也叫奶蛙、大笑奶龙，是 2026 年火起来的那只头大身小、笑得很魔性的黄色小龙。网友围绕它做了一大堆网页小游戏，这里收在一起。</p>
+      <div class="pad grid" id="naiwa"></div>
     </section>
 
     <section class="box" id="historybox" hidden>
@@ -399,8 +412,8 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
    收录别人的网站：在下面 EXT 里加一行 X(...)。
    本站自制的小项目在 HOME 里，本体写在 GAMES 里。
    ============================================================ */
-const CATS = ["测试","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","Vibe Jam 游戏","开源小游戏","本站自制"];
-const CAT_EN = {"全部":"All","测试":"Quizzes","小游戏":"Games","多人对战":"Multiplayer","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games","本站自制":"Homemade"};
+const CATS = ["测试","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","Vibe Jam 游戏","开源小游戏","本站自制"];
+const CAT_EN = {"全部":"All","奶娃专题":"Naiwa Special","测试":"Quizzes","小游戏":"Games","多人对战":"Multiplayer","整活":"Silly","画画音乐":"Art & Music","发呆放松":"Chill","Vibe Coding":"Vibe Coding","Vibe Jam 游戏":"Vibe Jam Games","开源小游戏":"Open-Source Games","本站自制":"Homemade"};
 const TAG_EN = {"抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese"};
 
 const HOME = [
@@ -458,6 +471,52 @@ const EXT = [
   X("arealme","测试","https://www.arealme.com/",["A Real Me 趣味测试","一大堆趣味测试的合集，有中文版。"],["A Real Me","A big collection of fun self-tests, available in many languages."],["人格","合集","中文"],3),
   X("trolley","测试","https://neal.fun/absurd-trolley-problems/",["荒诞电车难题","电车难题，但每一关都比上一关更离谱，做完能看到别人怎么选。"],["Absurd Trolley Problems","Trolley problems that get more ridiculous each level, with stats on what others chose."],["烧脑","没用"],5),
   X("circle","测试","https://neal.fun/perfect-circle/",["画一个完美的圆","徒手画圆，网站给你打分。比想象中难。"],["Draw a Perfect Circle","Draw a circle freehand and get scored. Harder than it sounds."],["手速","画画"],4),
+
+
+  /* —— 奶娃专题：网友做的奶娃（大笑奶龙梗）同人小游戏，和奶龙官方无关 —— */
+  X("nw-hub","奶娃专题","https://game.0z.hk/",["奶娃游戏合集", "专门收录奶娃题材网页小游戏的合集站，有几十个，可以看到每个游戏多少人玩过。"],["Naiwa Games Collection", "A site dedicated to Naiwa-themed browser games, with dozens listed and play counts for each. Chinese only."],["合集", "中文"],5),
+  X("nw-big","奶娃专题","https://yhsome.github.io/BigNaiWa/v1/",["合成大奶娃（原版）", "合成大西瓜的玩法，换成了奶娃：相同的撞在一起，越合越大。"],["Merge the Big Naiwa (original)", "The watermelon-merge game, starring Naiwa: identical ones collide and grow. Chinese only."],["休闲", "中文"],5),
+  X("nw-big-tilt","奶娃专题","https://yunlzzz.github.io/BigNaiWa-shake/",["合成大奶娃 · 倾斜重力版", "合成大奶娃的改版，倾斜手机可以改变重力方向。"],["Merge the Big Naiwa: Tilt Edition", "A remix of the merge game where tilting your phone changes gravity. Chinese only."],["休闲", "中文"],5),
+  X("nw-big-auto","奶娃专题","https://kaerkaifei.github.io/BigNaiWa/",["合成大奶娃 · 自动投放版", "合成大奶娃的另一个改版，棋盘更高，可以开自动投放。"],["Merge the Big Naiwa: Auto-Drop Edition", "Another remix with a taller board and an auto-drop mode. Chinese only."],["休闲", "中文"],4),
+  X("nw-grass","奶娃专题","https://franxisfranxis.github.io/vibecoding_homework_group/",["奶娃的草原大冒险", "vibe coding 课程作业做出来的 3D 闯关游戏：操控几何体奶娃清掉草原上的怪，再打魔王。"],["Naiwa's Grassland Adventure", "A 3D action game made as vibe-coding homework: steer a geometric Naiwa, clear the monsters, beat the boss. Chinese only."],["动作", "射击", "中文"],5),
+  X("nw-big-naiwa","奶娃专题","https://game.0z.hk/game/big-naiwa/",["合成大奶娃", "奶娃题材的合成玩法，相同的撞在一起变大，收录在「奶娃游戏合集」里。"],["合成大奶娃", "A Naiwa-themed fan game (a drop-and-merge game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-nailong-dance","奶娃专题","https://game.0z.hk/game/nailong-dance/",["奶娃街舞", "奶娃题材的节奏游戏，收录在「奶娃游戏合集」里。"],["奶娃街舞", "A Naiwa-themed fan game (a rhythm game) from the Naiwa Games Collection. Chinese only."],["音乐", "中文"],4),
+  X("nw-frog-miner","奶娃专题","https://game.0z.hk/game/frog-miner/",["奶蛙工厂", "奶娃题材的经营放置，收录在「奶娃游戏合集」里。"],["奶蛙工厂", "A Naiwa-themed fan game (a factory idle game) from the Naiwa Games Collection. Chinese only."],["放置", "中文"],4),
+  X("nw-naiwa-kuaipao","奶娃专题","https://game.0z.hk/game/naiwa-kuaipao/",["奶娃快跑", "奶娃题材的跑酷，收录在「奶娃游戏合集」里。"],["奶娃快跑", "A Naiwa-themed fan game (an endless runner) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-xiaowu","奶娃专题","https://game.0z.hk/game/naiwa-xiaowu/",["养成奶娃", "奶娃题材的养成，收录在「奶娃游戏合集」里。"],["养成奶娃", "A Naiwa-themed fan game (a pet-raising game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-travel-milky-frog","奶娃专题","https://game.0z.hk/game/travel-milky-frog/",["奶娃小屋", "奶娃题材的养成，收录在「奶娃游戏合集」里。"],["奶娃小屋", "A Naiwa-themed fan game (a cozy pet game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-milkyfrog-laugh","奶娃专题","https://game.0z.hk/game/milkyfrog-laugh/",["奶蛙狂笑", "奶娃题材的解压小玩具，收录在「奶娃游戏合集」里。"],["奶蛙狂笑", "A Naiwa-themed fan game (a small stress-relief toy) from the Naiwa Games Collection. Chinese only."],["解压", "中文"],4),
+  X("nw-naiwa-2048","奶娃专题","https://game.0z.hk/game/naiwa-2048/",["奶蛙 2048", "奶娃题材的2048 玩法，收录在「奶娃游戏合集」里。"],["奶蛙 2048", "A Naiwa-themed fan game (a 2048-style merge game) from the Naiwa Games Collection. Chinese only."],["烧脑", "中文"],4),
+  X("nw-naiwa-2048-super","奶娃专题","https://game.0z.hk/game/naiwa-2048-super/",["奶娃2048超级版", "奶娃题材的2048 玩法，收录在「奶娃游戏合集」里。"],["奶娃2048超级版", "A Naiwa-themed fan game (a 2048-style merge game) from the Naiwa Games Collection. Chinese only."],["烧脑", "中文"],4),
+  X("nw-gugupeng","奶娃专题","https://game.0z.hk/game/gugupeng/",["奶蛙鼓鼓碰", "奶娃题材的蓄力碰撞对战，收录在「奶娃游戏合集」里。"],["奶蛙鼓鼓碰", "A Naiwa-themed fan game (a charge-and-bump brawler) from the Naiwa Games Collection. Chinese only."],["动作", "中文"],4),
+  X("nw-frog-match","奶娃专题","https://game.0z.hk/game/frog-match/",["奶蛙消消乐", "奶娃题材的三消玩法，收录在「奶娃游戏合集」里。"],["奶蛙消消乐", "A Naiwa-themed fan game (a match-three game) from the Naiwa Games Collection. Chinese only."],["解谜", "中文"],4),
+  X("nw-frog-match-2","奶娃专题","https://game.0z.hk/game/frog-match-2/",["奶蛙消消乐2", "奶娃题材的三消玩法，收录在「奶娃游戏合集」里。"],["奶蛙消消乐2", "A Naiwa-themed fan game (a match-three game) from the Naiwa Games Collection. Chinese only."],["解谜", "中文"],4),
+  X("nw-nai-dou-luo","奶娃专题","https://game.0z.hk/game/nai-dou-luo/",["奶蛙斗罗", "奶娃题材的闯关动作，收录在「奶娃游戏合集」里。"],["奶蛙斗罗", "A Naiwa-themed fan game (an action platformer) from the Naiwa Games Collection. Chinese only."],["动作", "中文"],4),
+  X("nw-naiwa-archive","奶娃专题","https://game.0z.hk/game/naiwa-archive/",["奶蛙档案", "奶娃题材的解压小玩具，收录在「奶娃游戏合集」里。"],["奶蛙档案", "A Naiwa-themed fan game (a small stress-relief toy) from the Naiwa Games Collection. Chinese only."],["解压", "中文"],4),
+  X("nw-naiwa-jump","奶娃专题","https://game.0z.hk/game/naiwa-jump/",["奶蛙一跳", "奶娃题材的跳一跳玩法，收录在「奶娃游戏合集」里。"],["奶蛙一跳", "A Naiwa-themed fan game (a jumping game) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-nailegewa","奶娃专题","https://game.0z.hk/game/nailegewa/",["奶了个蛙", "奶娃题材的电子宠物，收录在「奶娃游戏合集」里。"],["奶了个蛙", "A Naiwa-themed fan game (a virtual pet) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-naiwa-gomoku","奶娃专题","https://game.0z.hk/game/naiwa-gomoku/",["奶蛙五子棋", "奶娃题材的五子棋，收录在「奶娃游戏合集」里。"],["奶蛙五子棋", "A Naiwa-themed fan game (gomoku) from the Naiwa Games Collection. Chinese only."],["桌游", "中文"],4),
+  X("nw-naiwa-run","奶娃专题","https://game.0z.hk/game/naiwa-run/",["奶蛙酷跑", "奶娃题材的跑酷，收录在「奶娃游戏合集」里。"],["奶蛙酷跑", "A Naiwa-themed fan game (an endless runner) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-shenpao","奶娃专题","https://game.0z.hk/game/naiwa-shenpao/",["奶蛙神跑", "奶娃题材的跑酷，收录在「奶娃游戏合集」里。"],["奶蛙神跑", "A Naiwa-themed fan game (an endless runner) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-kuaipao-2","奶娃专题","https://game.0z.hk/game/naiwa-kuaipao-2/",["奶蛙快跑2", "奶娃题材的跑酷，收录在「奶娃游戏合集」里。"],["奶蛙快跑2", "A Naiwa-themed fan game (an endless runner) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-brave","奶娃专题","https://game.0z.hk/game/naiwa-brave/",["勇者奶蛙传", "奶娃题材的闯关冒险，收录在「奶娃游戏合集」里。"],["勇者奶蛙传", "A Naiwa-themed fan game (an adventure game) from the Naiwa Games Collection. Chinese only."],["冒险", "中文"],4),
+  X("nw-synth-yellow-moe","奶娃专题","https://game.0z.hk/game/synth-yellow-moe/",["合成黄色萌物", "奶娃题材的合成玩法，相同的撞在一起变大，收录在「奶娃游戏合集」里。"],["合成黄色萌物", "A Naiwa-themed fan game (a drop-and-merge game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-naiwa-color","奶娃专题","https://game.0z.hk/game/naiwa-color/",["奶蛙颜色大挑战", "奶娃题材的解压小玩具，收录在「奶娃游戏合集」里。"],["奶蛙颜色大挑战", "A Naiwa-themed fan game (a small stress-relief toy) from the Naiwa Games Collection. Chinese only."],["解压", "中文"],4),
+  X("nw-naiwa-jump-2","奶娃专题","https://game.0z.hk/game/naiwa-jump-2/",["奶娃跳一跳2", "奶娃题材的跳一跳玩法，收录在「奶娃游戏合集」里。"],["奶娃跳一跳2", "A Naiwa-themed fan game (a jumping game) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-badminton","奶娃专题","https://game.0z.hk/game/naiwa-badminton/",["奶蛙羽毛球", "奶娃题材的羽毛球对打，收录在「奶娃游戏合集」里。"],["奶蛙羽毛球", "A Naiwa-themed fan game (a badminton game) from the Naiwa Games Collection. Chinese only."],["体育", "中文"],4),
+  X("nw-naiwai-jump","奶娃专题","https://game.0z.hk/game/naiwai-jump/",["奶蛙jump", "奶娃题材的跳一跳玩法，收录在「奶娃游戏合集」里。"],["奶蛙jump", "A Naiwa-themed fan game (a jumping game) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-skywar","奶娃专题","https://game.0z.hk/game/naiwa-skywar/",["奶娃战机", "奶娃题材的飞机射击，收录在「奶娃游戏合集」里。"],["奶娃战机", "A Naiwa-themed fan game (a plane shooter) from the Naiwa Games Collection. Chinese only."],["射击", "中文"],4),
+  X("nw-zhua-naiwa","奶娃专题","https://game.0z.hk/game/zhua-naiwa/",["抓奶娃", "奶娃题材的抓娃娃，收录在「奶娃游戏合集」里。"],["抓奶娃", "A Naiwa-themed fan game (a claw machine game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-milkyfrog-greedy","奶娃专题","https://game.0z.hk/game/milkyfrog-greedy/",["奶蛙贪吃蛙", "奶娃题材的贪吃蛇玩法，收录在「奶娃游戏合集」里。"],["奶蛙贪吃蛙", "A Naiwa-themed fan game (a snake-style game) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-small-naiwa","奶娃专题","https://game.0z.hk/game/small-naiwa/",["合成小奶蛙", "奶娃题材的合成玩法，相同的撞在一起变大，收录在「奶娃游戏合集」里。"],["合成小奶蛙", "A Naiwa-themed fan game (a drop-and-merge game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-naiwa-bath","奶娃专题","https://game.0z.hk/game/naiwa-bath/",["奶蛙爱洗澡", "奶娃题材的解压小玩具，收录在「奶娃游戏合集」里。"],["奶蛙爱洗澡", "A Naiwa-themed fan game (a small stress-relief toy) from the Naiwa Games Collection. Chinese only."],["解压", "中文"],4),
+  X("nw-naiwa-fart","奶娃专题","https://game.0z.hk/game/naiwa-fart/",["奶蛙放屁", "奶娃题材的解压小玩具，收录在「奶娃游戏合集」里。"],["奶蛙放屁", "A Naiwa-themed fan game (a small stress-relief toy) from the Naiwa Games Collection. Chinese only."],["解压", "中文"],4),
+  X("nw-summon-dragon","奶娃专题","https://game.0z.hk/game/summon-dragon/",["召唤神龙", "奶娃题材的合成进化玩法，收录在「奶娃游戏合集」里。"],["召唤神龙", "A Naiwa-themed fan game (a merge-and-evolve game) from the Naiwa Games Collection. Chinese only."],["休闲", "中文"],4),
+  X("nw-naiwa-jump-one","奶娃专题","https://game.0z.hk/game/naiwa-jump-one/",["奶蛙跳一跳", "奶娃题材的跳一跳玩法，收录在「奶娃游戏合集」里。"],["奶蛙跳一跳", "A Naiwa-themed fan game (a jumping game) from the Naiwa Games Collection. Chinese only."],["街机", "中文"],4),
+  X("nw-naiwa-milktea","奶娃专题","https://game.0z.hk/game/naiwa-milktea/",["奶蛙奶茶铺", "奶娃题材的经营，收录在「奶娃游戏合集」里。"],["奶蛙奶茶铺", "A Naiwa-themed fan game (a shop sim) from the Naiwa Games Collection. Chinese only."],["模拟", "中文"],4),
+  X("nw-naiwa-tickle","奶娃专题","https://game.0z.hk/game/naiwa-tickle/",["奶蛙挠痒", "奶娃题材的解压小玩具，收录在「奶娃游戏合集」里。"],["奶蛙挠痒", "A Naiwa-themed fan game (a small stress-relief toy) from the Naiwa Games Collection. Chinese only."],["解压", "中文"],4),
+  X("nw-naiwa-tiguan","奶娃专题","https://game.0z.hk/game/naiwa-tiguan/",["奶蛙踢馆", "奶娃题材的对战，收录在「奶娃游戏合集」里。"],["奶蛙踢馆", "A Naiwa-themed fan game (a fighting game) from the Naiwa Games Collection. Chinese only."],["格斗", "中文"],4),
+  X("nw-2048","奶娃专题","https://game.0z.hk/game/2048/",["奶娃 2048", "奶娃题材的2048 玩法，收录在「奶娃游戏合集」里。"],["奶娃 2048", "A Naiwa-themed fan game (a 2048-style merge game) from the Naiwa Games Collection. Chinese only."],["烧脑", "中文"],4),
 
   /* —— 小游戏 —— */
   X("100b","小游戏","https://100bcards.com/",["1000亿分之一（人生抽卡）","《人生重开模拟器》作者的新作：把历史上存在过的约 1000 亿人做成一个卡池，免费撕卡包，看你能抽到谁。"],["1 in 100 Billion","From the maker of Life Restart Simulator: every human who ever lived, about 100 billion, in one card pool. Open free packs and see who you pull."],["抽卡","中文","扎心"],5,"",true),
@@ -615,6 +674,10 @@ function renderStatic(){
       link(big, "feat-big", `${thumb(big, L("本周主推", "This week"))}<h3>${esc(pname(big))}</h3><p>${esc(pdesc(big))}</p>`) +
       `<div class="grid">${rest.map(p => card(p)).join("")}</div>`;
   }
+
+  const nw = PROJECTS.filter(p => p.cat === "奶娃专题");
+  $("naiwa").innerHTML = nw.slice(0, 12).map(p => card(p)).join("") +
+    `<p class="empty"><button type="button" class="g-btn" data-cat="奶娃专题">${L(`查看全部 ${nw.length} 个奶娃游戏`, `See all ${nw.length} Naiwa games`)}</button></p>`;
 
   const cats = ["全部", ...CATS];
   $("nav").innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}">${c === "全部" ? L("首页", "Home") : esc(catName(c))}</button>`).join("");
@@ -1195,7 +1258,7 @@ document.addEventListener("click", e => {
   if (t.dataset.cat !== undefined){
     state.cat = t.dataset.cat; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE;
     renderGrid();
-    if ((t.closest("#nav") || t.closest("#dir")) && state.cat !== "全部") toAll();
+    if ((t.closest("#nav") || t.closest("#dir") || t.closest("#naiwabox")) && state.cat !== "全部") toAll();
     return;
   }
   if (t.dataset.tag !== undefined){
