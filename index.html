@@ -191,6 +191,21 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 .g-in{flex:1;min-width:0;border:2px solid var(--green);border-radius:4px;padding:6px 8px;font:inherit;color:var(--ink);background:var(--panel)}
 .g-out{margin:12px 0 0;padding:10px;background:var(--green-wash);border:1px dashed var(--line);min-height:6em;white-space:pre-wrap}
 .g-ta{display:block;width:100%;border:2px solid var(--green);border-radius:4px;font:inherit;padding:8px;margin-bottom:8px;color:var(--ink);background:var(--panel)}
+.pv{display:flex;flex-direction:column;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+.tags span{font-size:11px;border:1px solid var(--line);background:var(--green-wash);padding:0 6px;border-radius:2px}
+.pv-img .th{aspect-ratio:16/9}
+.pv-img .th b{font-size:84px}
+.pv-img .th img{object-fit:contain;background:#f4f6f1}
+.pv-img .g-sub{text-align:center;margin-top:4px;min-height:0}
+.pv-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
+.pv-meta dt{color:var(--mute)}
+.pv-meta dd{margin:0;overflow-wrap:anywhere}
+.pv-meta a{color:var(--green-deep);text-decoration:underline}
+.pv-stars{color:var(--orange)}
+.pv-go{align-self:center;font-size:16px;padding:9px 34px;text-decoration:none}
+.pv-go:hover{color:#fff;text-decoration:none}
+.pv .g-sub{text-align:center}
 .quiz{display:flex;flex-direction:column;gap:12px}
 .qz-q{margin:4px 0 0;font-size:17px;font-weight:700;color:var(--green-deep);text-wrap:balance}
 .qz-opts{display:flex;flex-direction:column;gap:8px}
@@ -299,6 +314,8 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
   .g-in,.g-ta{font-size:16px;padding:10px}
   .g-out{font-size:15px}
   .theme-intro{font-size:15px}
+  .pv-meta{font-size:15px}
+  .pv-go{font-size:18px;padding:12px 40px}
   .qz-q{font-size:19px}
   .qz-opt{font-size:16px;padding:14px}
   .dpad{gap:6px}
@@ -345,7 +362,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 <div class="wrap main">
   <div class="col">
     <section class="box">
-      <h2><span data-en="Webmaster's picks">站长推荐</span><small data-en="Click any card to open the site">点一下直接打开对方网站</small></h2>
+      <h2><span data-en="Webmaster's picks">站长推荐</span><small data-en="Click a card for a preview, then open the site">点开先看预览和简介，再跳转</small></h2>
       <div class="pad feat" id="feat"></div>
     </section>
 
@@ -384,7 +401,7 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
     <section class="box">
       <h2><span data-en="Notice board">本站公告</span></h2>
       <div class="pad note">
-        <p data-en="This is a directory of fun websites made by other people. Clicking a card opens that site in a new tab; this site only links to them.">这里收录的是别人做的好玩网站。点一下卡片会在新标签页打开对方的网站，本站只是指路。</p>
+        <p data-en="This is a directory of fun websites made by other people. Click a card for a preview, description and author, then “Open the site” to go there. This site only links to them.">这里收录的是别人做的好玩网站。点一下卡片先看预览、简介和作者，再点「打开网站」跳到对方的网站，本站只是指路。</p>
         <p data-en="Cards tagged “Homemade” are the webmaster's own small toys and open right here.">带「自制」角标的是站长自己写的小玩意，点开直接在本站玩。</p>
         <p data-en="The “Vibe Jam Games” category is imported in bulk from the public entry lists of the 2025 and 2026 Vibe Jam, and “Open-Source Games” from a public list on GitHub. The webmaster has not played them one by one.">「Vibe Jam 游戏」是从 2025 和 2026 两届 Vibe Jam 的公开参赛名单批量收录的，「开源小游戏」来自 GitHub 上的公开清单，站长没有逐个玩过。</p>
         <p data-en="Found a dead link, or know a site that belongs here? Tell the webmaster.">发现链接挂了，或者有想推荐的网站，告诉站长。</p>
@@ -596,6 +613,18 @@ const EXT = [
   X("slop","Vibe Coding","https://resonant-vibes.itch.io/single-html-file-apps-and-games",["单文件 Slop 合集","一堆塞进单个 HTML 文件里的小应用和小游戏。"],["Single-File Slop","A pile of small apps and games, each packed into one HTML file."],["合集"],4)
 ];
 
+/* 作者信息：只填了有把握的，没填的在预览里只显示网址 */
+const BY = {
+  quickdraw:"Google", autodraw:"Google", musiclab:"Google", "16p":"NERIS Analytics", monkeytype:"Miodec", colorgame:"Method of Action", kerntype:"Method of Action",
+  trolley:"Neal Agarwal", circle:"Neal Agarwal", infinitecraft:"Neal Agarwal", password:"Neal Agarwal", stimclicker:"Neal Agarwal", spend:"Neal Agarwal", deepsea:"Neal Agarwal",
+  "100b":"神户小德", liferestart:"神户小德", play2048:"Gabriele Cirulli", wordle:"Josh Wardle / The New York Times", townscaper:"Oskar Stålberg", sandspiel:"Max Bittker", orbfarm:"Max Bittker",
+  darkroom:"Doublespeak Games", candybox:"aniwey", paperclips:"Frank Lantz", cookie:"Orteil", trust:"Nicky Case", slither:"Steve Howse", agar:"Matheus Valadares", tetrio:"osk", lichess:"Thibault Duplessis",
+  pointer:"Moniker", useless:"Tim Holman", zoomquilt:"Nikolaus Baumgarten", koalas:"Vadim Ogievetsky", silk:"Yuri Vishnevsky", patatap:"Jono Brandel", fluid:"Pavel Dobryakov", incredibox:"So Far So Good",
+  bullshit:"menzi11", nbnhhsh:"itorr", fly:"Pieter Levels (@levelsio)", vibejam:"Pieter Levels (@levelsio)", vibecoded:"benskigomez", slop:"resonant-vibes", sbti:"第三方复刻；原作者是 B 站 UP 主「蛆肉儿串儿」",
+  "nw-big":"YHSome", "nw-big-tilt":"YunLzzz（原作 YHSome）", "nw-big-auto":"kaerkaifei（原作 YHSome）", "nw-grass":"Franxisfranxis 小组", "nw-hub":"game.0z.hk"
+};
+EXT.forEach(p => { if (BY[p.id]) p.who = {name: BY[p.id]}; else if (p.cat === "奶娃专题") p.who = {name: "game.0z.hk 奶娃游戏合集", href: "https://game.0z.hk/"}; });
+
 const PROJECTS = [...EXT, ...HOME];
 
 /* 批量收录的网站放在 sites.json 里（Vibe Jam 参赛游戏、开源网页小游戏），页面打开后再加载 */
@@ -603,7 +632,8 @@ const SRC = {vj26:["Vibe Jam 2026 参赛作品","Vibe Jam 2026 entry"], vj25:["V
 function fromBulk(s){
   const src = SRC[s.y] || SRC.osg, tags = s.t || [];
   const rank = s.r && s.r <= 100 ? s.r : 0;
-  return {id: s.i, url: s.u, name: s.n, tags, bulk: true,
+  const who = s.y === "osg" ? (s.x ? {name: s.x, href: s.gh, where: "GitHub"} : null) : (s.x ? {name: "@" + s.x, href: "https://x.com/" + s.x, where: "X"} : null);
+  return {id: s.i, url: s.u, name: s.n, tags, bulk: true, img: s.g || "", who, src: src,
     cat: s.y === "osg" ? "开源小游戏" : "Vibe Jam 游戏",
     desc: src[0] + (s.a ? `，获奖：${s.a}` : rank ? `，最终排名第 ${rank}` : "") + (tags.length ? `。类型：${tags.join(" / ")}` : ""),
     en: [s.n, (s.d || src[1]) + (s.a ? ` (${src[1]}, award: ${s.a})` : rank ? ` (${src[1]}, ranked #${rank})` : s.d ? ` (${src[1]})` : "")],
@@ -637,10 +667,7 @@ function thumb(p, flag){
 }
 /* 有链接的项目：点一下直接打开链接；没链接的：在弹窗里直接玩 */
 function link(p, cls, inner){
-  const tip = esc(pdesc(p) + (p.by ? L(`（${p.by}）`, ` (${p.byEn || p.by})`) : ""));
-  return p.url
-    ? `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener" data-visit="${esc(p.id)}" title="${tip}">${inner}</a>`
-    : `<button type="button" class="${cls}" data-open="${esc(p.id)}" title="${tip}">${inner}</button>`;
+  return `<button type="button" class="${cls}" data-open="${esc(p.id)}" title="${esc(pdesc(p))}">${inner}</button>`;
 }
 const extFlag = p => p.url ? "" : L("自制", "Homemade");
 function card(p, flag){
@@ -1222,6 +1249,24 @@ const api = {
   later(fn, ms){ const t = setTimeout(fn, ms); cleanups.push(() => clearTimeout(t)); },
   key(fn){ const h = e => { if ($("mask").classList.contains("on")) fn(e); }; document.addEventListener("keydown", h); cleanups.push(() => document.removeEventListener("keydown", h)); }
 };
+/* 外部网站：先看预览和简介，再决定要不要跳过去 */
+function preview(p){
+  let host = ""; try { host = new URL(p.url).host.replace(/^www\./, ""); } catch (e) {}
+  const w = p.who, who = w ? (w.href ? `<a href="${esc(w.href)}" target="_blank" rel="noopener">${esc(w.name)}</a>${w.where ? ` (${esc(w.where)})` : ""}` : esc(w.name)) : L("未知", "Unknown");
+  const tags = (p.tags || []).map(t => `<span>${esc(tagName(t))}</span>`).join("");
+  return `<div class="pv">
+    <div class="pv-img">${thumb(p)}${p.img ? "" : `<p class="g-sub">${L("这个网站没有提供封面图", "This site provides no cover image")}</p>`}</div>
+    <dl class="pv-meta">
+      <dt>${L("作者", "Made by")}</dt><dd>${who}</dd>
+      <dt>${L("网址", "Address")}</dt><dd>${esc(host)}</dd>
+      <dt>${L("分类", "Category")}</dt><dd>${esc(catName(p.cat))}</dd>
+      <dt>${L("抽象指数", "Absurdity")}</dt><dd class="pv-stars">${stars(p.abs)}</dd>
+    </dl>
+    <div class="tags">${tags}</div>
+    <a class="g-btn pv-go" href="${esc(p.url)}" target="_blank" rel="noopener">${L("打开网站", "Open the site")} ↗</a>
+    <p class="g-sub">${L("会在新标签页打开，内容由对方网站提供。", "Opens in a new tab. The content belongs to that site.")}</p>
+  </div>`;
+}
 function stopGame(){ cleanups.splice(0).forEach(f => f()); $("stage").replaceChildren(); }
 function openProject(id){
   const p = byId[id]; if (!p) return;
@@ -1232,7 +1277,8 @@ function openProject(id){
   $("dlg-desc").textContent = pdesc(p);
   const r = document.createElement("div");
   $("stage").appendChild(r);
-  if (GAMES[id]) GAMES[id](r, api);
+  if (p.url) r.innerHTML = preview(p);
+  else if (GAMES[id]) GAMES[id](r, api);
   else r.innerHTML = `<p class="g-out">${L("这个项目还没接上，站长正在写。", "Not wired up yet. The webmaster is on it.")}</p>`;
   $("mask").classList.add("on");
   $("dlg").focus();
@@ -1252,7 +1298,6 @@ document.addEventListener("click", e => {
   if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.id === "shuffle") return renderRandom();
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
-  if (t.dataset.visit) return pushHistory(t.dataset.visit);
   if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
   if (t.dataset.cat !== undefined){
