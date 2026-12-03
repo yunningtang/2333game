@@ -54,22 +54,27 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* 站头右侧：看过的 + 语言 */
 .tools{display:flex;align-items:center;gap:8px;flex:none}
-.hist{position:relative}
-.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;white-space:nowrap}
-.tool:hover,.tool[aria-expanded="true"]{border-color:var(--ink)}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink);position:relative}
+.tool:hover,.tool[aria-expanded="true"],.tool[aria-current="page"]{border-color:var(--ink);color:var(--ink)}
+.tool[aria-current="page"]{background:var(--ink);color:#fff}
 .tool i{font-style:normal;background:var(--orange);color:#fff;font-size:11px;line-height:1;padding:3px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
-.pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;max-width:calc(100vw - 32px);background:var(--panel);border-radius:18px;box-shadow:0 20px 50px rgba(21,26,18,.22),0 0 0 1px var(--line);padding:14px 14px 10px;z-index:6}
-.pop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font:800 15px/1.3 var(--display)}
-.pop-list{list-style:none;margin:0;padding:0;max-height:min(60vh,420px);overflow:auto}
-.pop-list button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px;border-radius:10px;text-align:left}
-.pop-list button:hover{background:var(--page)}
-.pop-list .th{flex:none;width:56px;aspect-ratio:16/10;border-radius:7px}
-.pop-list .th b{font-size:18px}
-.pop-list span:last-child{min-width:0;display:flex;flex-direction:column}
-.pop-list b{font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
-.pop-list small{font-size:12px;color:var(--mute)}
-.pop-empty{color:var(--mute);font-size:14px;padding:14px 6px}
-.pop-note{margin:8px 6px 4px;font-size:12px;color:var(--mute)}
+#langlabel b{font-weight:600}
+#langlabel em{display:none;font-style:normal}
+.langbox{position:relative}
+.pop{position:absolute;right:0;top:calc(100% + 10px);background:var(--panel);border-radius:14px;box-shadow:0 20px 50px rgba(21,26,18,.22),0 0 0 1px var(--line);z-index:6}
+.pop-menu{min-width:150px;padding:6px;display:flex;flex-direction:column}
+.pop-menu[hidden]{display:none}
+.pop-menu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:9px;font-size:14px}
+.pop-menu button:hover{background:var(--page)}
+.pop-menu button[aria-pressed="true"]{font-weight:700}
+.pop-menu button[aria-pressed="true"]::after{content:"✓";float:right;color:var(--green)}
+
+/* 「看过的」页面 */
+.recent{padding-top:28px;padding-bottom:60px;min-height:60vh}
+.back{display:inline-block;font-size:14px;color:var(--mute);margin-bottom:14px}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.recent h1{margin:0;font:800 34px/1.15 var(--display);letter-spacing:-.5px}
+.recent-note{margin:8px 0 22px;color:var(--mute);font-size:14px}
 
 /* 开场一句话 */
 .hero .wrap{padding-top:34px;padding-bottom:6px}
@@ -196,21 +201,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tabs button:hover{color:var(--ink);border-color:var(--ink)}
 .tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 
-/* 首页的分类表：左边大类，右边一排小标签 */
-.cats{margin:22px 0 26px;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:6px 20px 0}
-.dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;margin:0;font-size:13px}
-.dir dt{padding:10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.dir dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 6px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
-.cats:not(.open) .dir>:nth-child(n+13){display:none}
-.dir dt .linkbtn{font-weight:800;color:var(--ink);font-size:14px;padding:3px 0}
-.dir dd .linkbtn{padding:3px 9px;border-radius:999px;color:#4f5849}
-.dir dd .linkbtn:hover{background:var(--page);color:var(--ink);text-decoration:none}
-.dir .linkbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
-.dir dt .linkbtn[aria-pressed="true"]{padding:3px 10px;border-radius:999px}
-.dir dd .linkbtn i{font-style:normal;font-size:11px;color:#a9b0a2;margin-left:4px;font-variant-numeric:tabular-nums}
-.dir .linkbtn[aria-pressed="true"] i{color:rgba(255,255,255,.65)}
-.cat-toggle{display:block;width:100%;border:0;background:none;padding:11px 0 12px;font-size:13px;font-weight:600;color:var(--green-deep)}
-.cat-toggle:hover{color:var(--ink)}
+/* 首页的分类表：左边大类，右边一排小标签。参考老牌小游戏站，排得密 */
+.cats{margin:20px 0 26px;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);padding:4px 16px}
+.dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;margin:0;font-size:12.5px;line-height:1.5}
+.dir dt{padding:5px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.dir dd{margin:0;display:flex;flex-wrap:wrap;gap:0 2px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:center}
+.dir dt:last-of-type,.dir dd:last-of-type{border-bottom:0}
+.dir dt .linkbtn{font-weight:800;color:#fff;background:var(--green);font-size:12.5px;padding:1px 9px;border-radius:4px}
+.dir dt .linkbtn:hover{background:var(--green-deep);text-decoration:none}
+.dir dd .linkbtn{padding:1px 6px;border-radius:4px;color:#3f4739}
+.dir dd .linkbtn:hover{background:var(--green-wash);color:var(--green-deep);text-decoration:none}
+.dir .linkbtn[aria-pressed="true"]{background:var(--orange);color:#fff}
+.cat-toggle{display:none;width:100%;border:0;background:none;padding:10px 0;font-size:13px;font-weight:600;color:var(--green-deep)}
 .linkbtn{border:0;background:none;padding:0;color:var(--mute);text-align:left}
 .linkbtn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 #clear{margin-left:auto}
@@ -237,11 +239,6 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 .foot .wrap{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-top:30px;padding-bottom:44px}
 .foot p{margin:0}
 .langrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
-.lang button{border:0;background:none;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute)}
-.lang button:hover{color:var(--ink)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-
 /* 弹窗 */
 .mask{position:fixed;inset:0;background:rgba(21,26,18,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .mask.on{display:flex}
@@ -381,21 +378,21 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .search button{display:none}
   .search input{padding:7px 8px 7px 0}
   .tools{gap:6px}
-  .tool{padding:9px;gap:0}
-  .tool span{display:none}
+  .tool{padding:9px 10px;gap:3px}
+  .tool>span:not(#langlabel){display:none}
   .tool i{position:absolute;right:-4px;top:-4px}
-  .lang{padding:0;border:0;background:none}
-  .lang button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 11px;font-size:14px}
-  .lang button[aria-pressed="true"]{display:none}
-  .pop{position:fixed;left:16px;right:16px;top:64px;width:auto}
-  .cats{margin:18px 0 22px;padding:4px 14px 0}
-  .dir{grid-template-columns:minmax(0,1fr);font-size:14px}
-  .dir dt{border-bottom:0;padding:12px 0 0}
-  .dir dd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 0 12px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  #langlabel b{display:none}
+  #langlabel em{display:inline;font-weight:700;font-size:13px}
+  .recent h1{font-size:28px}
+  .cats{margin:16px 0 22px;padding:2px 12px}
+  .dir{font-size:13.5px;gap:0 10px}
+  .dir dt{padding:8px 0}
+  .dir dd{padding:8px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 4px}
   .dir dd::-webkit-scrollbar{display:none}
-  .dir dd .linkbtn{flex:none;padding:6px 12px;background:var(--page);white-space:nowrap}
-  .dir dt .linkbtn{font-size:15px}
-  .cats:not(.open) .dir>:nth-child(n+9){display:none}
+  .dir dd .linkbtn{flex:none;white-space:nowrap;padding:3px 8px}
+  .dir dt .linkbtn{font-size:13.5px;padding:3px 9px}
+  .cats:not(.open) .dir>:nth-child(n+17){display:none}
+  .cat-toggle{display:block;font-size:14px;padding:11px 0}
   .cat-toggle{font-size:14px;padding:13px 0}
   .logo-img{height:40px}
   .search input{font-size:16px}
@@ -474,7 +471,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 <body>
 
 <header class="head"><div class="wrap">
-  <a class="logo" href="#top" aria-label="2333">
+  <a class="logo" href="#home" aria-label="2333">
     <img class="logo-img" src="logo.png" alt="2333" width="538" height="176">
     <span class="logo-name" data-en="games">小游戏</span>
   </a>
@@ -485,37 +482,45 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
     </form>
   </div>
   <div class="tools">
-    <div class="hist">
-      <button type="button" class="tool" id="histbtn" aria-expanded="false" aria-controls="histpop">
-        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.8V10l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-en="Recent">看过的</span><i id="histn" hidden></i>
+    <a class="tool" id="histbtn" href="#recent">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.8V10l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-en="Recent">看过的</span><i id="histn" hidden></i>
+    </a>
+    <div class="langbox">
+      <button type="button" class="tool" id="langbtn" aria-expanded="false" aria-controls="langpop" aria-label="Language / 语言">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.6 2.2 2.6 12.8 0 15M10 2.5c-2.6 2.2-2.6 12.8 0 15"/></g></svg>
+        <span id="langlabel"></span>
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="pop" id="histpop" hidden>
-        <div class="pop-head"><b data-en="Recently opened">最近点开过的</b><button type="button" class="go" id="histclear" data-en="Clear">清空</button></div>
-        <ol class="pop-list" id="history"></ol>
-        <p class="pop-note" data-en="Saved only in this browser on this device.">只记在你这台设备的浏览器里。</p>
-      </div>
+      <div class="pop pop-menu" id="langpop" hidden></div>
     </div>
-    <span class="lang" role="group" aria-label="Language / 语言">
-      <button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button>
-    </span>
   </div>
 </div></header>
 
-<div class="hero" id="top"><div class="wrap">
+<div class="hero" id="home" data-view="home"><div class="wrap">
   <h1><span data-en="">收录 </span><b id="total">0</b><span data-en=" fun websites, one click away"> 个好玩的网站</span></h1>
   <p data-en="Quizzes, browser games, useless sites and vibe-coded oddities made by other people. Tap a card for a preview, then go play.">别人做的趣味测试、网页小游戏、没用的网站和 vibe coding 作品。点开卡片先看预览，再过去玩。</p>
   <div class="hotwords"><span data-en="Try:">试试搜：</span><span id="hotwords" class="hotlist"></span></div>
 </div></div>
 
-<div class="wrap">
+<div class="wrap" data-view="home">
   <nav class="cats" id="catbox" aria-label="Categories">
     <dl class="dir" id="dir"></dl>
     <button type="button" class="cat-toggle" id="cat-toggle" aria-expanded="false"></button>
   </nav>
 </div>
 
-<div class="wrap main">
+<div class="wrap recent" id="recentview" data-view="recent" hidden>
+  <a class="back" href="#home" data-en="← Back to home">← 返回首页</a>
+  <div class="recent-head">
+    <h1 data-en="Recently opened">最近点开过的</h1>
+    <button type="button" class="go" id="histclear" data-en="Clear all">全部清空</button>
+  </div>
+  <p class="recent-note" data-en="The last 40 sites you opened, newest first. Saved only in this browser on this device.">你最近点开过的 40 个网站，新的在前。只记在你这台设备的浏览器里。</p>
+  <div class="grid" id="history"></div>
+</div>
+
+<div class="wrap main" data-view="home">
   <div class="col">
     <section class="box">
       <h2><span data-en="Webmaster's picks">站长推荐</span></h2>
@@ -577,10 +582,6 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       <ol class="list" id="newest"></ol>
     </section>
     <section class="box">
-      <h2><span data-en="Absurdity ranking">抽象指数榜</span></h2>
-      <ol class="list" id="ranking"></ol>
-    </section>
-    <section class="box">
       <h2><span data-en="About this site">关于本站</span></h2>
       <div class="note">
         <p data-en="This is a directory of fun websites made by other people. Tap a card for a preview, description and author, then “Open the site” to go there. This site only links to them.">这里收录的是别人做的好玩网站。点卡片先看预览、简介和作者，再点「打开网站」跳过去，本站只是指路。</p>
@@ -616,22 +617,25 @@ const CAT_EN = {"全部":"All","心理测试":"Psych Tests","能力挑战":"Skil
 const GROUPS = [
   {id:"精选", en:"Picks", cats:["心理测试","能力挑战","奶娃专题","小游戏","多人对战","整活","画画音乐","发呆放松","Vibe Coding","本站自制"]},
   {id:"心理测试", en:"Psych Tests", tags:["最像谁","梗测试","人格类型","大五","九型","恋爱关系","黑暗人格","立场","职业","综艺同款","人格","脑力"]},
-  {id:"动作", en:"Action", tags:["动作","格斗","平台跳跃","跑酷","砍杀","弹幕","肉鸽","银河城","忍者","横版","潜行"]},
-  {id:"射击", en:"Shooter", tags:["射击","第一人称","俯视角","太空","僵尸","坦克","塔防","飞行"]},
-  {id:"冒险", en:"Adventure", tags:["冒险","探索","点击解谜","悬疑","奇幻","科幻","海盗","地牢","赛博朋克"]},
-  {id:"角色剧情", en:"RPG & Story", tags:["RPG","回合制","战棋","剧情","视觉小说","互动小说","文字","恋爱"]},
-  {id:"益智", en:"Puzzle", tags:["解谜","消除","推箱子","物理","数学","文字游戏","打字","棋类","烧脑","极简","问答","手速","眼力"]},
-  {id:"策略经营", en:"Strategy & Sim", tags:["策略","经营","模拟","建造","种田","做饭","钓鱼","生活模拟","沙盒","卡牌","桌游"]},
-  {id:"休闲", en:"Casual", tags:["休闲","放置","点击","街机","无尽","一键","单手玩","短篇","治愈","可爱","换装","解压","经典"]},
-  {id:"体育竞速", en:"Sports & Racing", tags:["体育","竞速","驾驶"]},
-  {id:"恐怖", en:"Horror", tags:["恐怖","生存","黑暗","氛围"]},
-  {id:"抽象整活", en:"Weird & Funny", tags:["抽象","沙雕","搞笑","恶搞","实验","没用","讽刺","扎心"]},
-  {id:"画风", en:"Art Style", tags:["像素","3D","低模","手绘","复古"]},
-  {id:"主题", en:"Themes", tags:["猫","狗","动物","青蛙","恐龙","机器人","美食","音乐","音乐节奏","画画","教育","人格","抽卡","AI","地图","合集","中文"]},
-  {id:"多人", en:"Multiplayer", tags:["多人","双人"]},
+  {id:"动作", en:"Action", tags:["动作","格斗","平台跳跃","高难平台","解谜平台","跑酷","砍杀","清版动作","弹幕","Boss 战","肉鸽","银河城","忍者","武士","横版","潜行","速通","破坏","剑","武术","拳击","摔跤","攀爬"]},
+  {id:"射击", en:"Shooter", tags:["射击","FPS","第一人称","第三人称","俯视角","双摇杆射击","清版射击","太空","僵尸","坦克","塔防","飞行","飞机","机甲","军事","战争","射箭"]},
+  {id:"冒险", en:"Adventure", tags:["冒险","探索","点击解谜","密室逃脱","找东西","悬疑","侦探","惊悚","步行模拟","奇幻","科幻","海盗","地牢","赛博朋克","蒸汽朋克","末日","时间旅行","西部","中世纪","海底"]},
+  {id:"角色剧情", en:"RPG & Story", tags:["RPG","回合制","战棋","剧情","叙事","多结局","视觉小说","互动小说","文字","恋爱","乙女","动漫","校园"]},
+  {id:"益智", en:"Puzzle", tags:["解谜","消除","推箱子","物理","重力","数学","迷宫","记忆","拼图","数独","扫雷","文字游戏","填字","猜词","猜单词","打字","问答","烧脑","极简","手速","眼力"]},
+  {id:"棋牌", en:"Cards & Board", tags:["卡牌","卡组构筑","纸牌接龙","麻将","桌游","棋类","跳棋","骰子","自走棋"]},
+  {id:"策略经营", en:"Strategy & Sim", tags:["策略","即时战略","经营","模拟","建造","工厂","自动化","挖矿","合成制作","贸易","种田","园艺","做饭","钓鱼","生活模拟","沙盒","升级养成","电子宠物","宠物","收集怪物"]},
+  {id:"休闲", en:"Casual", tags:["休闲","放置","点击","街机","无尽","一键","单手玩","短篇","治愈","放松","禅","可爱","换装","时尚","解压","经典","贪吃蛇","俄罗斯方块","打砖块","弹珠台"]},
+  {id:"体育竞速", en:"Sports & Racing", tags:["体育","足球","篮球","棒球","冰球","高尔夫","网球","台球","保龄球","飞镖","滑板","滑雪","游泳","自行车","竞速","驾驶","汽车","火车","航海"]},
+  {id:"恐怖", en:"Horror", tags:["恐怖","心理恐怖","诡异","克苏鲁","生存","黑暗","氛围","幽灵","吸血鬼","怪物","万圣节"]},
+  {id:"抽象整活", en:"Weird & Funny", tags:["抽象","沙雕","搞笑","恶搞","实验","没用","讽刺","扎心","程序生成"]},
+  {id:"画风", en:"Art Style", tags:["像素","3D","低模","体素","等距视角","手绘","绘画","字符画","黑白","多彩","霓虹","蒸汽波","复古"]},
+  {id:"主题", en:"Themes", tags:["猫","狗","动物","鸟","鱼","兔子","熊","昆虫","青蛙","恐龙","龙","机器人","外星人","魔法","巫师","女巫","骑士","维京","神话","超级英雄","自然","冬天","圣诞","美食","咖啡"]},
+  {id:"音乐创作", en:"Music & Making", tags:["音乐","音乐节奏","钢琴","吉他","芯片音乐","跳舞","画画","拍照"]},
+  {id:"学习", en:"Learning & More", tags:["教育","编程","黑客","科学","历史","地理","人格","抽卡","AI","地图","合集","中文"]},
+  {id:"多人", en:"Multiplayer", tags:["多人","双人","合作","本地合作","对战","派对","全年龄","触屏","手柄"]},
   {id:"来源", en:"Sources", cats:["itch.io 游戏","Vibe Jam 游戏","开源小游戏"]}
 ];
-const TAG_EN = {"最像谁":"Which one are you","梗测试":"Parody tests","人格类型":"Type tests","大五":"Big Five","九型":"Enneagram","恋爱关系":"Love & attachment","黑暗人格":"Dark traits","立场":"Politics & morals","职业":"Career","综艺同款":"TV show","脑力":"Brain power","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button"};
+const TAG_EN = {"最像谁":"Which one are you","梗测试":"Parody tests","人格类型":"Type tests","大五":"Big Five","九型":"Enneagram","恋爱关系":"Love & attachment","黑暗人格":"Dark traits","立场":"Politics & morals","职业":"Career","综艺同款":"TV show","脑力":"Brain power","人格":"Personality","解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","治愈":"Cozy","没写完":"Unfinished","设计":"Design","游戏":"Game","讽刺":"Satire","合集":"Collection","没用":"Useless","画画":"Drawing","音乐":"Music","多人":"Multiplayer","放置":"Idle","地图":"Maps","眼力":"Sharp eye","手速":"Speed","猫狗":"Cats & dogs","烧脑":"Brainy","中文":"Chinese","抽卡":"Gacha","动作":"Action","射击":"Shooter","模拟":"Simulation","策略":"Strategy","冒险":"Adventure","解谜":"Puzzle","竞速":"Racing","平台跳跃":"Platformer","街机":"Arcade","生存":"Survival","肉鸽":"Roguelike","恐怖":"Horror","塔防":"Tower defense","休闲":"Casual","桌游":"Board game","体育":"Sports","格斗":"Fighting","太空":"Space","问答":"Trivia","教育":"Educational","开源":"Open source","卡牌":"Card game","互动小说":"Interactive fiction","音乐节奏":"Rhythm","视觉小说":"Visual novel","像素":"Pixel art","复古":"Retro","点击":"Clicker","点击解谜":"Point & click","可爱":"Cute","搞笑":"Funny","短篇":"Short","双人":"Local 2-player","物理":"Physics","僵尸":"Zombies","猫":"Cats","剧情":"Story-rich","悬疑":"Mystery","经营":"Management","沙盒":"Sandbox","弹幕":"Bullet hell","银河城":"Metroidvania","无尽":"Endless","地牢":"Dungeon crawler","打字":"Typing","文字游戏":"Word game","种田":"Farming","做饭":"Cooking","钓鱼":"Fishing","驾驶":"Driving","潜行":"Stealth","砍杀":"Hack & slash","回合制":"Turn-based","战棋":"Tactical","消除":"Match-3","推箱子":"Sokoban","抽象":"Surreal","实验":"Experimental","沙雕":"Silly","恶搞":"Parody","梗":"Meme","黑暗":"Dark","奇幻":"Fantasy","科幻":"Sci-fi","赛博朋克":"Cyberpunk","恐龙":"Dinosaurs","机器人":"Robots","恋爱":"Dating sim","换装":"Dress-up","生活模拟":"Life sim","建造":"City builder","探索":"Exploration","氛围":"Atmospheric","极简":"Minimalist","手绘":"Hand-drawn","低模":"Low-poly","第一人称":"First-person","俯视角":"Top-down","横版":"Side-scroller","跑酷":"Runner","飞行":"Flying","坦克":"Tanks","忍者":"Ninja","海盗":"Pirates","动物":"Animals","狗":"Dogs","青蛙":"Frogs","美食":"Food","数学":"Math","棋类":"Chess","单手玩":"Mouse only","一键":"One button","动漫":"Anime","中世纪":"Medieval","西部":"Western","战争":"War","军事":"Military","机甲":"Mecha","吸血鬼":"Vampire","幽灵":"Ghosts","怪物":"Monsters","外星人":"Aliens","龙":"Dragons","魔法":"Magic","侦探":"Detective","校园":"School","蒸汽朋克":"Steampunk","末日":"Post apocalyptic","海底":"Underwater","自然":"Nature","园艺":"Gardening","冬天":"Winter","圣诞":"Christmas","万圣节":"Halloween","鸟":"Birds","鱼":"Fish","兔子":"Rabbits","熊":"Bears","昆虫":"Insects","马":"Horses","火车":"Trains","汽车":"Cars","飞机":"Airplanes","航海":"Sailing","足球":"Soccer","篮球":"Basketball","高尔夫":"Golf","网球":"Tennis","滑板":"Skateboarding","保龄球":"Bowling","弹珠台":"Pinball","打砖块":"Breakout","贪吃蛇":"Snake","俄罗斯方块":"Tetris","扫雷":"Minesweeper","纸牌接龙":"Solitaire","麻将":"Mahjong","数独":"Sudoku","拼图":"Jigsaw","迷宫":"Maze","记忆":"Memory","编程":"Programming","黑客":"Hacking","科学":"Science","历史":"History","地理":"Geography","体素":"Voxel","等距视角":"Isometric","字符画":"ASCII","黑白":"Black and white","多彩":"Colorful","霓虹":"Neon","蒸汽波":"Vaporwave","放松":"Chill","禅":"Zen","步行模拟":"Walking simulator","叙事":"Narrative","多结局":"Multiple endings","乙女":"Otome","惊悚":"Thriller","心理恐怖":"Psychological horror","诡异":"Creepy","克苏鲁":"Lovecraftian","密室逃脱":"Escape room","找东西":"Hidden object","升级养成":"Upgrades","自动化":"Automation","工厂":"Factory","挖矿":"Mining","合成制作":"Crafting","贸易":"Trading","即时战略":"RTS","自走棋":"Auto battler","卡组构筑":"Deckbuilding","骰子":"Dice","Boss 战":"Boss rush","速通":"Speedrun","高难平台":"Precision platformer","解谜平台":"Puzzle platformer","双摇杆射击":"Twin stick shooter","清版射击":"Shoot 'em up","FPS":"FPS","第三人称":"Third person","清版动作":"Beat 'em up","拳击":"Boxing","摔跤":"Wrestling","武术":"Martial arts","剑":"Swords","射箭":"Archery","破坏":"Destruction","重力":"Gravity","时间旅行":"Time travel","程序生成":"Procedural generation","跳舞":"Dancing","触屏":"Touch friendly","手柄":"Gamepad","全年龄":"Family friendly","合作":"Co-op","对战":"PvP","本地合作":"Local co-op","派对":"Party game","填字":"Crossword","跳棋":"Checkers","武士":"Samurai","骑士":"Knights","巫师":"Wizards","女巫":"Witches","超级英雄":"Superhero","维京":"Vikings","神话":"Mythology","咖啡":"Coffee","绘画":"Painting","拍照":"Photography","时尚":"Fashion","宠物":"Pets","电子宠物":"Virtual pet","收集怪物":"Creature collector","滑雪":"Skiing","攀爬":"Climbing","游泳":"Swimming","自行车":"Cycling","棒球":"Baseball","冰球":"Hockey","台球":"Pool","飞镖":"Darts","钢琴":"Piano","吉他":"Guitar","芯片音乐":"Chiptune","猜单词":"Hangman","猜词":"Wordle"};
 
 const HOME = [
   /* —— 测试：题目和结果都是本站原创，纯属娱乐 —— */
@@ -911,7 +915,8 @@ function fromBulk(s){
     date: s.y === "vj25" ? "2025-04-01" : "2026-12-03"};
 }
 
-/* ---------- 语言 ---------- */
+/* ---------- 语言：以后加新语言，在这里加一行，再补对应的翻译 ---------- */
+const LANGS = [{id:"zh", label:"中文", short:"中"}, {id:"en", label:"English", short:"EN"}];
 const LKEY = "g2333-lang";
 let LANG = "zh";
 try { LANG = localStorage.getItem(LKEY) || ((navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
@@ -959,7 +964,9 @@ function applyStatic(){
     if (el.dataset.zhPh === undefined) el.dataset.zhPh = el.placeholder;
     el.placeholder = LANG === "en" ? el.dataset.enPh : el.dataset.zhPh;
   });
-  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+  const cur = LANGS.find(l => l.id === LANG) || LANGS[0];
+  $("langlabel").innerHTML = `<b>${esc(cur.label)}</b><em>${esc(cur.short)}</em>`;
+  $("langpop").innerHTML = LANGS.map(l => `<button type="button" data-lang="${l.id}" aria-pressed="${l.id === LANG}">${esc(l.label)}</button>`).join("");
 }
 
 function renderStatic(){
@@ -984,8 +991,8 @@ function renderStatic(){
   PROJECTS.forEach(p => { ccount[p.cat] = (ccount[p.cat] || 0) + 1; (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1); });
   state.count = count; state.ccount = ccount;
   $("dir").innerHTML = GROUPS.map(g => {
-    const items = g.cats ? g.cats.filter(c => ccount[c]).map(c => `<button type="button" class="linkbtn" data-cat="${esc(c)}">${esc(catName(c))}<i>${ccount[c]}</i></button>`)
-                         : g.tags.filter(t => count[t]).map(t => `<button type="button" class="linkbtn" data-tag="${esc(t)}" data-g="${esc(g.id)}">${esc(tagName(t))}<i>${count[t]}</i></button>`);
+    const items = g.cats ? g.cats.filter(c => ccount[c]).map(c => `<button type="button" class="linkbtn" data-cat="${esc(c)}">${esc(catName(c))}</button>`)
+                         : g.tags.filter(t => count[t]).map(t => `<button type="button" class="linkbtn" data-tag="${esc(t)}" data-g="${esc(g.id)}" title="${count[t]}">${esc(tagName(t))}</button>`);
     return items.length ? `<dt><button type="button" class="linkbtn" data-group="${esc(g.id)}">${esc(groupName(g))}</button></dt><dd>${items.join("")}</dd>` : "";
   }).join("");
   renderToggle();
@@ -993,8 +1000,6 @@ function renderStatic(){
     .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
 
   renderRandom();
-  $("ranking").innerHTML = [...PROJECTS].sort((a, b) => b.abs - a.abs || b.date.localeCompare(a.date)).slice(0, 10).map((p, i) =>
-    `<li><span class="rank">${i + 1}</span>${link(p, "linkbtn", esc(pname(p)))}<span class="stars" title="${L("抽象指数", "Absurdity")} ${p.abs}/5">${stars(p.abs)}</span>${link(p, "go", p.url ? L("前往", "Visit") : L("开始", "Play"))}</li>`).join("");
 }
 
 function renderRandom(){
@@ -1010,7 +1015,7 @@ function renderPsy(){
   $("psy-chips").innerHTML = chips.map(t => `<button type="button" data-psy="${esc(t)}" aria-pressed="${t === psyTag}">${t ? esc(tagName(t)) : L("全部", "All")}</button>`).join("");
   const hot = all.filter(p => (p.tags || []).includes("综艺同款"));
   $("psy-hot").innerHTML = hot.map((p, i) => `<button type="button" data-open="${esc(p.id)}" title="${esc(pname(p))}">${L("版本", "Version")} ${i + 1}</button>`).join("");
-  const list = all.filter(p => !psyTag || (p.tags || []).includes(psyTag)).sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0) || b.abs - a.abs);
+  const list = all.filter(p => !psyTag || (p.tags || []).includes(psyTag)).sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
   $("psy-grid").innerHTML = list.slice(0, 8).map(p => card(p)).join("");
   $("psy-all").textContent = L(`查看全部 ${all.length} 个测试`, `See all ${all.length} tests`);
 }
@@ -1054,7 +1059,7 @@ function renderGrid(){
 const HKEY = "g2333-history";
 function loadHistory(){ try { const h = JSON.parse(localStorage.getItem(HKEY) || "[]"); return Array.isArray(h) ? h.filter(x => typeof x === "string") : []; } catch (e) { return []; } }
 function pushHistory(id){
-  const h = [id, ...loadHistory().filter(x => x !== id)].slice(0, 20);
+  const h = [id, ...loadHistory().filter(x => x !== id)].slice(0, 40);
   try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {}
   renderHistory(h);
 }
@@ -1063,15 +1068,23 @@ function renderHistory(h){
   $("histn").hidden = !list.length; $("histn").textContent = list.length;
   $("histclear").hidden = !list.length;
   $("history").innerHTML = list.length
-    ? list.map(p => `<li><button type="button" data-open="${esc(p.id)}">${thumb(p, "")}<span><b>${esc(pname(p))}</b><small>${esc(catName(p.cat))}</small></span></button></li>`).join("")
-    : `<li class="pop-empty">${L("还没有点开过任何网站。", "You haven't opened anything yet.")}</li>`;
+    ? list.map(p => card(p)).join("")
+    : `<p class="empty">${L("还没有点开过任何网站。回首页逛逛吧。", "You haven't opened anything yet. Head back and explore.")}</p>`;
 }
-function toggleHist(force){
-  const pop = $("histpop"), open = force === undefined ? pop.hidden : force;
-  pop.hidden = !open; $("histbtn").setAttribute("aria-expanded", open);
+/* 两个页面：首页，和「看过的」（地址是 #recent） */
+function route(){
+  const view = location.hash === "#recent" ? "recent" : "home";
+  document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== view);
+  $("histbtn").setAttribute("aria-current", view === "recent" ? "page" : "false");
+  if (view === "recent"){ renderHistory(loadHistory()); window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", route);
+function toggleLang(force){
+  const pop = $("langpop"), open = force === undefined ? pop.hidden : force;
+  pop.hidden = !open; $("langbtn").setAttribute("aria-expanded", open);
 }
 
-function renderAll(){ applyStatic(); renderStatic(); renderGrid(); renderHistory(loadHistory()); }
+function renderAll(){ applyStatic(); renderStatic(); renderGrid(); renderHistory(loadHistory()); route(); }
 function setLang(l){
   LANG = l === "en" ? "en" : "zh";
   try { localStorage.setItem(LKEY, LANG); } catch (e) {}
@@ -1566,7 +1579,6 @@ function preview(p){
       <dt>${L("作者", "Made by")}</dt><dd>${who}</dd>
       <dt>${L("网址", "Address")}</dt><dd>${esc(host)}</dd>
       <dt>${L("分类", "Category")}</dt><dd>${esc(catName(p.cat))}</dd>
-      <dt>${L("抽象指数", "Absurdity")}</dt><dd class="pv-stars">${stars(p.abs)}</dd>
     </dl>
     <div class="tags">${tags}</div>
     <a class="g-btn pv-go" href="${esc(p.url)}" target="_blank" rel="noopener">${L("打开网站", "Open the site")} ↗</a>
@@ -1597,23 +1609,24 @@ function closeProject(){
 }
 
 document.addEventListener("click", e => {
-  if (!$("histpop").hidden && !e.target.closest(".hist")) toggleHist(false);
+  if (!$("langpop").hidden && !e.target.closest(".langbox")) toggleLang(false);
   if (e.target === $("mask")) return closeProject();
   const t = e.target.closest("button, a");
   if (!t) return;
   if (t.id === "dlg-close") return closeProject();
-  if (t.dataset.lang) return setLang(t.dataset.lang);
+  if (t.dataset.lang){ toggleLang(false); return setLang(t.dataset.lang); }
   if (t.id === "shuffle") return renderRandom();
   if (t.dataset.psy !== undefined){ psyTag = t.dataset.psy; return renderPsy(); }
   if (t.id === "nw-random"){ const nw = PROJECTS.filter(p => p.cat === "奶娃专题"); return openProject(nw[Math.floor(Math.random() * nw.length)].id); }
   if (t.id === "nw-prev" || t.id === "nw-next"){ const r = $("naiwa"); r.scrollBy({left: (t.id === "nw-next" ? 1 : -1) * r.clientWidth * 0.8, behavior: "smooth"}); return; }
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
-  if (t.dataset.open){ toggleHist(false); return openProject(t.dataset.open); }
+  if (t.dataset.open) return openProject(t.dataset.open);
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
+  if (t.dataset.cat !== undefined && location.hash === "#recent") location.hash = "#home";
   const reset = () => { state.cat = "全部"; state.group = ""; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE; };
   if (t.id === "clear"){ reset(); renderGrid(); return; }
   if (t.id === "cat-toggle"){ $("catbox").classList.toggle("open"); return renderToggle(); }
-  if (t.id === "histbtn") return toggleHist();
+  if (t.id === "langbtn") return toggleLang();
   if (t.id === "histclear"){ try { localStorage.removeItem(HKEY); } catch (e) {} return renderHistory([]); }
   if (t.dataset.group !== undefined){ reset(); state.group = t.dataset.group; renderGrid(); toAll(); return; }
   if (t.dataset.cat !== undefined){
@@ -1634,7 +1647,7 @@ document.addEventListener("click", e => {
   }
 });
 $("naiwa").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); e.currentTarget.scrollBy({left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth"}); } });
-document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("mask").classList.contains("on")) closeProject(); else toggleHist(false); });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("mask").classList.contains("on")) closeProject(); else toggleLang(false); });
 $("q").addEventListener("input", e => { state.q = e.target.value; state.limit = PAGE; renderGrid(); });
 $("searchform").addEventListener("submit", e => {
   e.preventDefault(); state.q = $("q").value; renderGrid();
@@ -1653,7 +1666,7 @@ function addAll(list, conv){ list.forEach(s => { const p = conv(s); if (byId[p.i
 const getJSON = f => fetch(f).then(r => r.ok ? r.json() : []).catch(() => []);
 (async () => {
   addAll(await getJSON("sites.json"), fromBulk);
-  for (let k = 1; k <= 4; k++) addAll(await getJSON(`itch-${k}.json`), fromItch);
+  for (let k = 1; k <= 8; k++) addAll(await getJSON(`itch-${k}.json`), fromItch);
 })();
 </script>
 </body>
