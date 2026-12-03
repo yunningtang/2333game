@@ -39,18 +39,37 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* 站头：吸顶 */
 .head{position:sticky;top:0;z-index:5;background:rgba(244,245,241,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.head .wrap{display:flex;align-items:center;gap:20px;padding-top:7px;padding-bottom:7px}
+.head .wrap{display:flex;align-items:center;gap:14px;padding-top:7px;padding-bottom:7px}
 .logo{display:flex;align-items:center;gap:9px;flex:none}
 .logo-img{display:block;height:46px;width:auto;transition:transform .25s}
 .logo:hover .logo-img{transform:rotate(-3deg) scale(1.04)}
 @media (prefers-reduced-motion:reduce){.logo-img{transition:none}}
 .logo-name{font:600 14px/1 var(--body);color:var(--mute);margin-left:2px;letter-spacing:1px}
-.search{flex:1;min-width:0;max-width:520px;margin-left:auto}
+.search{flex:1;min-width:0;max-width:460px;margin-left:auto}
 .search form{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 16px;transition:border-color .15s,box-shadow .15s}
 .search form:focus-within{border-color:var(--green);box-shadow:0 0 0 4px var(--green-wash)}
 .search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);outline:none;padding:6px 0}
 .search button{flex:none;border:0;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:7px 18px;border-radius:999px}
 .search button:hover{background:var(--green-deep)}
+
+/* 站头右侧：看过的 + 语言 */
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.hist{position:relative}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.tool:hover,.tool[aria-expanded="true"]{border-color:var(--ink)}
+.tool i{font-style:normal;background:var(--orange);color:#fff;font-size:11px;line-height:1;padding:3px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
+.pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;max-width:calc(100vw - 32px);background:var(--panel);border-radius:18px;box-shadow:0 20px 50px rgba(21,26,18,.22),0 0 0 1px var(--line);padding:14px 14px 10px;z-index:6}
+.pop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font:800 15px/1.3 var(--display)}
+.pop-list{list-style:none;margin:0;padding:0;max-height:min(60vh,420px);overflow:auto}
+.pop-list button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px;border-radius:10px;text-align:left}
+.pop-list button:hover{background:var(--page)}
+.pop-list .th{flex:none;width:56px;aspect-ratio:16/10;border-radius:7px}
+.pop-list .th b{font-size:18px}
+.pop-list span:last-child{min-width:0;display:flex;flex-direction:column}
+.pop-list b{font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.pop-list small{font-size:12px;color:var(--mute)}
+.pop-empty{color:var(--mute);font-size:14px;padding:14px 6px}
+.pop-note{margin:8px 6px 4px;font-size:12px;color:var(--mute)}
 
 /* 开场一句话 */
 .hero .wrap{padding-top:34px;padding-bottom:6px}
@@ -177,15 +196,23 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tabs button:hover{color:var(--ink);border-color:var(--ink)}
 .tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 
-/* 分类速查 */
-.dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;margin:0;background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:8px 20px;font-size:13px}
-.dir dt{font-weight:700;white-space:nowrap;padding:12px 0;border-bottom:1px solid var(--line)}
-.dir dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.dir dt:last-of-type,.dir dd:last-of-type{border-bottom:0}
+/* 首页的分类表：左边大类，右边一排小标签 */
+.cats{margin:22px 0 26px;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:6px 20px 0}
+.dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;margin:0;font-size:13px}
+.dir dt{padding:10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dir dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 6px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.cats:not(.open) .dir>:nth-child(n+13){display:none}
+.dir dt .linkbtn{font-weight:800;color:var(--ink);font-size:14px;padding:3px 0}
+.dir dd .linkbtn{padding:3px 9px;border-radius:999px;color:#4f5849}
+.dir dd .linkbtn:hover{background:var(--page);color:var(--ink);text-decoration:none}
+.dir .linkbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dir dt .linkbtn[aria-pressed="true"]{padding:3px 10px;border-radius:999px}
+.dir dd .linkbtn i{font-style:normal;font-size:11px;color:#a9b0a2;margin-left:4px;font-variant-numeric:tabular-nums}
+.dir .linkbtn[aria-pressed="true"] i{color:rgba(255,255,255,.65)}
+.cat-toggle{display:block;width:100%;border:0;background:none;padding:11px 0 12px;font-size:13px;font-weight:600;color:var(--green-deep)}
+.cat-toggle:hover{color:var(--ink)}
 .linkbtn{border:0;background:none;padding:0;color:var(--mute);text-align:left}
 .linkbtn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.dir dt .linkbtn{color:var(--ink);font-weight:700}
-.dir dd .linkbtn i{font-style:normal;font-size:11px;color:#a9b0a2;margin-left:3px;font-variant-numeric:tabular-nums}
 #clear{margin-left:auto}
 
 /* 侧栏 */
@@ -211,7 +238,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 .foot p{margin:0}
 .langrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
-.lang button{border:0;background:none;padding:5px 16px;border-radius:999px;font-size:13px;color:var(--mute)}
+.lang button{border:0;background:none;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute)}
 .lang button:hover{color:var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 
@@ -349,6 +376,27 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .wrap{padding-left:16px;padding-right:16px}
   .head .wrap{gap:12px;padding-top:8px;padding-bottom:8px}
   .logo-name{display:none}
+  .head .wrap{gap:8px}
+  .search form{padding:3px 3px 3px 12px}
+  .search button{display:none}
+  .search input{padding:7px 8px 7px 0}
+  .tools{gap:6px}
+  .tool{padding:9px;gap:0}
+  .tool span{display:none}
+  .tool i{position:absolute;right:-4px;top:-4px}
+  .lang{padding:0;border:0;background:none}
+  .lang button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 11px;font-size:14px}
+  .lang button[aria-pressed="true"]{display:none}
+  .pop{position:fixed;left:16px;right:16px;top:64px;width:auto}
+  .cats{margin:18px 0 22px;padding:4px 14px 0}
+  .dir{grid-template-columns:minmax(0,1fr);font-size:14px}
+  .dir dt{border-bottom:0;padding:12px 0 0}
+  .dir dd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 0 12px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  .dir dd::-webkit-scrollbar{display:none}
+  .dir dd .linkbtn{flex:none;padding:6px 12px;background:var(--page);white-space:nowrap}
+  .dir dt .linkbtn{font-size:15px}
+  .cats:not(.open) .dir>:nth-child(n+9){display:none}
+  .cat-toggle{font-size:14px;padding:13px 0}
   .logo-img{height:40px}
   .search input{font-size:16px}
   .search button{font-size:15px;padding:8px 16px}
@@ -436,6 +484,22 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       <button type="submit" data-en="Search">搜索</button>
     </form>
   </div>
+  <div class="tools">
+    <div class="hist">
+      <button type="button" class="tool" id="histbtn" aria-expanded="false" aria-controls="histpop">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.8V10l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-en="Recent">看过的</span><i id="histn" hidden></i>
+      </button>
+      <div class="pop" id="histpop" hidden>
+        <div class="pop-head"><b data-en="Recently opened">最近点开过的</b><button type="button" class="go" id="histclear" data-en="Clear">清空</button></div>
+        <ol class="pop-list" id="history"></ol>
+        <p class="pop-note" data-en="Saved only in this browser on this device.">只记在你这台设备的浏览器里。</p>
+      </div>
+    </div>
+    <span class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">EN</button>
+    </span>
+  </div>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
@@ -444,8 +508,12 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   <div class="hotwords"><span data-en="Try:">试试搜：</span><span id="hotwords" class="hotlist"></span></div>
 </div></div>
 
-<nav class="nav" aria-label="Categories"><div class="wrap" id="nav"></div></nav>
-<div class="subnav"><div class="wrap"><span id="sublabel"></span><span id="subnav" class="taglist"></span></div></div>
+<div class="wrap">
+  <nav class="cats" id="catbox" aria-label="Categories">
+    <dl class="dir" id="dir"></dl>
+    <button type="button" class="cat-toggle" id="cat-toggle" aria-expanded="false"></button>
+  </nav>
+</div>
 
 <div class="wrap main">
   <div class="col">
@@ -496,20 +564,11 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       </div>
     </section>
 
-    <section class="box" id="historybox" hidden>
-      <h2><span data-en="Recently opened">最近看过</span><small data-en="Saved only in this browser on this device">只记在你这台设备的浏览器里</small></h2>
-      <div class="pad grid" id="history"></div>
-    </section>
-
     <section class="box" id="allbox">
       <h2><span id="alltitle">全部网站</span><small><span data-en="">共 </span><b id="shown">0</b><span data-en=" sites"> 个</span></small><button type="button" class="go" id="clear" data-en="Clear filter" hidden>清除筛选</button></h2>
       <div class="pad grid" id="grid"></div>
     </section>
 
-    <section class="box">
-      <h2><span data-en="All categories">全部分类</span><small data-en="Pick a category on the left, or a tag on the right">点左边的大类，或者右边的小标签</small></h2>
-      <dl class="dir" id="dir"></dl>
-    </section>
   </div>
 
   <aside class="col">
@@ -534,12 +593,6 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 </div>
 
 <footer class="foot"><div class="wrap">
-  <div class="langrow">
-    <span>语言 / Language</span>
-    <span class="lang" role="group" aria-label="Language / 语言">
-      <button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button>
-    </span>
-  </div>
   <p data-en="Say no to boring projects. Refuse serious requirements. A little vibing is good for the brain; too much is bad for the body.">抵制无聊项目，拒绝正经需求。适度 vibe 益脑，沉迷 vibe 伤身。</p>
   <p><span data-en="2333 games · if it runs, it ships · updated ">2333 小游戏 · 能跑就行 · 最近更新 </span><time id="lastdate"></time></p>
 </div></footer>
@@ -926,11 +979,7 @@ function renderStatic(){
   $("naiwa").innerHTML = nw.map((p, i) => `<button type="button" class="nw-card" data-open="${esc(p.id)}" title="${esc(pdesc(p))}">${thumb(p, "")}<span class="nw-no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(pname(p))}</span></button>`).join("");
   $("nw-all").textContent = L(`查看全部 ${nw.length} 个`, `See all ${nw.length}`);
 
-  // 顶部一排：大类
-  $("nav").innerHTML = `<button type="button" data-home="1">${L("首页", "Home")}</button>` +
-    GROUPS.map(g => `<button type="button" data-group="${esc(g.id)}">${esc(groupName(g))}</button>`).join("");
-
-  // 最下面：全部分类一览
+  // 首页顶部：全部分类一览（大类 + 小标签）
   const count = {}, ccount = {};
   PROJECTS.forEach(p => { ccount[p.cat] = (ccount[p.cat] || 0) + 1; (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1); });
   state.count = count; state.ccount = ccount;
@@ -939,6 +988,7 @@ function renderStatic(){
                          : g.tags.filter(t => count[t]).map(t => `<button type="button" class="linkbtn" data-tag="${esc(t)}" data-g="${esc(g.id)}">${esc(tagName(t))}<i>${count[t]}</i></button>`);
     return items.length ? `<dt><button type="button" class="linkbtn" data-group="${esc(g.id)}">${esc(groupName(g))}</button></dt><dd>${items.join("")}</dd>` : "";
   }).join("");
+  renderToggle();
   $("hotwords").innerHTML = L(["测试","猫","画画","多人"], ["quiz","cat","draw","multiplayer"])
     .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
 
@@ -965,13 +1015,10 @@ function renderPsy(){
   $("psy-all").textContent = L(`查看全部 ${all.length} 个测试`, `See all ${all.length} tests`);
 }
 
-function renderSub(){
-  // 第二排：当前大类下面的小标签；没选大类时显示「精选」里的专区
-  const g = groupOf(state.group) || GROUPS[0], count = state.count || {}, ccount = state.ccount || {};
-  $("sublabel").textContent = groupName(g);
-  $("subnav").innerHTML = g.cats
-    ? g.cats.filter(c => ccount[c]).map(c => `<button type="button" data-cat="${esc(c)}">${esc(catName(c))}</button>`).join("")
-    : g.tags.filter(t => count[t]).map(t => `<button type="button" data-tag="${esc(t)}">${esc(tagName(t))}</button>`).join("");
+function renderToggle(){
+  const open = $("catbox").classList.contains("open");
+  $("cat-toggle").setAttribute("aria-expanded", open);
+  $("cat-toggle").textContent = open ? L("收起分类 ▴", "Show fewer ▴") : L(`展开全部 ${GROUPS.length} 个大类 ▾`, `Show all ${GROUPS.length} categories ▾`);
 }
 
 function renderGrid(){
@@ -998,24 +1045,30 @@ function renderGrid(){
   $("grid").innerHTML = list.length
     ? list.slice(0, state.limit).map(p => card(p)).join("") + (rest > 0 ? `<p class="empty"><button type="button" class="g-btn" id="more">${L(`再加载 ${Math.min(PAGE, rest)} 个（还剩 ${rest} 个）`, `Load ${Math.min(PAGE, rest)} more (${rest} left)`)}</button></p>` : "")
     : `<p class="empty">${L("没找到。换个词试试，或者催站长去收录一个。", "Nothing found. Try another word, or nag the webmaster to add it.")}</p>`;
-  renderSub();
-  document.querySelectorAll("#nav [data-group]").forEach(b => b.setAttribute("aria-pressed", b.dataset.group === state.group));
-  document.querySelectorAll("#nav [data-home]").forEach(b => b.setAttribute("aria-pressed", plain));
-  document.querySelectorAll("#subnav [data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
-  document.querySelectorAll("#subnav [data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag));
+  document.querySelectorAll("#dir [data-group]").forEach(b => b.setAttribute("aria-pressed", b.dataset.group === state.group && !state.tag && state.cat === "全部"));
+  document.querySelectorAll("#dir [data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
+  document.querySelectorAll("#dir [data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag && (!b.dataset.g || b.dataset.g === state.group)));
 }
 
 /* 我玩过的：只存在这台设备的浏览器里，存不了也不影响页面 */
 const HKEY = "g2333-history";
-function loadHistory(){ try { return JSON.parse(localStorage.getItem(HKEY) || "[]").filter(id => byId[id]); } catch (e) { return []; } }
+function loadHistory(){ try { const h = JSON.parse(localStorage.getItem(HKEY) || "[]"); return Array.isArray(h) ? h.filter(x => typeof x === "string") : []; } catch (e) { return []; } }
 function pushHistory(id){
-  const h = [id, ...loadHistory().filter(x => x !== id)].slice(0, 6);
+  const h = [id, ...loadHistory().filter(x => x !== id)].slice(0, 20);
   try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {}
   renderHistory(h);
 }
 function renderHistory(h){
-  $("historybox").hidden = !h.length;
-  $("history").innerHTML = h.map(id => card(byId[id])).join("");
+  const list = h.map(id => byId[id]).filter(Boolean);
+  $("histn").hidden = !list.length; $("histn").textContent = list.length;
+  $("histclear").hidden = !list.length;
+  $("history").innerHTML = list.length
+    ? list.map(p => `<li><button type="button" data-open="${esc(p.id)}">${thumb(p, "")}<span><b>${esc(pname(p))}</b><small>${esc(catName(p.cat))}</small></span></button></li>`).join("")
+    : `<li class="pop-empty">${L("还没有点开过任何网站。", "You haven't opened anything yet.")}</li>`;
+}
+function toggleHist(force){
+  const pop = $("histpop"), open = force === undefined ? pop.hidden : force;
+  pop.hidden = !open; $("histbtn").setAttribute("aria-expanded", open);
 }
 
 function renderAll(){ applyStatic(); renderStatic(); renderGrid(); renderHistory(loadHistory()); }
@@ -1544,6 +1597,7 @@ function closeProject(){
 }
 
 document.addEventListener("click", e => {
+  if (!$("histpop").hidden && !e.target.closest(".hist")) toggleHist(false);
   if (e.target === $("mask")) return closeProject();
   const t = e.target.closest("button, a");
   if (!t) return;
@@ -1554,19 +1608,22 @@ document.addEventListener("click", e => {
   if (t.id === "nw-random"){ const nw = PROJECTS.filter(p => p.cat === "奶娃专题"); return openProject(nw[Math.floor(Math.random() * nw.length)].id); }
   if (t.id === "nw-prev" || t.id === "nw-next"){ const r = $("naiwa"); r.scrollBy({left: (t.id === "nw-next" ? 1 : -1) * r.clientWidth * 0.8, behavior: "smooth"}); return; }
   if (t.id === "more"){ state.limit += PAGE; return renderGrid(); }
-  if (t.dataset.open) return openProject(t.dataset.open);
+  if (t.dataset.open){ toggleHist(false); return openProject(t.dataset.open); }
   const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
   const reset = () => { state.cat = "全部"; state.group = ""; state.tag = ""; state.q = ""; $("q").value = ""; state.limit = PAGE; };
-  if (t.dataset.home || t.id === "clear"){ reset(); renderGrid(); if (t.id === "clear") toAll(); else window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  if (t.id === "clear"){ reset(); renderGrid(); return; }
+  if (t.id === "cat-toggle"){ $("catbox").classList.toggle("open"); return renderToggle(); }
+  if (t.id === "histbtn") return toggleHist();
+  if (t.id === "histclear"){ try { localStorage.removeItem(HKEY); } catch (e) {} return renderHistory([]); }
   if (t.dataset.group !== undefined){ reset(); state.group = t.dataset.group; renderGrid(); toAll(); return; }
   if (t.dataset.cat !== undefined){
-    const same = state.cat === t.dataset.cat && t.closest("#subnav");
+    const same = state.cat === t.dataset.cat && t.closest("#dir");
     const g = GROUPS.find(x => x.cats && x.cats.includes(t.dataset.cat));
     reset(); if (!same){ state.cat = t.dataset.cat; state.group = g ? g.id : ""; }
     renderGrid(); toAll(); return;
   }
   if (t.dataset.tag !== undefined){
-    const same = state.tag === t.dataset.tag && t.closest("#subnav"), keep = t.dataset.g || state.group;
+    const same = state.tag === t.dataset.tag && t.closest("#dir"), keep = t.dataset.g || state.group;
     reset(); state.group = keep; if (!same) state.tag = t.dataset.tag;
     if (!groupOf(state.group) || !(groupOf(state.group).tags || []).includes(t.dataset.tag)){ const g = GROUPS.find(x => x.tags && x.tags.includes(t.dataset.tag)); state.group = g ? g.id : ""; }
     renderGrid(); toAll(); return;
@@ -1577,7 +1634,7 @@ document.addEventListener("click", e => {
   }
 });
 $("naiwa").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); e.currentTarget.scrollBy({left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth"}); } });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && $("mask").classList.contains("on")) closeProject(); });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("mask").classList.contains("on")) closeProject(); else toggleHist(false); });
 $("q").addEventListener("input", e => { state.q = e.target.value; state.limit = PAGE; renderGrid(); });
 $("searchform").addEventListener("submit", e => {
   e.preventDefault(); state.q = $("q").value; renderGrid();
