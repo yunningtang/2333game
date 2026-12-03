@@ -37,6 +37,13 @@ button{font:inherit;cursor:pointer}
 .topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding-top:4px;padding-bottom:4px}
 .topbar b{color:var(--orange-deep);font-variant-numeric:tabular-nums}
 
+.topright{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.lang{display:inline-flex;border:1px solid var(--green);border-radius:3px;overflow:hidden}
+.lang button{border:0;background:var(--panel);color:var(--green-deep);font-size:12px;line-height:1.5;padding:0 8px}
+.lang button:hover{background:var(--green-wash)}
+.lang button[aria-pressed="true"]{background:var(--green);color:#fff;font-weight:700}
+.hotlist,.taglist{display:contents}
+.logo-name em{margin-left:4px}
 /* 站头 */
 .head .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:14px;padding-bottom:14px}
 .logo{display:flex;align-items:center;gap:10px}
@@ -221,79 +228,84 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 <body>
 
 <div class="topbar"><div class="wrap">
-  <span>按 Ctrl+D 收藏本站，下次摸鱼不迷路</span>
-  <span>本站共收录小项目 <b id="total">0</b> 款，最近上架 <time id="lastdate"></time></span>
+  <span data-en="Press Ctrl+D to bookmark, so you can slack off here again tomorrow">按 Ctrl+D 收藏本站，下次摸鱼不迷路</span>
+  <span class="topright">
+    <span><span data-en="Projects listed: ">本站共收录小项目 </span><b id="total">0</b><span data-en=", latest added "> 款，最近上架 </span><time id="lastdate"></time></span>
+    <span class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button>
+    </span>
+  </span>
 </div></div>
 
 <div class="head"><div class="wrap">
   <a class="logo" href="#top" id="top">
     <span class="logo-box" aria-hidden="true"><i></i></span>
-    <span><span class="logo-name">2333<em>小游戏</em></span><span class="logo-sub">能跑就行 · VIBE CODING</span></span>
+    <span><span class="logo-name">2333<em data-en="games">小游戏</em></span><span class="logo-sub" data-en="IF IT RUNS, IT SHIPS · VIBE CODING">能跑就行 · VIBE CODING</span></span>
   </a>
   <div class="search">
     <form id="searchform" role="search">
-      <input id="q" type="search" placeholder="搜一搜，比如：木鱼" aria-label="搜索项目" autocomplete="off">
-      <button type="submit">搜索</button>
+      <input id="q" type="search" placeholder="搜一搜，比如：木鱼" data-en-ph="Search, e.g. snake" aria-label="Search" autocomplete="off">
+      <button type="submit" data-en="Search">搜索</button>
     </form>
-    <div class="hotwords" id="hotwords"><span>热门搜索：</span></div>
+    <div class="hotwords"><span data-en="Popular:">热门搜索：</span><span id="hotwords" class="hotlist"></span></div>
   </div>
 </div></div>
 
-<nav class="nav" aria-label="分类"><div class="wrap" id="nav"></div></nav>
-<div class="subnav"><div class="wrap" id="subnav"><span>热门标签</span></div></div>
+<nav class="nav" aria-label="Categories"><div class="wrap" id="nav"></div></nav>
+<div class="subnav"><div class="wrap"><span data-en="Tags">热门标签</span><span id="subnav" class="taglist"></span></div></div>
 
 <div class="wrap main">
   <div class="col">
     <section class="box">
-      <h2><span>站长推荐</span><small>站长本人觉得最抽象的几个</small></h2>
+      <h2><span data-en="Webmaster's picks">站长推荐</span><small data-en="The ones the webmaster finds most absurd">站长本人觉得最抽象的几个</small></h2>
       <div class="pad feat" id="feat"></div>
     </section>
 
     <section class="box" id="historybox" hidden>
-      <h2><span>我玩过的</span><small>只记在你这台设备的浏览器里</small></h2>
+      <h2><span data-en="Recently played">我玩过的</span><small data-en="Saved only in this browser on this device">只记在你这台设备的浏览器里</small></h2>
       <div class="pad grid" id="history"></div>
     </section>
 
     <section class="box" id="allbox">
-      <h2><span>项目大全</span><small>当前显示 <b id="shown">0</b> 款</small></h2>
+      <h2><span data-en="All projects">项目大全</span><small><span data-en="Showing ">当前显示 </span><b id="shown">0</b><span data-en=""> 款</span></small></h2>
       <div class="tabs" id="tabs"></div>
       <div class="pad grid" id="grid"></div>
     </section>
 
     <section class="box">
-      <h2><span>分类速查</span><small>不看图，直接点名字</small></h2>
+      <h2><span data-en="Directory">分类速查</span><small data-en="No pictures, just names">不看图，直接点名字</small></h2>
       <div class="pad"><dl class="dir" id="dir"></dl></div>
     </section>
   </div>
 
   <aside class="col">
     <section class="box">
-      <h2><span>最新上架</span></h2>
+      <h2><span data-en="Newest">最新上架</span></h2>
       <ol class="list" id="newest"></ol>
     </section>
     <section class="box">
-      <h2><span>抽象指数榜</span><small>站长手动打分</small></h2>
+      <h2><span data-en="Absurdity ranking">抽象指数榜</span><small data-en="Scored by hand">站长手动打分</small></h2>
       <ol class="list" id="ranking"></ol>
     </section>
     <section class="box">
-      <h2><span>本站公告</span></h2>
+      <h2><span data-en="Notice board">本站公告</span></h2>
       <div class="pad note">
-        <p>前六个分类的 24 个项目点开就能直接玩，都是站长的<b>示例</b>，等真项目换上来。</p>
-        <p>带「外链」角标的是别人的作品，点一下会跳到原帖或原页面，没法在站内玩。</p>
+        <p data-en="The 24 projects in the first six categories open and play right here. They are the webmaster's <b>samples</b> until the real ones move in.">前六个分类的 24 个项目点开就能直接玩，都是站长的<b>示例</b>，等真项目换上来。</p>
+        <p data-en="Anything tagged “Link” is someone else's work. Clicking it takes you to the original post or page; it can't be played on this site.">带「外链」角标的是别人的作品，点一下会跳到原帖或原页面，没法在站内玩。</p>
       </div>
     </section>
   </aside>
 </div>
 
 <footer class="foot"><div class="wrap">
-  <p class="motto">抵制无聊项目，拒绝正经需求。注意保护头发，谨防通宵上头。</p>
-  <p class="motto">适度 vibe 益脑，沉迷 vibe 伤身。合理安排时间，享受抽象生活。</p>
-  <p>2333 小游戏 · 本站所有项目均达到「能跑就行」标准，bug 属于特色</p>
+  <p class="motto" data-en="Say no to boring projects. Refuse serious requirements. Protect your hairline. Beware of all-nighters.">抵制无聊项目，拒绝正经需求。注意保护头发，谨防通宵上头。</p>
+  <p class="motto" data-en="A little vibing is good for the brain. Too much vibing is bad for the body. Enjoy the absurd life.">适度 vibe 益脑，沉迷 vibe 伤身。合理安排时间，享受抽象生活。</p>
+  <p data-en="2333 games · Every project here meets the “if it runs, it ships” standard. Bugs are a feature.">2333 小游戏 · 本站所有项目均达到「能跑就行」标准，bug 属于特色</p>
 </div></footer>
 
 <div class="mask" id="mask">
   <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" tabindex="-1">
-    <header><span id="dlg-title"></span><button type="button" id="dlg-close" aria-label="关闭">×</button></header>
+    <header><span id="dlg-title"></span><button type="button" id="dlg-close" aria-label="Close">×</button></header>
     <div class="dlg-body"><p class="meta" id="dlg-desc"></p><div id="stage"></div></div>
   </div>
 </div>
@@ -302,56 +314,69 @@ a.card:hover,a.feat-big:hover,a.go:hover{text-decoration:none}
 /* ============================================================
    在这里加你的项目。每个项目一行：
    id    英文短名，不能重复
-   name  显示的名字
+   name  中文名          en  [英文名, 英文简介]
    cat   分类，必须是下面 CATS 里的一个
    desc  一句话简介
    url   外部链接。填了就是"外链"项目，点一下跳走；自己的项目留空，在下面 GAMES 里写本体
-   tags  标签，随便写
+   tags  标签（英文写在 TAG_EN 里）
    date  上架日期
    abs   抽象指数 1~5
    top   true 表示放进"站长推荐"（第一个 top 会是大图）
-   img   可选，封面图地址（和 index.html 放一起的图片文件名，或 data: 地址）
-   by    可选，作者或出处（别人的项目一定要写）
-   cta   可选，按钮上的字，默认"开始玩"
+   img   可选，封面图地址
+   by / byEn    可选，作者或出处（别人的项目一定要写）
+   cta / ctaEn  可选，外链按钮上的字
    ============================================================ */
 const CATS = ["小游戏","小工具","整活","生成器","AI 玩具","半成品","网友精选"];
+const CAT_EN = {"全部":"All","小游戏":"Games","小工具":"Tools","整活":"Silly","生成器":"Generators","AI 玩具":"“AI” Toys","半成品":"Unfinished","网友精选":"Community Picks"};
+const TAG_EN = {"解压":"Stress relief","功德":"Merit","摸鱼":"Slacking","上班":"Work","选择困难":"Indecision","玄学":"Mystic","经典":"Classic","躺平":"Lying flat","文字":"Text","扎心":"Ouch","效率":"Productivity","猫":"Cat","治愈":"Cozy","没写完":"Unfinished","设计":"Design","推特":"From X","游戏":"Game","投票":"Voting","讽刺":"Satire","合集":"Collection","没用":"Useless"};
 
 const PROJECTS = [
-  {id:"muyu",     name:"电子木鱼",        cat:"整活",   desc:"敲一下功德加一。", url:"", tags:["解压","功德"],   date:"2026-12-01", abs:5, top:true},
-  {id:"boss",     name:"老板来了",        cat:"小工具", desc:"一键把屏幕切成一张看起来很忙的表格。",           url:"", tags:["摸鱼","上班"],   date:"2026-11-28", abs:4, top:true},
-  {id:"eat",      name:"今天吃什么",      cat:"小工具", desc:"转盘决定午饭，转到不想吃的可以无限重转。",       url:"", tags:["选择困难"],      date:"2026-11-25", abs:2, top:true},
-  {id:"fortune",  name:"赛博算命",        cat:"AI 玩具", desc:"输入生日，得到一段完全不准的运势。",             url:"", tags:["玄学","AI"],     date:"2026-11-22", abs:4, top:true},
-  {id:"snake",    name:"贪吃蛇但蛇会累",  cat:"小游戏", desc:"吃太多会越爬越慢，最后原地躺平。",               url:"", tags:["经典","躺平"],   date:"2026-11-20", abs:4, top:true},
-  {id:"nonsense", name:"废话生成器",      cat:"生成器", desc:"输入一个词，生成八百字什么都没说的文章。",       url:"", tags:["文字","上班"],   date:"2026-11-18", abs:3, top:true},
-  {id:"jargon",   name:"黑话翻译机",      cat:"生成器", desc:"把人话翻译成汇报用语，也能翻回来。",             url:"", tags:["文字","上班"],   date:"2026-11-15", abs:3, top:true},
-  {id:"button",   name:"无用按钮",        cat:"整活",   desc:"一个按钮，按了什么都不会发生，但有计数。",       url:"", tags:["解压"],          date:"2026-11-12", abs:5},
-  {id:"fish",     name:"摸鱼倒计时",      cat:"小工具", desc:"距离下班、周末、发工资还有多久。",               url:"", tags:["摸鱼","上班"],   date:"2026-11-10", abs:2},
-  {id:"retreat",  name:"退堂鼓评级器",    cat:"AI 玩具", desc:"描述你想做的事，AI 判断你几天后会放弃。",        url:"", tags:["AI","扎心"],     date:"2026-11-08", abs:4},
-  {id:"tomato",   name:"反向番茄钟",      cat:"小工具", desc:"休息 25 分钟，工作 5 分钟。",                    url:"", tags:["躺平","效率"],   date:"2026-11-05", abs:4},
-  {id:"2048",     name:"2048 但只有 2",   cat:"小游戏", desc:"永远合不出 4，考验的是心态。",                   url:"", tags:["经典","扎心"],   date:"2026-11-02", abs:5},
-  {id:"catkey",   name:"猫踩键盘模拟器",  cat:"整活",   desc:"你打的每个字都会被随机替换成乱码。",             url:"", tags:["猫","解压"],     date:"2026-10-30", abs:4},
-  {id:"excuse",   name:"迟到理由生成器",  cat:"生成器", desc:"每天一个不重样的迟到理由，可信度自选。",         url:"", tags:["文字","上班"],   date:"2026-10-27", abs:3},
-  {id:"dino",     name:"小恐龙不想跳",    cat:"小游戏", desc:"按空格它会犹豫一下再跳，有时候干脆不跳。",       url:"", tags:["经典","躺平"],   date:"2026-10-24", abs:4},
-  {id:"praise",   name:"彩虹屁机器人",    cat:"AI 玩具", desc:"不管你说什么，它都夸你。",                       url:"", tags:["AI","治愈"],     date:"2026-10-21", abs:2},
-  {id:"pixelfish",name:"像素鱼缸",        cat:"半成品", desc:"鱼会游，但还没写喂食，所以它们一直很饿。",       url:"", tags:["治愈","没写完"], date:"2026-10-18", abs:3},
-  {id:"name",     name:"项目起名器",      cat:"生成器", desc:"专门给还没开始写的项目起一个很厉害的名字。",     url:"", tags:["文字"],          date:"2026-10-15", abs:3},
-  {id:"mine",     name:"扫雷但全是雷",    cat:"小游戏", desc:"第一下必炸，记录的是你点开之前犹豫了多久。",     url:"", tags:["经典","扎心"],   date:"2026-10-12", abs:5},
-  {id:"todo",     name:"永远做不完清单",  cat:"半成品", desc:"勾掉一项会自动长出两项。删除功能还没写。",       url:"", tags:["效率","没写完"], date:"2026-10-09", abs:4},
-  {id:"argue",    name:"杠精陪练",        cat:"AI 玩具", desc:"你说什么它都反驳，用来练习吵架。",               url:"", tags:["AI","扎心"],     date:"2026-10-06", abs:4},
-  {id:"loading",  name:"永恒进度条",      cat:"整活",   desc:"一个永远停在 99% 的进度条。",                    url:"", tags:["解压","扎心"],   date:"2026-10-03", abs:5},
-  {id:"weather",  name:"心情天气预报",    cat:"半成品", desc:"本来想做天气，后来变成了随机显示一个心情。",     url:"", tags:["治愈","没写完"], date:"2026-09-30", abs:3},
-  {id:"color",    name:"随机配色盘",      cat:"小工具", desc:"点一下出五个颜色，好不好看全凭运气。",           url:"", tags:["设计"],          date:"2026-09-27", abs:1},
+  {id:"muyu",     name:"电子木鱼",        cat:"整活",   desc:"敲一下功德加一。", en:["Digital Wooden Fish","Tap it. Merit +1."], url:"", tags:["解压","功德"], date:"2026-12-01", abs:5, top:true},
+  {id:"boss",     name:"老板来了",        cat:"小工具", desc:"一键把屏幕切成一张看起来很忙的表格。", en:["Boss Is Coming","One click turns your screen into a very busy-looking spreadsheet."], url:"", tags:["摸鱼","上班"], date:"2026-11-28", abs:4, top:true},
+  {id:"eat",      name:"今天吃什么",      cat:"小工具", desc:"转盘决定午饭，转到不想吃的可以无限重转。", en:["What's for Lunch","A wheel picks your lunch. Don't like it? Spin again, forever."], url:"", tags:["选择困难"], date:"2026-11-25", abs:2, top:true},
+  {id:"fortune",  name:"赛博算命",        cat:"AI 玩具", desc:"输入生日，得到一段完全不准的运势。", en:["Cyber Fortune","Enter your birthday, get a completely inaccurate reading."], url:"", tags:["玄学","AI"], date:"2026-11-22", abs:4, top:true},
+  {id:"snake",    name:"贪吃蛇但蛇会累",  cat:"小游戏", desc:"吃太多会越爬越慢，最后原地躺平。", en:["Snake, but It Gets Tired","The more it eats the slower it crawls, until it lies down for good."], url:"", tags:["经典","躺平"], date:"2026-11-20", abs:4, top:true},
+  {id:"nonsense", name:"废话生成器",      cat:"生成器", desc:"输入一个词，生成一段什么都没说的文章。", en:["Nonsense Generator","Type a word, get a paragraph that says nothing at all."], url:"", tags:["文字","上班"], date:"2026-11-18", abs:3, top:true},
+  {id:"jargon",   name:"黑话翻译机",      cat:"生成器", desc:"把人话翻译成汇报用语，也能翻回来。", en:["Corporate Speak Translator","Turns plain talk into meeting talk, and back again."], url:"", tags:["文字","上班"], date:"2026-11-15", abs:3, top:true},
+  {id:"button",   name:"无用按钮",        cat:"整活",   desc:"一个按钮，按了什么都不会发生，但有计数。", en:["Useless Button","A button. Pressing it does nothing. It does keep count."], url:"", tags:["解压"], date:"2026-11-12", abs:5},
+  {id:"fish",     name:"摸鱼倒计时",      cat:"小工具", desc:"距离下班、周末、发工资还有多久。", en:["Slack-Off Countdown","Time left until clock-out, the weekend and payday."], url:"", tags:["摸鱼","上班"], date:"2026-11-10", abs:2},
+  {id:"retreat",  name:"退堂鼓评级器",    cat:"AI 玩具", desc:"描述你想做的事，它判断你几天后会放弃。", en:["Quit Predictor","Tell it your goal. It predicts the day you give up."], url:"", tags:["AI","扎心"], date:"2026-11-08", abs:4},
+  {id:"tomato",   name:"反向番茄钟",      cat:"小工具", desc:"休息 25 分钟，工作 5 分钟。", en:["Reverse Pomodoro","Rest for 25 minutes, work for 5."], url:"", tags:["躺平","效率"], date:"2026-11-05", abs:4},
+  {id:"2048",     name:"2048 但只有 2",   cat:"小游戏", desc:"永远合不出 4，考验的是心态。", en:["2048, but Only 2s","You will never make a 4. It's a test of character."], url:"", tags:["经典","扎心"], date:"2026-11-02", abs:5},
+  {id:"catkey",   name:"猫踩键盘模拟器",  cat:"整活",   desc:"你打字的时候，猫会帮你多打几个。", en:["Cat on Keyboard","While you type, the cat types too."], url:"", tags:["猫","解压"], date:"2026-10-30", abs:4},
+  {id:"excuse",   name:"迟到理由生成器",  cat:"生成器", desc:"每次一个不重样的迟到理由。", en:["Late Excuse Generator","A fresh excuse for being late, every time."], url:"", tags:["文字","上班"], date:"2026-10-27", abs:3},
+  {id:"dino",     name:"小恐龙不想跳",    cat:"小游戏", desc:"按空格它会犹豫一下再跳，有时候干脆不跳。", en:["Dino Won't Jump","Press space. It hesitates. Sometimes it just refuses."], url:"", tags:["经典","躺平"], date:"2026-10-24", abs:4},
+  {id:"praise",   name:"彩虹屁机器人",    cat:"AI 玩具", desc:"不管你说什么，它都夸你。", en:["Flattery Bot","Whatever you say, it praises you."], url:"", tags:["AI","治愈"], date:"2026-10-21", abs:2},
+  {id:"pixelfish",name:"像素鱼缸",        cat:"半成品", desc:"鱼会游，但还没写喂食，所以它们一直很饿。", en:["Pixel Fish Tank","The fish swim. Feeding isn't built yet, so they stay hungry."], url:"", tags:["治愈","没写完"], date:"2026-10-18", abs:3},
+  {id:"name",     name:"项目起名器",      cat:"生成器", desc:"专门给还没开始写的项目起一个很厉害的名字。", en:["Project Namer","Grand names for projects you haven't started yet."], url:"", tags:["文字"], date:"2026-10-15", abs:3},
+  {id:"mine",     name:"扫雷但全是雷",    cat:"小游戏", desc:"第一下必炸，记录的是你点开之前犹豫了多久。", en:["Minesweeper, All Mines","The first click always explodes. It times how long you hesitated."], url:"", tags:["经典","扎心"], date:"2026-10-12", abs:5},
+  {id:"todo",     name:"永远做不完清单",  cat:"半成品", desc:"勾掉一项会自动长出两项。删除功能还没写。", en:["Never-Ending To-Do","Check one off and two more appear. Delete isn't built yet."], url:"", tags:["效率","没写完"], date:"2026-10-09", abs:4},
+  {id:"argue",    name:"杠精陪练",        cat:"AI 玩具", desc:"你说什么它都反驳，用来练习吵架。", en:["Contrarian Sparring","It disagrees with everything you say. Good practice."], url:"", tags:["AI","扎心"], date:"2026-10-06", abs:4},
+  {id:"loading",  name:"永恒进度条",      cat:"整活",   desc:"一个永远停在 99% 的进度条。", en:["Eternal Progress Bar","A progress bar forever stuck at 99%."], url:"", tags:["解压","扎心"], date:"2026-10-03", abs:5},
+  {id:"weather",  name:"心情天气预报",    cat:"半成品", desc:"本来想做天气，后来变成了随机显示一个心情。", en:["Mood Forecast","Was meant to be a weather app. Shows a random mood instead."], url:"", tags:["治愈","没写完"], date:"2026-09-30", abs:3},
+  {id:"color",    name:"随机配色盘",      cat:"小工具", desc:"点一下出五个颜色，好不好看全凭运气。", en:["Random Palette","Five colors per click. Whether they look good is pure luck."], url:"", tags:["设计"], date:"2026-09-27", abs:1},
 
   /* —— 网友精选：别人的项目，不是站长写的，链接指向原帖或原页面 —— */
-  {id:"capybara", name:"水豚送外卖",       cat:"网友精选", desc:"一个人花 14 天做的水豚送外卖游戏，作者之前没做过游戏。", url:"https://x.com/realBigBrainAI/status/2060360634882220138", tags:["推特","游戏"], date:"2026-12-03", abs:4, by:"X 上 @realBigBrainAI 转发介绍", cta:"看原帖"},
-  {id:"debloat",  name:"周末项目 debloat", cat:"网友精选", desc:"作者说 100% vibe coding 的周末项目，冲上了 Hacker News，评论区却说 AI 做不出这么干净的站。", url:"https://x.com/ryanvogel/status/2091857880441921823", tags:["推特"], date:"2026-12-03", abs:3, by:"X 上 @ryanvogel", cta:"看原帖"},
-  {id:"hive",     name:"3D 蜂巢 Hive",     cat:"网友精选", desc:"vibe-codevember 活动第 28 天的作品，用 Three.js 做的 3D 蜂巢。", url:"https://agihunt.info/p/1a2239b0c1344672d6f7583f758", tags:["推特","3D"], date:"2026-12-03", abs:3, by:"thespite", cta:"看介绍"},
-  {id:"vibeornot",name:"Vibe or Not",      cat:"网友精选", desc:"给你看一个网站，让你投票它是不是 vibe coding 出来的。", url:"https://www.producthunt.com/products/vibe-or-not", tags:["投票"], date:"2026-12-03", abs:4, by:"Product Hunt 上的项目", cta:"去看看"},
-  {id:"vibecoded",name:"Vibe Coded 放置游戏", cat:"网友精选", desc:"从一个闪烁的光标开始养出一款 AI 游戏，同时抵挡一波波说 AI 做不了游戏的网友。", url:"https://benskigomez.itch.io/vibe-coded", tags:["游戏","讽刺"], date:"2026-12-03", abs:5, by:"benskigomez（itch.io）", cta:"去玩"},
-  {id:"slop",     name:"单文件 Slop 合集", cat:"网友精选", desc:"一堆塞进单个 HTML 文件里的小应用和小游戏，仓库名就叫 Slop。", url:"https://resonant-vibes.itch.io/single-html-file-apps-and-games", tags:["合集"], date:"2026-12-03", abs:4, by:"resonant-vibes（itch.io）", cta:"去看看"},
-  {id:"donotgo",  name:"Do Not Go In There", cat:"网友精选", desc:"不会写代码的人在黑客松上做的应用，比赛题目就是做一个又蠢又没用的东西。", url:"https://stackoverflow.blog/2026/01/02/a-new-worst-coder-has-entered-the-chat-vibe-coding-without-code-knowledge/", tags:["没用"], date:"2026-12-03", abs:5, by:"Stack Overflow 博客作者", cta:"看文章"},
-  {id:"demumu",   name:"死了么",           cat:"网友精选", desc:"给独居的人每天签到用，连续 48 小时没签到就自动发邮件给紧急联系人。", url:"https://news.qq.com/rain/a/20260215A05EEP00", tags:["App"], date:"2026-12-03", abs:5, by:"三人小团队，后来改名 demumu", cta:"看报道"}
+  {id:"capybara", name:"水豚送外卖",       cat:"网友精选", desc:"一个人花 14 天做的水豚送外卖游戏，作者之前没做过游戏。", en:["Capybara Delivery","A capybara food-delivery game one person made in 14 days with no game dev background."], url:"https://x.com/realBigBrainAI/status/2060360634882220138", tags:["推特","游戏"], date:"2026-12-03", abs:4, by:"X 上 @realBigBrainAI 转发介绍", byEn:"shared by @realBigBrainAI on X"},
+  {id:"debloat",  name:"周末项目 debloat", cat:"网友精选", desc:"作者说 100% vibe coding 的周末项目，冲上了 Hacker News，评论区却说 AI 做不出这么干净的站。", en:["Weekend project: debloat","Its author says it is 100% vibe coded. It hit Hacker News, where commenters insisted AI could never make a site this clean."], url:"https://x.com/ryanvogel/status/2091857880441921823", tags:["推特"], date:"2026-12-03", abs:3, by:"X 上 @ryanvogel", byEn:"@ryanvogel on X"},
+  {id:"hive",     name:"3D 蜂巢 Hive",     cat:"网友精选", desc:"vibe-codevember 活动第 28 天的作品，用 Three.js 做的 3D 蜂巢。", en:["Hive (3D)","Day 28 of vibe-codevember: a 3D hive made with Three.js."], url:"https://agihunt.info/p/1a2239b0c1344672d6f7583f758", tags:["推特","3D"], date:"2026-12-03", abs:3, by:"thespite", byEn:"thespite"},
+  {id:"vibeornot",name:"Vibe or Not",      cat:"网友精选", desc:"给你看一个网站，让你投票它是不是 vibe coding 出来的。", en:["Vibe or Not","Shows you a website and asks you to vote: vibe coded or not?"], url:"https://www.producthunt.com/products/vibe-or-not", tags:["投票"], date:"2026-12-03", abs:4, by:"Product Hunt 上的项目", byEn:"listed on Product Hunt"},
+  {id:"vibecoded",name:"Vibe Coded 放置游戏", cat:"网友精选", desc:"从一个闪烁的光标开始养出一款 AI 游戏，同时抵挡一波波说 AI 做不了游戏的网友。", en:["Vibe Coded (idle game)","Grow an AI-made game from a blinking cursor while holding off waves of people who say AI can't make games."], url:"https://benskigomez.itch.io/vibe-coded", tags:["游戏","讽刺"], date:"2026-12-03", abs:5, by:"benskigomez（itch.io）", byEn:"benskigomez on itch.io"},
+  {id:"slop",     name:"单文件 Slop 合集", cat:"网友精选", desc:"一堆塞进单个 HTML 文件里的小应用和小游戏，仓库名就叫 Slop。", en:["Single-File Slop","A pile of small apps and games, each packed into one HTML file. The repo is literally named Slop."], url:"https://resonant-vibes.itch.io/single-html-file-apps-and-games", tags:["合集"], date:"2026-12-03", abs:4, by:"resonant-vibes（itch.io）", byEn:"resonant-vibes on itch.io"},
+  {id:"donotgo",  name:"Do Not Go In There", cat:"网友精选", desc:"不会写代码的人在黑客松上做的应用，比赛题目就是做一个又蠢又没用的东西。", en:["Do Not Go In There","Built at a hackathon by someone who can't code. The brief was to make something silly and useless."], url:"https://stackoverflow.blog/2026/01/02/a-new-worst-coder-has-entered-the-chat-vibe-coding-without-code-knowledge/", tags:["没用"], date:"2026-12-03", abs:5, by:"Stack Overflow 博客作者", byEn:"a Stack Overflow blog author"},
+  {id:"demumu",   name:"死了么",           cat:"网友精选", desc:"给独居的人每天签到用，连续 48 小时没签到就自动发邮件给紧急联系人。", en:["“Are You Dead?”","A daily check-in app for people who live alone. Miss 48 hours and it emails your emergency contact."], url:"https://news.qq.com/rain/a/20260215A05EEP00", tags:["App"], date:"2026-12-03", abs:5, by:"三人小团队，后来改名 demumu", byEn:"a three-person team; later renamed demumu"}
 ];
+
+/* ---------- 语言 ---------- */
+const LKEY = "g2333-lang";
+let LANG = "zh";
+try { LANG = localStorage.getItem(LKEY) || ((navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
+if (LANG !== "en") LANG = "zh";
+const L = (zh, en) => LANG === "en" ? en : zh;
+const pname = p => LANG === "en" && p.en ? p.en[0] : p.name;
+const pdesc = p => LANG === "en" && p.en ? p.en[1] : p.desc;
+const catName = c => LANG === "en" ? (CAT_EN[c] || c) : c;
+const tagName = t => LANG === "en" ? (TAG_EN[t] || t) : t;
 
 /* ---------- 下面是页面逻辑，一般不用改 ---------- */
 const $ = id => document.getElementById(id);
@@ -361,61 +386,73 @@ const state = {cat:"全部", tag:"", q:""};
 
 function hue(s){ let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function thumb(p, flag){
-  const inner = p.img ? `<img src="${esc(p.img)}" alt="">` : `<b>${esc([...p.name][0])}</b>`;
+  const ch = [...pname(p).replace(/^[^\p{L}\p{N}]+/u, "")][0] || "?";
+  const inner = p.img ? `<img src="${esc(p.img)}" alt="">` : `<b>${esc(ch.toUpperCase())}</b>`;
   return `<span class="th" style="--h:${hue(p.id)}">${inner}${flag ? `<span class="flag">${esc(flag)}</span>` : ""}</span>`;
 }
-/* 有链接的项目：点一下直接打开链接；没链接的：弹出详情 */
+/* 有链接的项目：点一下直接打开链接；没链接的：在弹窗里直接玩 */
 function link(p, cls, inner){
+  const tip = esc(pdesc(p) + (p.by ? L(`（${p.by}）`, ` (${p.byEn || p.by})`) : ""));
   return p.url
-    ? `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener" data-visit="${esc(p.id)}" title="${esc(p.desc)}">${inner}</a>`
-    : `<button type="button" class="${cls}" data-open="${esc(p.id)}" title="${esc(p.desc)}">${inner}</button>`;
+    ? `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener" data-visit="${esc(p.id)}" title="${tip}">${inner}</a>`
+    : `<button type="button" class="${cls}" data-open="${esc(p.id)}" title="${tip}">${inner}</button>`;
 }
+const extFlag = p => p.url ? L("外链", "Link") : "";
 function card(p, flag){
-  return link(p, "card", `${thumb(p, flag)}<span class="nm">${esc(p.name)}</span>`);
+  return link(p, "card", `${thumb(p, flag === undefined ? extFlag(p) : flag)}<span class="nm">${esc(pname(p))}</span>`);
 }
 const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
 const newest = [...PROJECTS].sort((a, b) => b.date.localeCompare(a.date));
-const isNew = p => newest.indexOf(p) < 3;
+
+function applyStatic(){
+  document.documentElement.lang = L("zh-CN", "en");
+  document.title = L("2333 小游戏", "2333 Games");
+  document.querySelectorAll("[data-en]").forEach(el => {
+    if (el.dataset.zh === undefined) el.dataset.zh = el.innerHTML;
+    el.innerHTML = LANG === "en" ? el.dataset.en : el.dataset.zh;
+  });
+  document.querySelectorAll("[data-en-ph]").forEach(el => {
+    if (el.dataset.zhPh === undefined) el.dataset.zhPh = el.placeholder;
+    el.placeholder = LANG === "en" ? el.dataset.enPh : el.dataset.zhPh;
+  });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+}
 
 function renderStatic(){
   $("total").textContent = PROJECTS.length;
   $("lastdate").textContent = newest[0] ? newest[0].date : "";
 
-  // 站长推荐
   const tops = PROJECTS.filter(p => p.top).slice(0, 7);
   if (tops.length){
     const [big, ...rest] = tops;
     $("feat").innerHTML =
-      link(big, "feat-big", `${thumb(big, "本周主推")}<h3>${esc(big.name)}</h3><p>${esc(big.desc)}</p>`) +
+      link(big, "feat-big", `${thumb(big, L("本周主推", "This week"))}<h3>${esc(pname(big))}</h3><p>${esc(pdesc(big))}</p>`) +
       `<div class="grid">${rest.map(p => card(p)).join("")}</div>`;
   }
 
-  // 导航 + 标签页
   const cats = ["全部", ...CATS];
-  $("nav").innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}">${c === "全部" ? "首页" : esc(c)}</button>`).join("");
+  $("nav").innerHTML = cats.map(c => `<button type="button" data-cat="${esc(c)}">${c === "全部" ? L("首页", "Home") : esc(catName(c))}</button>`).join("");
   $("tabs").innerHTML = cats.map(c => {
     const n = c === "全部" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c).length;
-    return `<button type="button" data-cat="${esc(c)}">${esc(c)} (${n})</button>`;
+    return `<button type="button" data-cat="${esc(c)}">${esc(catName(c))} (${n})</button>`;
   }).join("");
 
-  // 标签
   const count = {};
   PROJECTS.forEach(p => (p.tags || []).forEach(t => count[t] = (count[t] || 0) + 1));
-  const tags = Object.keys(count).sort((a, b) => count[b] - count[a]);
-  $("subnav").insertAdjacentHTML("beforeend", tags.map(t => `<button type="button" data-tag="${esc(t)}">${esc(t)}</button>`).join(""));
-  $("hotwords").insertAdjacentHTML("beforeend", ["木鱼","摸鱼","生成器","经典"].map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join(""));
+  $("subnav").innerHTML = Object.keys(count).sort((a, b) => count[b] - count[a])
+    .map(t => `<button type="button" data-tag="${esc(t)}">${esc(tagName(t))}</button>`).join("");
+  $("hotwords").innerHTML = L(["木鱼","摸鱼","生成器","经典"], ["snake","button","generator","classic"])
+    .map(w => `<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("");
 
-  // 分类速查
   $("dir").innerHTML = CATS.map(c => {
     const items = PROJECTS.filter(p => p.cat === c);
-    return items.length ? `<dt>${esc(c)}</dt><dd>${items.map(p => link(p, "linkbtn", esc(p.name))).join("")}</dd>` : "";
+    return items.length ? `<dt>${esc(catName(c))}</dt><dd>${items.map(p => link(p, "linkbtn", esc(pname(p)))).join("")}</dd>` : "";
   }).join("");
 
-  // 侧栏
   $("newest").innerHTML = newest.slice(0, 10).map(p =>
-    `<li>${link(p, "linkbtn", esc(p.name))}<time>${esc(p.date.slice(5))}</time></li>`).join("");
+    `<li>${link(p, "linkbtn", esc(pname(p)))}<time>${esc(p.date.slice(5))}</time></li>`).join("");
   $("ranking").innerHTML = [...PROJECTS].sort((a, b) => b.abs - a.abs || b.date.localeCompare(a.date)).slice(0, 10).map((p, i) =>
-    `<li><span class="rank">${i + 1}</span>${link(p, "linkbtn", esc(p.name))}<span class="stars" title="抽象指数 ${p.abs}/5">${stars(p.abs)}</span>${link(p, "go", "开始")}</li>`).join("");
+    `<li><span class="rank">${i + 1}</span>${link(p, "linkbtn", esc(pname(p)))}<span class="stars" title="${L("抽象指数", "Absurdity")} ${p.abs}/5">${stars(p.abs)}</span>${link(p, "go", p.url ? L("前往", "Visit") : L("开始", "Play"))}</li>`).join("");
 }
 
 function renderGrid(){
@@ -423,17 +460,17 @@ function renderGrid(){
   const list = PROJECTS.filter(p =>
     (state.cat === "全部" || p.cat === state.cat) &&
     (!state.tag || (p.tags || []).includes(state.tag)) &&
-    (!q || [p.name, p.desc, p.cat, ...(p.tags || [])].join(" ").toLowerCase().includes(q)));
+    (!q || [p.name, p.desc, p.cat, CAT_EN[p.cat], ...(p.en || []), ...(p.tags || []), ...(p.tags || []).map(t => TAG_EN[t] || "")].join(" ").toLowerCase().includes(q)));
   $("shown").textContent = list.length;
   $("grid").innerHTML = list.length
-    ? list.map(p => card(p, p.url ? "外链" : "")).join("")
-    : `<p class="empty">没找到。换个词试试，或者催站长去写一个。</p>`;
+    ? list.map(p => card(p)).join("")
+    : `<p class="empty">${L("没找到。换个词试试，或者催站长去写一个。", "Nothing found. Try another word, or nag the webmaster to build it.")}</p>`;
   document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
   document.querySelectorAll("[data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === state.tag));
 }
 
 /* 我玩过的：只存在这台设备的浏览器里，存不了也不影响页面 */
-const HKEY = "abstract-box-history";
+const HKEY = "g2333-history";
 function loadHistory(){ try { return JSON.parse(localStorage.getItem(HKEY) || "[]").filter(id => byId[id]); } catch (e) { return []; } }
 function pushHistory(id){
   const h = [id, ...loadHistory().filter(x => x !== id)].slice(0, 6);
@@ -445,30 +482,39 @@ function renderHistory(h){
   $("history").innerHTML = h.map(id => card(byId[id])).join("");
 }
 
+function renderAll(){ applyStatic(); renderStatic(); renderGrid(); renderHistory(loadHistory()); }
+function setLang(l){
+  LANG = l === "en" ? "en" : "zh";
+  try { localStorage.setItem(LKEY, LANG); } catch (e) {}
+  renderAll();
+  if ($("mask").classList.contains("on") && currentId) openProject(currentId);
+}
+
 /* ============================================================
    小项目本体。每个项目是一个函数：GAMES[项目id] = (r, api) => {...}
    r   是弹窗里的一块空白区域，往里面画东西
    api 用来开定时器和监听键盘，关掉弹窗时会自动清理
+   文字用 L("中文", "English") 写两份
    ============================================================ */
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 100003; return h; };
-const DPAD = `<div class="dpad"><button type="button" data-d="up" aria-label="上">▲</button><div><button type="button" data-d="left" aria-label="左">◀</button><button type="button" data-d="down" aria-label="下">▼</button><button type="button" data-d="right" aria-label="右">▶</button></div></div>`;
+const dpad = () => `<div class="dpad"><button type="button" data-d="up" aria-label="${L("上","Up")}">▲</button><div><button type="button" data-d="left" aria-label="${L("左","Left")}">◀</button><button type="button" data-d="down" aria-label="${L("下","Down")}">▼</button><button type="button" data-d="right" aria-label="${L("右","Right")}">▶</button></div></div>`;
 function dirs(r, api, fn){
   r.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) fn(b.dataset.d); });
   api.key(e => { const m = {ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"}[e.key]; if (m){ e.preventDefault(); fn(m); } });
 }
 /* 输入一句话，输出一段话 */
 function textTool(r, {ph, btn, fn}){
-  r.innerHTML = `<form class="g-form"><input class="g-in" id="g-in" placeholder="${ph}" aria-label="${ph}" autocomplete="off"><button class="g-btn">${btn}</button></form><p class="g-out">结果会出现在这里。</p>`;
+  r.innerHTML = `<form class="g-form"><input class="g-in" id="g-in" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off"><button class="g-btn">${esc(btn)}</button></form><p class="g-out">${L("结果会出现在这里。", "The result shows up here.")}</p>`;
   r.querySelector("form").onsubmit = e => {
     e.preventDefault();
     const v = r.querySelector("input").value.trim();
-    r.querySelector(".g-out").textContent = v ? fn(v) : "先输入点什么。";
+    r.querySelector(".g-out").textContent = v ? fn(v) : L("先输入点什么。", "Type something first.");
   };
 }
 /* 点一下按钮，出一句话 */
 function genTool(r, {btn, fn}){
-  r.innerHTML = `<div class="g-c"><p class="g-big g-big-s"></p><button type="button" class="g-btn">${btn}</button></div>`;
+  r.innerHTML = `<div class="g-c"><p class="g-big g-big-s"></p><button type="button" class="g-btn">${esc(btn)}</button></div>`;
   const run = () => r.querySelector(".g-big").textContent = fn();
   r.querySelector(".g-btn").onclick = run; run();
 }
@@ -477,18 +523,20 @@ const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(
 const GAMES = {
   muyu(r){
     let n = 0;
-    r.innerHTML = `<div class="g-c"><button type="button" class="muyu" aria-label="敲木鱼"></button><p class="g-msg">本次功德 <b class="g-num">0</b></p></div>`;
+    r.innerHTML = `<div class="g-c"><button type="button" class="muyu" aria-label="${L("敲木鱼", "Tap the wooden fish")}"></button><p class="g-msg">${L("本次功德", "Merit this session")} <b class="g-num">0</b></p></div>`;
     r.querySelector(".muyu").onclick = () => {
       r.querySelector(".g-num").textContent = ++n;
-      const s = document.createElement("span"); s.className = "plus"; s.textContent = "功德 +1";
+      const s = document.createElement("span"); s.className = "plus"; s.textContent = L("功德 +1", "Merit +1");
       r.firstChild.appendChild(s); setTimeout(() => s.remove(), 700);
     };
   },
 
   button(r){
     let n = 0;
-    const say = ["什么都没发生。","还是什么都没发生。","你在期待什么？","真的没有彩蛋。","好吧，至少有计数。","按够 100 下也没有奖励。","你很有毅力。","建议去敲木鱼，那边至少有功德。"];
-    r.innerHTML = `<div class="g-c"><button type="button" class="g-btn g-huge">按我</button><p class="g-msg">已按 <b class="g-num">0</b> 下</p><p class="g-sub">${say[0]}</p></div>`;
+    const say = L(
+      ["什么都没发生。","还是什么都没发生。","你在期待什么？","真的没有彩蛋。","好吧，至少有计数。","按够 100 下也没有奖励。","你很有毅力。","建议去敲木鱼，那边至少有功德。"],
+      ["Nothing happened.","Still nothing.","What were you expecting?","There really is no easter egg.","Fine, at least it counts.","No prize at 100 either.","You are persistent.","Try the wooden fish. At least that gives merit."]);
+    r.innerHTML = `<div class="g-c"><button type="button" class="g-btn g-huge">${L("按我", "Press me")}</button><p class="g-msg">${L("已按", "Pressed")} <b class="g-num">0</b> ${L("下", "times")}</p><p class="g-sub">${say[0]}</p></div>`;
     r.querySelector(".g-btn").onclick = () => {
       r.querySelector(".g-num").textContent = ++n;
       if (n % 5 === 0) r.querySelector(".g-sub").textContent = say[Math.min(n / 5, say.length - 1)];
@@ -497,21 +545,21 @@ const GAMES = {
 
   loading(r, api){
     let v = 0, t = 0;
-    const say = ["正在加载最后 1%","快了快了","马上就好","真的快了","再等一下下"];
-    r.innerHTML = `<div class="g-c"><div class="bar"><i></i></div><p class="g-msg"><b class="g-num">0</b>%</p><p class="g-sub">正在加载</p><button type="button" class="g-btn">催一下</button></div>`;
+    const say = L(["正在加载最后 1%","快了快了","马上就好","真的快了","再等一下下"], ["Loading the last 1%","Almost there","Any second now","Really, almost there","Just a moment longer"]);
+    r.innerHTML = `<div class="g-c"><div class="bar"><i></i></div><p class="g-msg"><b class="g-num">0</b>%</p><p class="g-sub">${L("正在加载", "Loading")}</p><button type="button" class="g-btn">${L("催一下", "Hurry it up")}</button></div>`;
     const bar = r.querySelector(".bar i"), num = r.querySelector(".g-num"), sub = r.querySelector(".g-sub");
     api.every(() => {
       t++;
       if (v < 99) v = Math.min(99, v + Math.ceil((99 - v) / 6));
       bar.style.width = v + "%"; num.textContent = v;
-      if (v >= 99) sub.textContent = `${say[Math.floor(t / 12) % say.length]}（已等待 ${Math.floor(t / 4)} 秒）`;
+      if (v >= 99) sub.textContent = say[Math.floor(t / 12) % say.length] + L(`（已等待 ${Math.floor(t / 4)} 秒）`, ` (waited ${Math.floor(t / 4)}s)`);
     }, 250);
-    r.querySelector(".g-btn").onclick = () => { v = Math.max(80, v - 6); sub.textContent = "催了一下，反而退回去了。"; };
+    r.querySelector(".g-btn").onclick = () => { v = Math.max(80, v - 6); sub.textContent = L("催了一下，反而退回去了。", "You rushed it. It went backwards."); };
   },
 
   "2048"(r, api){
     const g = Array(16).fill(0); let moves = 0;
-    r.innerHTML = `<div class="g-c"><div class="b2048"></div><p class="g-msg">已移动 <b class="g-num">0</b> 步，最大数字 2</p>${DPAD}<p class="g-sub">方向键或下面的按钮。两个 2 合起来还是 2。</p></div>`;
+    r.innerHTML = `<div class="g-c"><div class="b2048"></div><p class="g-msg">${L("已移动", "Moves:")} <b class="g-num">0</b>${L(" 步，最大数字 2", " · highest tile: 2")}</p>${dpad()}<p class="g-sub">${L("方向键或上面的按钮。两个 2 合起来还是 2。", "Arrow keys or the buttons above. Two 2s merge into a 2.")}</p></div>`;
     const spawn = () => { const e = g.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (e.length) g[pick(e)] = 2; };
     const draw = () => {
       r.querySelector(".b2048").innerHTML = g.map(v => `<span class="${v ? "on" : ""}">${v || ""}</span>`).join("");
@@ -533,12 +581,12 @@ const GAMES = {
   mine(r){
     const start = () => {
       const t0 = performance.now();
-      r.innerHTML = `<div class="g-c"><div class="mines">${'<button type="button" aria-label="格子"></button>'.repeat(64)}</div><p class="g-msg">共 64 格，剩余雷数 64</p></div>`;
+      r.innerHTML = `<div class="g-c"><div class="mines">${`<button type="button" aria-label="${L("格子", "Cell")}"></button>`.repeat(64)}</div><p class="g-msg">${L("共 64 格，剩余雷数 64", "64 cells, 64 mines left")}</p></div>`;
       r.querySelector(".mines").onclick = e => {
         if (e.target.tagName !== "BUTTON") return;
         const s = ((performance.now() - t0) / 1000).toFixed(1);
-        r.querySelectorAll(".mines button").forEach(b => { b.textContent = "雷"; b.disabled = true; b.classList.add("boom"); });
-        r.querySelector(".g-msg").innerHTML = `炸了。你犹豫了 <b class="g-num">${s}</b> 秒。 <button type="button" class="g-btn">再犹豫一次</button>`;
+        r.querySelectorAll(".mines button").forEach(b => { b.textContent = L("雷", "✹"); b.disabled = true; b.classList.add("boom"); });
+        r.querySelector(".g-msg").innerHTML = `${L("炸了。你犹豫了", "Boom. You hesitated for")} <b class="g-num">${s}</b> ${L("秒。", "seconds.")} <button type="button" class="g-btn">${L("再犹豫一次", "Hesitate again")}</button>`;
         r.querySelector(".g-btn").onclick = start;
       };
     };
@@ -547,7 +595,8 @@ const GAMES = {
 
   snake(r, api){
     const N = 15, S = 16, LIMIT = 10;
-    r.innerHTML = `<div class="g-c"><canvas class="g-cv" width="${N*S}" height="${N*S}"></canvas><p class="g-msg">长度 <b class="g-num">1</b></p>${DPAD}<button type="button" class="g-btn">重来</button><p class="g-sub">吃得越多爬得越慢。</p></div>`;
+    const hint = L("吃得越多爬得越慢。", "The more it eats, the slower it crawls.");
+    r.innerHTML = `<div class="g-c"><canvas class="g-cv" width="${N*S}" height="${N*S}"></canvas><p class="g-msg">${L("长度", "Length")} <b class="g-num">1</b></p>${dpad()}<button type="button" class="g-btn">${L("重来", "Restart")}</button><p class="g-sub">${hint}</p></div>`;
     const c = r.querySelector("canvas").getContext("2d"), sub = r.querySelector(".g-sub");
     const green = cssVar("--green"), orange = cssVar("--orange"), deep = cssVar("--green-deep");
     let s, d, nd, food, stopped;
@@ -562,14 +611,14 @@ const GAMES = {
       if (stopped) return;
       d = nd;
       const h = {x: (s[0].x + d.x + N) % N, y: (s[0].y + d.y + N) % N};
-      if (s.some(p => p.x === h.x && p.y === h.y)){ stopped = true; sub.textContent = "咬到自己了。"; return; }
+      if (s.some(p => p.x === h.x && p.y === h.y)){ stopped = true; sub.textContent = L("咬到自己了。", "It bit itself."); return; }
       s.unshift(h);
       if (h.x === food.x && h.y === food.y) place(); else s.pop();
       draw();
-      if (s.length >= LIMIT){ stopped = true; sub.textContent = `长度 ${LIMIT}，蛇累了，原地躺平。`; return; }
+      if (s.length >= LIMIT){ stopped = true; sub.textContent = L(`长度 ${LIMIT}，蛇累了，原地躺平。`, `Length ${LIMIT}. The snake is tired and has lain down.`); return; }
       api.later(step, 110 + s.length * 45);
     };
-    const reset = () => { const was = stopped; s = [{x:7,y:7}]; d = nd = {x:1,y:0}; stopped = false; place(); draw(); sub.textContent = "吃得越多爬得越慢。"; if (was !== false) step(); };
+    const reset = () => { const was = stopped; s = [{x:7,y:7}]; d = nd = {x:1,y:0}; stopped = false; place(); draw(); sub.textContent = hint; if (was !== false) step(); };
     dirs(r, api, k => { const v = {up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[k]; if (v.x !== -d.x || v.y !== -d.y) nd = v; });
     r.querySelector(".g-btn").onclick = () => { stopped = true; api.later(reset, 0); };
     reset();
@@ -577,16 +626,16 @@ const GAMES = {
 
   dino(r, api){
     const W = 480, H = 160, G = 130;
-    r.innerHTML = `<div class="g-c"><canvas class="g-cv" width="${W}" height="${H}"></canvas><p class="g-msg">得分 <b class="g-num">0</b></p><button type="button" class="g-btn">跳（空格）</button><p class="g-sub">按空格或点按钮。它不一定听你的。</p></div>`;
+    r.innerHTML = `<div class="g-c"><canvas class="g-cv" width="${W}" height="${H}"></canvas><p class="g-msg">${L("得分", "Score")} <b class="g-num">0</b></p><button type="button" class="g-btn">${L("跳（空格）", "Jump (space)")}</button><p class="g-sub">${L("按空格或点按钮。它不一定听你的。", "Press space or the button. It may not listen.")}</p></div>`;
     const c = r.querySelector("canvas").getContext("2d"), sub = r.querySelector(".g-sub"), num = r.querySelector(".g-num");
     const ink = cssVar("--ink"), green = cssVar("--green"), orange = cssVar("--orange");
     let y = 0, vy = 0, obs = [], score = 0, dead = false, frame = 0;
     const jump = () => {
-      if (dead){ y = vy = score = frame = 0; obs = []; dead = false; num.textContent = 0; sub.textContent = "重新开始。"; return; }
+      if (dead){ y = vy = score = frame = 0; obs = []; dead = false; num.textContent = 0; sub.textContent = L("重新开始。", "Starting over."); return; }
       if (y > 0 || vy) return;
-      if (Math.random() < 0.25){ sub.textContent = pick(["它不想跳。","它说等一下。","它在思考人生。"]); return; }
-      sub.textContent = "它犹豫了一下。";
-      api.later(() => { if (!dead && y === 0){ vy = 9.5; sub.textContent = "跳了。"; } }, 200);
+      if (Math.random() < 0.25){ sub.textContent = pick(L(["它不想跳。","它说等一下。","它在思考人生。"], ["It doesn't feel like jumping.","It says hold on.","It is contemplating life."])); return; }
+      sub.textContent = L("它犹豫了一下。", "It hesitated.");
+      api.later(() => { if (!dead && y === 0){ vy = 9.5; sub.textContent = L("跳了。", "It jumped."); } }, 200);
     };
     api.every(() => {
       if (!dead){
@@ -594,7 +643,7 @@ const GAMES = {
         if (vy || y > 0){ y += vy; vy -= 0.6; if (y <= 0){ y = 0; vy = 0; } }
         if (frame % 80 === 0) obs.push(W);
         obs = obs.map(x => x - 4).filter(x => x > -20);
-        if (obs.some(x => x < 70 && x + 14 > 40 && y < 26)){ dead = true; sub.textContent = "撞了。再按一下重来。"; }
+        if (obs.some(x => x < 70 && x + 14 > 40 && y < 26)){ dead = true; sub.textContent = L("撞了。再按一下重来。", "Crashed. Press again to restart."); }
         else if (frame % 10 === 0) num.textContent = ++score;
       }
       c.clearRect(0, 0, W, H);
@@ -608,51 +657,53 @@ const GAMES = {
   },
 
   eat(r, api){
-    const foods = ["麻辣烫","黄焖鸡","兰州拉面","沙县小吃","螺蛳粉","盖浇饭","饺子","汉堡","轻食沙拉","泡面","昨天那家","不吃了"];
+    const foods = L(
+      ["麻辣烫","黄焖鸡","兰州拉面","沙县小吃","螺蛳粉","盖浇饭","饺子","汉堡","轻食沙拉","泡面","昨天那家","不吃了"],
+      ["Burrito","Ramen","Pizza","Sad desk salad","Dumplings","Burger","Pho","Leftovers","Sandwich","Instant noodles","Same as yesterday","Skip lunch"]);
     let n = 0, busy = false;
-    r.innerHTML = `<div class="g-c"><p class="g-big">？</p><button type="button" class="g-btn">转一下</button><p class="g-sub">还没转。</p></div>`;
+    r.innerHTML = `<div class="g-c"><p class="g-big">？</p><button type="button" class="g-btn">${L("转一下", "Spin")}</button><p class="g-sub">${L("还没转。", "Not spun yet.")}</p></div>`;
     const big = r.querySelector(".g-big"), btn = r.querySelector(".g-btn"), sub = r.querySelector(".g-sub");
     btn.onclick = () => {
       if (busy) return; busy = true; n++; let k = 0;
       const tick = () => {
         big.textContent = pick(foods);
         if (++k < 14) api.later(tick, 60 + k * 12);
-        else { busy = false; btn.textContent = "不想吃，重转"; sub.textContent = n < 3 ? `第 ${n} 次` : `已经转了 ${n} 次，你心里其实早有答案了。`; }
+        else { busy = false; btn.textContent = L("不想吃，重转", "Nope, spin again"); sub.textContent = n < 3 ? L(`第 ${n} 次`, `Spin ${n}`) : L(`已经转了 ${n} 次，你心里其实早有答案了。`, `${n} spins. You already know what you want.`); }
       };
       tick();
     };
   },
 
   boss(r){
-    const depts = ["华东大区","华南大区","华北大区","西南大区","线上渠道","海外业务","大客户部","新业务"];
+    const depts = L(["华东大区","华南大区","华北大区","西南大区","线上渠道","海外业务","大客户部","新业务"], ["East region","South region","North region","West region","Online","Overseas","Key accounts","New ventures"]);
     const rows = depts.map(d => { const q = [0,1,2,3].map(() => 800 + Math.floor(Math.random() * 4200)); return `<tr><th>${d}</th>${q.map(v => `<td>${v.toLocaleString()}</td>`).join("")}<td>${q.reduce((a, b) => a + b).toLocaleString()}</td></tr>`; }).join("");
-    r.innerHTML = `<p class="g-sub">2026 年度数据汇总.xlsx（数字是随机的）</p><div class="sheet-wrap"><table class="sheet"><tr><th>部门</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>合计</th></tr>${rows}</table></div><p class="g-sub">老板走了以后按 Esc 继续摸鱼。</p>`;
+    r.innerHTML = `<p class="g-sub">${L("2026 年度数据汇总.xlsx（数字是随机的）", "FY2026_summary_final_v3.xlsx (the numbers are random)")}</p><div class="sheet-wrap"><table class="sheet"><tr><th>${L("部门", "Unit")}</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>${L("合计", "Total")}</th></tr>${rows}</table></div><p class="g-sub">${L("老板走了以后按 Esc 继续摸鱼。", "Once the boss leaves, press Esc and go back to slacking.")}</p>`;
   },
 
   fish(r, api){
     r.innerHTML = `<dl class="g-dl"></dl>`;
     const p2 = n => String(n).padStart(2, "0");
-    const fmt = ms => { if (ms <= 0) return "已经到了，快跑"; const s = Math.floor(ms / 1000); return `${Math.floor(s / 86400)} 天 ${p2(Math.floor(s % 86400 / 3600))}:${p2(Math.floor(s % 3600 / 60))}:${p2(s % 60)}`; };
+    const fmt = ms => { if (ms <= 0) return L("已经到了，快跑", "It's time. Run."); const s = Math.floor(ms / 1000); return `${Math.floor(s / 86400)}${L(" 天 ", "d ")}${p2(Math.floor(s % 86400 / 3600))}:${p2(Math.floor(s % 3600 / 60))}:${p2(s % 60)}`; };
     const tick = () => {
       const n = new Date(), day = n.getDay();
       const off = new Date(n); off.setHours(18, 0, 0, 0);
       const sat = new Date(n); sat.setDate(n.getDate() + (6 - day)); sat.setHours(0, 0, 0, 0);
       const pay = new Date(n.getFullYear(), n.getMonth() + (n.getDate() >= 15 ? 1 : 0), 15);
       r.firstChild.innerHTML =
-        `<dt>距离下班（18:00）</dt><dd>${fmt(off - n)}</dd>` +
-        `<dt>距离周末</dt><dd>${day === 0 || day === 6 ? "现在就是周末" : fmt(sat - n)}</dd>` +
-        `<dt>距离发工资（15 号）</dt><dd>${fmt(pay - n)}</dd>`;
+        `<dt>${L("距离下班（18:00）", "Until clock-out (18:00)")}</dt><dd>${fmt(off - n)}</dd>` +
+        `<dt>${L("距离周末", "Until the weekend")}</dt><dd>${day === 0 || day === 6 ? L("现在就是周末", "It is the weekend") : fmt(sat - n)}</dd>` +
+        `<dt>${L("距离发工资（15 号）", "Until payday (the 15th)")}</dt><dd>${fmt(pay - n)}</dd>`;
     };
     tick(); api.every(tick, 1000);
   },
 
   tomato(r, api){
     let rest = true, left = 25 * 60, run = false;
-    r.innerHTML = `<div class="g-c"><p class="g-msg"></p><p class="g-big"></p><div class="g-row"><button type="button" class="g-btn" data-a="run">开始</button><button type="button" class="g-btn g-ghost" data-a="skip">跳过这段</button></div><p class="g-sub">休息 25 分钟，工作 5 分钟，循环。</p></div>`;
+    r.innerHTML = `<div class="g-c"><p class="g-msg"></p><p class="g-big"></p><div class="g-row"><button type="button" class="g-btn" data-a="run"></button><button type="button" class="g-btn g-ghost" data-a="skip">${L("跳过这段", "Skip this part")}</button></div><p class="g-sub">${L("休息 25 分钟，工作 5 分钟，循环。", "Rest 25 minutes, work 5, repeat.")}</p></div>`;
     const draw = () => {
-      r.querySelector(".g-msg").textContent = rest ? "现在是：休息时间" : "现在是：工作时间（忍一下）";
+      r.querySelector(".g-msg").textContent = rest ? L("现在是：休息时间", "Now: rest time") : L("现在是：工作时间（忍一下）", "Now: work time (hang in there)");
       r.querySelector(".g-big").textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
-      r.querySelector("[data-a=run]").textContent = run ? "暂停" : "开始";
+      r.querySelector("[data-a=run]").textContent = run ? L("暂停", "Pause") : L("开始", "Start");
     };
     const flip = () => { rest = !rest; left = (rest ? 25 : 5) * 60; };
     api.every(() => { if (!run) return; if (--left <= 0) flip(); draw(); }, 1000);
@@ -664,7 +715,7 @@ const GAMES = {
   color(r){
     const gen = () => {
       const cs = Array.from({length: 5}, () => "#" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, "0"));
-      r.innerHTML = `<div class="sw">${cs.map(c => `<span style="background:${c}"><i>${c}</i></span>`).join("")}</div><div class="g-c"><button type="button" class="g-btn">再来一组</button></div>`;
+      r.innerHTML = `<div class="sw">${cs.map(c => `<span style="background:${c}"><i>${c}</i></span>`).join("")}</div><div class="g-c"><button type="button" class="g-btn">${L("再来一组", "Another set")}</button></div>`;
       r.querySelector(".g-btn").onclick = gen;
     };
     gen();
@@ -672,11 +723,12 @@ const GAMES = {
 
   catkey(r){
     let n = 0;
-    r.innerHTML = `<textarea class="g-ta" id="g-ta" rows="5" placeholder="在这里打字，猫会帮你" aria-label="打字区"></textarea><p class="g-sub">猫已经踩了 <b class="g-num">0</b> 脚</p>`;
+    const ph = L("在这里打字，猫会帮你", "Type here. The cat will help.");
+    r.innerHTML = `<textarea class="g-ta" id="g-ta" rows="5" placeholder="${ph}" aria-label="${ph}"></textarea><p class="g-sub">${L("猫已经踩了", "Cat steps so far:")} <b class="g-num">0</b>${L(" 脚", "")}</p>`;
     const ta = r.querySelector("textarea");
     ta.addEventListener("input", e => {
       if (e.isComposing || (e.inputType || "").startsWith("delete") || Math.random() > 0.4) return;
-      const junk = pick(["asdf","jkl;","喵","qqqq","   ","/////","wwwwww","]]]]"]), p = ta.selectionStart;
+      const junk = pick(["asdf","jkl;",L("喵","meow"),"qqqq","   ","/////","wwwwww","]]]]"]), p = ta.selectionStart;
       ta.value = ta.value.slice(0, p) + junk + ta.value.slice(p);
       ta.selectionStart = ta.selectionEnd = p + junk.length;
       r.querySelector(".g-num").textContent = ++n;
@@ -684,11 +736,22 @@ const GAMES = {
   },
 
   nonsense(r){
-    const T = [w => `${w}，是一个值得我们深入思考的问题。`, w => `众所周知，${w}之所以是${w}，正是因为它是${w}。`, w => `从某种意义上说，没有${w}就谈不上${w}。`, w => `我们既要看到${w}的一面，也要看到${w}的另一面。`, w => `关于${w}，不同的人有不同的看法，这本身就说明了一些问题。`, w => `那么，${w}到底意味着什么？这需要具体情况具体分析。`, w => `总的来说，${w}的重要性在于它很重要。`];
-    textTool(r, {ph: "输入一个词，比如：加班", btn: "生成废话", fn: w => [...T].sort(() => Math.random() - 0.5).slice(0, 5).map(f => f(w)).join("") + `综上所述，对于${w}，我们要辩证地看待。`});
+    const T = L(
+      [w => `${w}，是一个值得我们深入思考的问题。`, w => `众所周知，${w}之所以是${w}，正是因为它是${w}。`, w => `从某种意义上说，没有${w}就谈不上${w}。`, w => `我们既要看到${w}的一面，也要看到${w}的另一面。`, w => `关于${w}，不同的人有不同的看法，这本身就说明了一些问题。`, w => `那么，${w}到底意味着什么？这需要具体情况具体分析。`, w => `总的来说，${w}的重要性在于它很重要。`],
+      [w => `${w} is a topic that deserves careful thought. `, w => `As everyone knows, ${w} is ${w} precisely because it is ${w}. `, w => `In a sense, without ${w} there can be no ${w}. `, w => `We must see one side of ${w}, and also the other side. `, w => `People hold different views on ${w}, which in itself tells us something. `, w => `So what does ${w} really mean? That depends on the situation. `, w => `Overall, ${w} matters because it is important. `]);
+    textTool(r, {ph: L("输入一个词，比如：加班", "Type a word, e.g. overtime"), btn: L("生成废话", "Generate"),
+      fn: w => [...T].sort(() => Math.random() - 0.5).slice(0, 5).map(f => f(w)).join("") + L(`综上所述，对于${w}，我们要辩证地看待。`, `In conclusion, ${w} should be viewed from multiple angles.`)});
   },
 
   jargon(r){
+    if (LANG === "en"){
+      const P = [["help","empower"],["problem","pain point"],["finish","close the loop on"],["plan","strategic roadmap"],["meeting","sync"],["talk","circle back"],["change","iterate on"],["look at","deep-dive into"],["think","ideate"],["do","action"]];
+      const re = s => new RegExp("\\b" + s.replace(/[-\s]/g, m => "\\" + m).replace(/\\ /g, " ") + "\\b", "gi");
+      return textTool(r, {ph: "Type plain talk, or corporate speak", btn: "Translate", fn: w => {
+        if (P.some(([, b]) => re(b).test(w))) return "Plain: " + P.reduce((s, [a, b]) => s.replace(re(b), a), w);
+        return "Corporate: " + P.reduce((s, [a, b]) => s.replace(re(a), b), w).replace(/[.!?]*$/, "") + ", going forward.";
+      }});
+    }
     const P = [["帮忙","赋能"],["问题","痛点"],["做完","形成闭环"],["办法","抓手"],["计划","顶层设计"],["开会","拉通"],["一起","对齐"],["做","落地"],["想","沉淀"],["说","同步"],["改","迭代"],["看","洞察"],["帮","赋能"]];
     textTool(r, {ph: "输入一句人话，或者一句黑话", btn: "翻译", fn: w => {
       if (P.some(([, b]) => w.includes(b))) return "人话：" + P.reduce((s, [a, b]) => s.split(b).join(a), w);
@@ -697,41 +760,55 @@ const GAMES = {
   },
 
   excuse(r){
-    const A = ["地铁","电梯","我家的猫","楼下的保安","导航","闹钟","外卖小哥","我的自行车"], B = ["临时罢工了","把我的钥匙藏起来了","带我去了另一个城市","和我吵了一架","需要我的精神支持","突然开始更新系统","说今天不宜出门"];
-    genTool(r, {btn: "换一个理由", fn: () => `${pick(A)}${pick(B)}，所以我迟到了。`});
+    const A = L(["地铁","电梯","我家的猫","楼下的保安","导航","闹钟","外卖小哥","我的自行车"], ["The subway","The elevator","My cat","The security guard","My GPS","My alarm clock","The delivery guy","My bicycle"]);
+    const B = L(["临时罢工了","把我的钥匙藏起来了","带我去了另一个城市","和我吵了一架","需要我的精神支持","突然开始更新系统","说今天不宜出门"], ["went on strike","hid my keys","took me to another city","picked a fight with me","needed emotional support","started a system update","said today is a bad day to go out"]);
+    genTool(r, {btn: L("换一个理由", "Another excuse"), fn: () => L(`${pick(A)}${pick(B)}，所以我迟到了。`, `${pick(A)} ${pick(B)}, so I'm late.`)});
   },
 
   name(r){
-    const A = ["超级","智能","量子","极简","赛博","云原生","下一代","全自动"], B = ["木鱼","摸鱼","咸鱼","待办","番茄","按钮","进度条","表格"], C = ["引擎","宇宙","Pro Max","大师","实验室","OS","Copilot","中台"];
-    genTool(r, {btn: "再起一个", fn: () => `${pick(A)}${pick(B)}${pick(C)}`});
+    const A = L(["超级","智能","量子","极简","赛博","云原生","下一代","全自动"], ["Super","Smart","Quantum","Minimal","Cyber","Cloud-Native","NextGen","Auto"]);
+    const B = L(["木鱼","摸鱼","咸鱼","待办","番茄","按钮","进度条","表格"], ["Fish","Slack","Todo","Tomato","Button","Progress","Sheet","Snake"]);
+    const C = L(["引擎","宇宙","Pro Max","大师","实验室","OS","Copilot","中台"], ["Engine","Verse","Pro Max","Master","Labs","OS","Copilot","Hub"]);
+    genTool(r, {btn: L("再起一个", "Another name"), fn: () => L(`${pick(A)}${pick(B)}${pick(C)}`, `${pick(A)}${pick(B)} ${pick(C)}`)});
   },
 
   weather(r){
-    const A = ["晴","多云","阴","小雨","雷阵雨","大雾","台风"], B = ["想躺着","想辞职","想吃火锅","莫名开心","不想说话","想写新项目","想删库"];
-    genTool(r, {btn: "刷新预报", fn: () => `今日心情：${pick(A)}转${pick(A)}，局部${pick(B)}`});
+    const A = L(["晴","多云","阴","小雨","雷阵雨","大雾","台风"], ["sunny","cloudy","overcast","drizzle","thunderstorms","fog","typhoon"]);
+    const B = L(["想躺着","想辞职","想吃火锅","莫名开心","不想说话","想写新项目","想删库"], ["wanting to lie down","wanting to quit","craving hot pot","unexplained joy","not wanting to talk","an urge to start a new project","an urge to drop the database"]);
+    genTool(r, {btn: L("刷新预报", "Refresh forecast"), fn: () => L(`今日心情：${pick(A)}转${pick(A)}，局部${pick(B)}`, `Today's mood: ${pick(A)} turning ${pick(A)}, with scattered ${pick(B)}`)});
   },
 
   praise(r){
-    textTool(r, {ph: "随便说点什么", btn: "求夸", fn: w => pick([`"${w}"？这格局，一般人达不到。`, `能说出"${w}"的人，运气都不会太差。`, `"${w}"，短短几个字，写尽了人生。`, `我宣布"${w}"是今天听到的最有水平的一句话。`]) + "\n（本机器人不含 AI，只有四句话。）"});
+    textTool(r, {ph: L("随便说点什么", "Say anything"), btn: L("求夸", "Praise me"), fn: w => pick(L(
+      [`"${w}"？这格局，一般人达不到。`, `能说出"${w}"的人，运气都不会太差。`, `"${w}"，短短几个字，写尽了人生。`, `我宣布"${w}"是今天听到的最有水平的一句话。`],
+      [`"${w}"? Few people operate at that level.`, `Anyone who says "${w}" is clearly going places.`, `"${w}". So few words, so much wisdom.`, `I hereby declare "${w}" the smartest thing I've heard all day.`])) + L("\n（本机器人不含 AI，只有四句话。）", "\n(This bot contains no AI. It knows four sentences.)")});
   },
 
   argue(r){
-    textTool(r, {ph: "说一个观点，比如：早睡对身体好", btn: "来杠", fn: w => pick([`"${w}"？那你怎么解释反例呢？我虽然举不出来，但肯定有。`, `"${w}"，这只是你的个人感受，不代表全部事实。`, `先问是不是，再问为什么。"${w}"本身就不成立。`, `照你这么说"${w}"，那地球还是平的呢。`]) + "\n（本陪练不含 AI，只会这几招。）"});
+    textTool(r, {ph: L("说一个观点，比如：早睡对身体好", "State an opinion, e.g. sleep is good for you"), btn: L("来杠", "Argue"), fn: w => pick(L(
+      [`"${w}"？那你怎么解释反例呢？我虽然举不出来，但肯定有。`, `"${w}"，这只是你的个人感受，不代表全部事实。`, `先问是不是，再问为什么。"${w}"本身就不成立。`, `照你这么说"${w}"，那地球还是平的呢。`],
+      [`"${w}"? Then how do you explain the counterexamples? I can't name one, but they exist.`, `"${w}" is just your personal feeling, not the whole picture.`, `Before asking why, ask whether. "${w}" doesn't hold up to begin with.`, `If "${w}" were true, you might as well say the earth is flat.`])) + L("\n（本陪练不含 AI，只会这几招。）", "\n(No AI in here. These are its only moves.)")});
   },
 
   fortune(r){
-    const A = ["宜摸鱼","宜早睡","宜写新项目","宜删旧代码","宜点外卖","宜发呆"], B = ["忌加班","忌开会","忌立 flag","忌看体重秤","忌相信本结果","忌重构"], C = ["东南方的奶茶店","工位下面","购物车里","下一次提交","昨天的梦里"];
-    textTool(r, {ph: "输入生日，比如：0312", btn: "算一卦", fn: w => { const h = hash(w); return `今日运势：${"★".repeat(h % 5 + 1)}\n${A[h % A.length]}，${B[(h >> 3) % B.length]}。\n财位在${C[(h >> 5) % C.length]}。\n准确率：0%（按生日算随机数，不含 AI）。`; }});
+    const A = L(["宜摸鱼","宜早睡","宜写新项目","宜删旧代码","宜点外卖","宜发呆"], ["Good day to slack off","Good day to sleep early","Good day to start a new project","Good day to delete old code","Good day to order takeout","Good day to stare into space"]);
+    const B = L(["忌加班","忌开会","忌立 flag","忌看体重秤","忌相信本结果","忌重构"], ["avoid overtime","avoid meetings","avoid making promises","avoid the bathroom scale","avoid trusting this result","avoid refactoring"]);
+    const C = L(["东南方的奶茶店","工位下面","购物车里","下一次提交","昨天的梦里"], ["the bubble tea shop to the southeast","under your desk","in your shopping cart","in your next commit","in last night's dream"]);
+    textTool(r, {ph: L("输入生日，比如：0312", "Enter your birthday, e.g. 0312"), btn: L("算一卦", "Read my fortune"), fn: w => { const h = hash(w);
+      return L(`今日运势：${"★".repeat(h % 5 + 1)}\n${A[h % A.length]}，${B[(h >> 3) % B.length]}。\n财位在${C[(h >> 5) % C.length]}。\n准确率：0%（按生日算随机数，不含 AI）。`,
+               `Today's luck: ${"★".repeat(h % 5 + 1)}\n${A[h % A.length]}; ${B[(h >> 3) % B.length]}.\nYour fortune lies ${C[(h >> 5) % C.length]}.\nAccuracy: 0% (a random number from your birthday; no AI involved).`); }});
   },
 
   retreat(r){
-    const R = ["第三天开始下雨","发现要早起","买完装备就满足了","朋友约你吃火锅","看到别人做得更好","忘了这件事"];
-    textTool(r, {ph: "你想坚持做什么？比如：每天跑步", btn: "评级", fn: w => { const h = hash(w); return `预计你会在第 ${h % 14 + 1} 天放弃「${w}」。\n原因：${R[h % R.length]}。\n退堂鼓等级：${"咚".repeat(h % 5 + 1)}\n（结果是随机数，不含 AI，别当真。）`; }});
+    const R = L(["第三天开始下雨","发现要早起","买完装备就满足了","朋友约你吃火锅","看到别人做得更好","忘了这件事"], ["it rains on day three","it turns out to require waking up early","buying the gear already felt like enough","a friend invites you to dinner","you see someone doing it better","you simply forget"]);
+    textTool(r, {ph: L("你想坚持做什么？比如：每天跑步", "What do you want to stick with? e.g. running daily"), btn: L("评级", "Predict"), fn: w => { const h = hash(w);
+      return L(`预计你会在第 ${h % 14 + 1} 天放弃「${w}」。\n原因：${R[h % R.length]}。\n退堂鼓等级：${"咚".repeat(h % 5 + 1)}\n（结果是随机数，不含 AI，别当真。）`,
+               `You will give up "${w}" on day ${h % 14 + 1}.\nReason: ${R[h % R.length]}.\nQuit level: ${"▮".repeat(h % 5 + 1)}\n(A random number. No AI involved. Don't take it to heart.)`); }});
   },
 
   pixelfish(r, api){
     const W = 480, H = 200;
-    r.innerHTML = `<div class="g-c"><canvas class="g-cv" width="${W}" height="${H}"></canvas><p class="g-msg">鱼已经饿了 <b class="g-num">0</b> 秒</p><button type="button" class="g-btn" disabled>喂食（还没写）</button></div>`;
+    r.innerHTML = `<div class="g-c"><canvas class="g-cv" width="${W}" height="${H}"></canvas><p class="g-msg">${L("鱼已经饿了", "The fish have been hungry for")} <b class="g-num">0</b> ${L("秒", "seconds")}</p><button type="button" class="g-btn" disabled>${L("喂食（还没写）", "Feed (not built yet)")}</button></div>`;
     const c = r.querySelector("canvas").getContext("2d");
     const fish = Array.from({length: 7}, (_, i) => ({x: Math.random() * W, y: 20 + Math.random() * (H - 40), v: (0.6 + Math.random()) * (i % 2 ? 1 : -1), h: Math.floor(Math.random() * 360)}));
     let t = 0;
@@ -748,25 +825,28 @@ const GAMES = {
   },
 
   todo(r){
-    const pool = ["回那封邮件","整理桌面","重构那个函数","给项目写文档","学一门新语言","健身","读完那本书","清空购物车","修那个 bug","备份照片","再开一个新项目","喝水"];
+    const pool = L(
+      ["回那封邮件","整理桌面","重构那个函数","给项目写文档","学一门新语言","健身","读完那本书","清空购物车","修那个 bug","备份照片","再开一个新项目","喝水"],
+      ["Reply to that email","Tidy the desk","Refactor that function","Write the docs","Learn a new language","Work out","Finish that book","Empty the cart","Fix that bug","Back up photos","Start another project","Drink water"]);
     let items = [pick(pool), pick(pool), pick(pool)], done = 0;
-    r.innerHTML = `<div class="g-c"><p class="g-msg"></p><ul class="todo"></ul><p class="g-sub">点一项表示做完了。</p></div>`;
+    r.innerHTML = `<div class="g-c"><p class="g-msg"></p><ul class="todo"></ul><p class="g-sub">${L("点一项表示做完了。", "Click an item to mark it done.")}</p></div>`;
     const draw = () => {
-      r.querySelector(".g-msg").innerHTML = `已完成 <b class="g-num">${done}</b> 项，还剩 <b class="g-num">${items.length}</b> 项`;
+      r.querySelector(".g-msg").innerHTML = L(`已完成 <b class="g-num">${done}</b> 项，还剩 <b class="g-num">${items.length}</b> 项`, `Done: <b class="g-num">${done}</b> · Remaining: <b class="g-num">${items.length}</b>`);
       r.querySelector(".todo").innerHTML = items.map((t, i) => `<li><button type="button" data-i="${i}">${t}</button></li>`).join("");
     };
     r.querySelector(".todo").onclick = e => {
       const b = e.target.closest("[data-i]"); if (!b) return;
       items.splice(+b.dataset.i, 1); items.push(pick(pool), pick(pool)); done++;
-      if (done === 5) r.querySelector(".g-sub").textContent = "删除功能还没写，所以只会越来越多。";
+      if (done === 5) r.querySelector(".g-sub").textContent = L("删除功能还没写，所以只会越来越多。", "Delete isn't built yet, so the list only grows.");
       draw();
     };
     draw();
   }
 };
 
+
 /* 播放弹窗：点项目就在这里直接玩 */
-let lastFocus = null;
+let lastFocus = null, currentId = null;
 const cleanups = [];
 const api = {
   every(fn, ms){ const t = setInterval(fn, ms); cleanups.push(() => clearInterval(t)); },
@@ -778,43 +858,46 @@ function openProject(id){
   const p = byId[id]; if (!p) return;
   stopGame();
   if (!$("mask").classList.contains("on")) lastFocus = document.activeElement;
-  $("dlg-title").textContent = p.name;
-  $("dlg-desc").textContent = p.desc;
+  currentId = id;
+  $("dlg-title").textContent = pname(p);
+  $("dlg-desc").textContent = pdesc(p);
   const r = document.createElement("div");
   $("stage").appendChild(r);
   if (GAMES[id]) GAMES[id](r, api);
-  else r.innerHTML = `<p class="g-out">这个项目还没接上，站长正在写。</p>`;
+  else r.innerHTML = `<p class="g-out">${L("这个项目还没接上，站长正在写。", "Not wired up yet. The webmaster is on it.")}</p>`;
   $("mask").classList.add("on");
   $("dlg").focus();
   pushHistory(id);
 }
 function closeProject(){
-  stopGame();
+  stopGame(); currentId = null;
   $("mask").classList.remove("on");
   if (lastFocus && lastFocus.isConnected) lastFocus.focus();
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("button, a");
   if (e.target === $("mask")) return closeProject();
+  const t = e.target.closest("button, a");
   if (!t) return;
   if (t.id === "dlg-close") return closeProject();
+  if (t.dataset.lang) return setLang(t.dataset.lang);
   if (t.dataset.visit) return pushHistory(t.dataset.visit);
   if (t.dataset.open) return openProject(t.dataset.open);
+  const toAll = () => $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
   if (t.dataset.cat !== undefined){
     state.cat = t.dataset.cat; state.tag = ""; state.q = ""; $("q").value = "";
     renderGrid();
-    if (t.closest("#nav") && state.cat !== "全部") $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
+    if (t.closest("#nav") && state.cat !== "全部") toAll();
     return;
   }
   if (t.dataset.tag !== undefined){
     state.tag = state.tag === t.dataset.tag ? "" : t.dataset.tag; state.cat = "全部";
-    renderGrid(); $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
+    renderGrid(); toAll();
     return;
   }
   if (t.dataset.word !== undefined){
     $("q").value = state.q = t.dataset.word; state.cat = "全部"; state.tag = "";
-    renderGrid(); $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
+    renderGrid(); toAll();
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("mask").classList.contains("on")) closeProject(); });
@@ -824,9 +907,7 @@ $("searchform").addEventListener("submit", e => {
   $("allbox").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
-renderStatic();
-renderGrid();
-renderHistory(loadHistory());
+renderAll();
 </script>
 </body>
 </html>
