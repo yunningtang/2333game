@@ -285,7 +285,9 @@ aside.col{position:sticky;top:76px}
 .dir dd .linkbtn{padding:1px 6px;border-radius:4px;color:#3f4739}
 .dir dd .linkbtn:hover{background:var(--green-wash);color:var(--green-deep);text-decoration:none}
 .dir .linkbtn[aria-pressed="true"]{background:var(--orange);color:#fff}
-.cat-toggle{display:none;width:100%;border:0;background:none;padding:10px 0;font-size:13px;font-weight:600;color:var(--green-deep)}
+.cats:not(.open) .dir>:nth-child(n+11){display:none}
+.cats:not(.open) .dir>:nth-child(9),.cats:not(.open) .dir>:nth-child(10){border-bottom:0}
+.cat-toggle{display:block;width:100%;border:0;border-top:1px dashed var(--line);background:none;padding:8px 0;font-size:13px;font-weight:600;color:var(--green-deep)}
 .linkbtn{display:inline-block;border:0;background:none;padding:0;color:var(--mute);text-align:left}
 .linkbtn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 #clear{margin-left:auto}
@@ -468,8 +470,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .dir dd::-webkit-scrollbar{display:none}
   .dir dd .linkbtn{flex:none;white-space:nowrap;padding:3px 8px}
   .dir dt .linkbtn{font-size:13.5px;padding:3px 9px}
-  .cats:not(.open) .dir>:nth-child(n+17){display:none}
-  .cat-toggle{display:block;font-size:14px;padding:11px 0}
+  .cats:not(.open) .dir>:nth-child(n+7){display:none}
   .cat-toggle{font-size:14px;padding:13px 0}
   .logo-img{height:40px}
   .search input{font-size:16px}
@@ -543,6 +544,19 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .mines button{height:38px;font-size:14px}
   .g-dl{grid-template-columns:minmax(0,1fr);gap:2px}
   .g-dl dd{font-size:22px;margin-bottom:10px}
+}
+
+/* 手机上的分类表：大类和标签排在同一行，默认只露四行 */
+@media (max-width:640px){
+  .cats{padding:2px 12px}
+  .dir{grid-template-columns:auto minmax(0,1fr);gap:0 10px;font-size:13.5px;padding:0}
+  .dir dt{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .dir dd{padding:8px 0;margin:0;gap:0 2px;flex-wrap:nowrap;overflow-x:auto;border-bottom:1px dashed var(--line)}
+  .dir dd .linkbtn{padding:3px 8px;background:none}
+  .cats:not(.open) .dir>:nth-child(n+9){display:none}
+  .cats:not(.open) .dir>:nth-child(7),.cats:not(.open) .dir>:nth-child(8){border-bottom:0}
+  .cats:not(.open) .dir>:nth-child(9),.cats:not(.open) .dir>:nth-child(10){border-bottom:1px dashed var(--line)}
+  .cat-toggle{font-size:14px;padding:10px 0}
 }
 </style>
 </head>
