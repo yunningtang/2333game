@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 /* 布局思路：安静的浅色底 + 白色卡片，图片说话；绿色只用在选中和链接，橙色只留给 logo 和数字 */
 :root{
@@ -558,17 +558,228 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
   .cats:not(.open) .dir>:nth-child(9),.cats:not(.open) .dir>:nth-child(10){border-bottom:1px dashed var(--line)}
   .cat-toggle{font-size:14px;padding:10px 0}
 }
+
+/* =====================================================================
+   Y2K 皮肤：千禧年的网页味道。果冻按钮、窗口标题栏、镭射渐变、网格底、像素小字。
+   全部写在这一段里，想换回去把这一段删掉就行。
+   ===================================================================== */
+:root{
+  --page:#eef0ff;
+  --panel:#ffffff;
+  --ink:#15124a;          /* 深海军蓝，代替黑色 */
+  --mute:#5d6092;
+  --line:#c7ccf3;
+  --green:#2b59ff;        /* 主色换成电光蓝（变量名沿用旧的） */
+  --green-deep:#1a39c9;
+  --green-wash:#e4eaff;
+  --orange:#ff6a13;
+  --orange-deep:#e2520a;
+  --pink:#ff4fb8;
+  --lime:#b9ff3d;
+  --cyan:#3fe3ff;
+  --display:"Audiowide","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --pixel:"Silkscreen","PingFang SC","Microsoft YaHei",monospace;
+  --holo:linear-gradient(120deg,#a8f1ff,#c9b6ff 35%,#ffc0ea 65%,#fff3a8);
+  --gel:linear-gradient(180deg,#8fb4ff 0%,#3b68ff 48%,#1f43e0 52%,#3a63ff 100%);
+  --chrome:linear-gradient(180deg,#ffffff 0%,#e6e9fb 45%,#c9cff0 55%,#eef0ff 100%);
+  --shadow:0 2px 0 #b9bff0,0 8px 22px rgba(43,89,255,.10);
+  --shadow-up:0 0 0 3px var(--cyan),0 12px 30px rgba(43,89,255,.25);
+}
+body{background:
+  linear-gradient(rgba(43,89,255,.07) 1px,transparent 1px) 0 0/100% 32px,
+  linear-gradient(90deg,rgba(43,89,255,.07) 1px,transparent 1px) 0 0/32px 100%,
+  linear-gradient(180deg,#dfe6ff 0%,#f4e8ff 45%,#e2fbff 100%) fixed;
+  background-attachment:scroll,scroll,fixed}
+a:hover{color:var(--green)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+/* 站头：一条镀铬的工具栏 */
+.head{background:var(--chrome);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:2px solid var(--ink);box-shadow:0 3px 0 rgba(21,18,74,.12)}
+.logo-name{font-family:var(--pixel);font-size:12px;letter-spacing:0;color:var(--green);background:var(--lime);border:1.5px solid var(--ink);border-radius:4px;padding:3px 6px;transform:rotate(-4deg)}
+.search form{border:1.5px solid var(--ink);box-shadow:inset 0 2px 4px rgba(21,18,74,.18);background:#fff}
+.search form:focus-within{border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(21,18,74,.18),0 0 0 3px var(--cyan)}
+.search button,.g-btn,.nw-btn{background:var(--gel);color:#fff;border:1.5px solid var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 0 var(--ink);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.search button:hover,.g-btn:hover{background:linear-gradient(180deg,#ff9bd8 0%,#ff4fb8 48%,#e22f9c 52%,#ff5cc0 100%);color:#fff}
+.g-btn:active,.search button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.g-btn:disabled{background:var(--chrome);color:var(--mute);text-shadow:none}
+.g-ghost{background:var(--chrome);color:var(--ink);text-shadow:none}
+.g-ghost:hover{background:var(--holo);color:var(--ink)}
+.tool{background:var(--chrome);border:1.5px solid var(--ink);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--ink)}
+.tool:hover,.tool[aria-expanded="true"]{background:var(--holo)}
+.tool[aria-current="page"]{background:var(--gel);color:#fff}
+.tool i{background:var(--pink);border:1px solid var(--ink)}
+.go{background:var(--chrome);border:1.5px solid var(--ink);box-shadow:0 1.5px 0 var(--ink);font-family:var(--pixel);font-size:11px;padding:2px 9px;color:var(--ink)}
+.go:hover{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+.pop{border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(21,18,74,.35)}
+.pop-menu button:hover{background:var(--green-wash)}
+
+/* 标题：蓝到粉的渐变字，前面一颗闪星 */
+.box>h2,.recent h1,.catview h1{background:linear-gradient(90deg,var(--green) 0%,#8a4bff 55%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.box>h2>*{-webkit-text-fill-color:initial}
+.box>h2>span:first-child,.box>h2>a:first-child,#alltitle{-webkit-text-fill-color:transparent}
+.shelf>h2 a:first-child{color:transparent}
+.box>h2::before{content:"";flex:none;width:20px;height:20px;background:var(--pink);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 2.4s ease-in-out infinite;align-self:center}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.55) rotate(45deg)}}
+.box>h2 small{color:var(--mute);-webkit-text-fill-color:var(--mute);font-family:var(--body)}
+.box>h2 small b{-webkit-text-fill-color:var(--orange-deep)}
+
+/* 分类表、侧栏、弹窗：做成老系统的窗口 */
+.cats,aside .box,.dlg{border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 rgba(21,18,74,.22);overflow:hidden;padding:0}
+.cats::before{content:"CATEGORIES.EXE";display:block;font:400 12px/1 var(--pixel);color:#fff;padding:8px 12px;background:linear-gradient(90deg,#1a39c9,#2b59ff 40%,#8a4bff 75%,var(--pink));border-bottom:2px solid var(--ink);letter-spacing:1px;
+  background-image:radial-gradient(circle at calc(100% - 14px) 50%,#ff5f57 0 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 32px) 50%,#ffd22e 0 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 50px) 50%,#3fe07a 0 5px,transparent 5.5px),linear-gradient(90deg,#1a39c9,#2b59ff 40%,#8a4bff 75%,#ff4fb8)}
+.dir{padding:2px 14px}
+.dir dt .linkbtn{font-family:var(--body);border:1.5px solid var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1.5px 0 var(--ink);background:var(--gel);border-radius:999px;padding:1px 10px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.dir dt:nth-of-type(5n+2) .linkbtn{background:linear-gradient(180deg,#ff9bd8,#ff4fb8 50%,#e22f9c 52%,#ff5cc0)}
+.dir dt:nth-of-type(5n+3) .linkbtn{background:linear-gradient(180deg,#e4ff9b,#b9ff3d 50%,#9be01c 52%,#c4ff57);color:var(--ink);text-shadow:none}
+.dir dt:nth-of-type(5n+4) .linkbtn{background:linear-gradient(180deg,#a8f4ff,#3fe3ff 50%,#1cc4e2 52%,#5ee9ff);color:var(--ink);text-shadow:none}
+.dir dt:nth-of-type(5n+5) .linkbtn{background:linear-gradient(180deg,#ffc59b,#ff8a3d 50%,#f26a1b 52%,#ff9552)}
+.dir dt .linkbtn:hover{filter:brightness(1.08) saturate(1.2)}
+.dir dd .linkbtn{color:#2e2c63}
+.dir dd .linkbtn:hover{background:var(--holo);color:var(--ink)}
+.dir dt,.dir dd{border-bottom-color:var(--line)}
+.cat-toggle{font-family:var(--pixel);font-size:11px;color:var(--green);border-top:1.5px dashed var(--line);background:var(--green-wash)}
+.cat-toggle:hover{background:var(--holo);color:var(--ink)}
+
+aside .box>h2{margin:0;padding:8px 10px 8px 12px;background:linear-gradient(90deg,#1a39c9,#2b59ff 50%,#8a4bff);border-bottom:2px solid var(--ink);color:#fff;-webkit-text-fill-color:#fff;font:400 12px/1.2 var(--pixel);letter-spacing:.5px}
+aside .box>h2>span:first-child{-webkit-text-fill-color:#fff}
+aside .box>h2::before{display:none}
+aside .box>.spot,aside .box>.list,aside .box>.note{padding:12px 14px}
+aside .box>.list{padding-top:4px;padding-bottom:6px}
+.list li{border-bottom:1px dashed var(--line)}
+.list .stars{font-family:var(--pixel);font-size:10px}
+
+.mask{background:rgba(21,18,74,.55)}
+.dlg{box-shadow:8px 8px 0 rgba(21,18,74,.45)}
+.dlg header{padding:9px 10px 9px 14px;background:linear-gradient(90deg,#1a39c9,#2b59ff 45%,#8a4bff 80%,var(--pink));color:#fff;border-bottom:2px solid var(--ink);font:400 15px/1.3 var(--display)}
+.dlg header button{width:26px;height:26px;border-radius:6px;border:1.5px solid var(--ink);background:var(--chrome);color:var(--ink);font-size:16px;box-shadow:inset 0 1px 0 #fff}
+.dlg header button:hover{background:#ff5f57;color:#fff}
+.dlg-body{padding:16px 20px 22px}
+
+/* 卡片 */
+.card,.feat-big{border:1.5px solid #aab1ee;box-shadow:var(--shadow)}
+.card:hover,.feat-big:hover{border-color:var(--ink);box-shadow:var(--shadow-up);transform:translateY(-3px)}
+.card .nm{color:var(--ink)}
+.th{background:var(--holo)}
+.th b{color:#fff;-webkit-text-stroke:1.5px var(--ink);text-shadow:2px 2px 0 var(--ink);font-family:var(--display)}
+.th .flag{background:var(--lime);color:var(--ink);border:1.5px solid var(--ink);font-family:var(--pixel);font-size:10px;border-radius:4px;transform:rotate(-4deg)}
+.feat-big h3{font-family:var(--body);font-weight:800}
+.skel .th{background:linear-gradient(100deg,#dfe4ff 40%,#f4f0ff 50%,#dfe4ff 60%);background-size:200% 100%}
+
+.shelf>h2{justify-content:flex-start}
+.shelf>h2 .go{margin-left:auto}
+
+/* 分类页的小标签 */
+.csub a{border:1.5px solid var(--ink);background:var(--chrome);box-shadow:0 1.5px 0 var(--ink)}
+.csub a:hover{background:var(--holo)}
+.csub a[aria-current="page"]{background:var(--gel);color:#fff;border-color:var(--ink)}
+.crumbs,.back{font-family:var(--pixel);font-size:11px}
+.ccount b{color:var(--pink)}
+
+/* 心理测试专栏：镭射紫 */
+.psy{border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(21,18,74,.22);background-color:#efeaff}
+.psy-mark{background:conic-gradient(from 20deg,#ff8ad8,#8ad8ff,#b9ff3d,#fff38a,#ff8ad8);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);animation:bob 4s ease-in-out infinite}
+.psy-kicker,.nw-kicker{font-family:var(--pixel)}
+.psy-hot{border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(21,18,74,.25)}
+.psy-hot-tag{font-family:var(--pixel);font-size:10px;border:1.5px solid var(--ink);background:var(--pink);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{background:var(--lime);color:var(--ink)}}
+.psy-chips button{border:1.5px solid var(--ink);background:var(--chrome);box-shadow:0 1.5px 0 var(--ink)}
+.psy-chips button[aria-pressed="true"]{background:linear-gradient(180deg,#b09bff,#6a4bff 50%,#5334e0 52%,#7a5cff);border-color:var(--ink)}
+.naiwa{border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(21,18,74,.22)}
+
+/* 页脚：一条滚动字幕 */
+.foot{border-top:2px solid var(--ink);background:var(--chrome);color:var(--ink)}
+.foot .wrap{padding-top:0}
+.marquee{align-self:stretch;margin:0 -20px 18px;overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--lime);font:400 12px/1 var(--pixel);border-bottom:2px solid var(--ink)}
+.marquee div{display:inline-flex;gap:40px;padding:8px 0;animation:nwmove 30s linear infinite}
+
+/* 弹窗里的东西 */
+.g-in,.g-ta{border:1.5px solid var(--ink);box-shadow:inset 0 2px 4px rgba(21,18,74,.15)}
+.g-out{background:var(--green-wash);border:1.5px dashed var(--line)}
+.qz-opt{border:1.5px solid var(--ink);background:var(--chrome);box-shadow:0 2px 0 var(--ink)}
+.qz-opt:hover{background:var(--holo);border-color:var(--ink)}
+.qz-code{background:linear-gradient(90deg,var(--green),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:#fff;border:1.5px solid var(--ink);height:12px}
+.bar i{background:repeating-linear-gradient(90deg,var(--green) 0 8px,var(--cyan) 8px 10px)}
+.pv-img .th{border:1.5px solid var(--ink)}
+.tags span{background:var(--green-wash);border:1px solid var(--line);color:var(--ink);font-family:var(--pixel);font-size:10px}
+.pv-meta a{color:var(--green)}
+
+/* ---------- 两侧空白：千禧年贴纸墙 ---------- */
+.deco{pointer-events:none}
+.deco .d{display:none}
+.stk{position:absolute;left:50%;display:block}
+/* 镭射光盘 */
+.cd{width:74px;height:74px;margin-left:-37px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle,var(--page) 0 9px,var(--ink) 9.5px 11px,transparent 11.5px),conic-gradient(#ff8ad8,#8ad8ff,#b9ff3d,#fff38a,#c9b6ff,#ff8ad8);box-shadow:3px 3px 0 rgba(21,18,74,.3);animation:spin 7s linear infinite}
+/* 爆炸贴 */
+.burst{width:86px;height:86px;margin-left:-43px;display:grid;place-items:center;background:var(--lime);color:var(--ink);font:400 15px/1 var(--pixel);clip-path:polygon(50% 0,61% 14%,79% 7%,82% 26%,100% 31%,90% 48%,100% 65%,82% 71%,80% 91%,62% 85%,50% 100%,38% 85%,20% 91%,18% 71%,0 65%,10% 48%,0 31%,18% 26%,21% 7%,39% 14%);animation:wob 2.2s ease-in-out infinite}
+.burst.pink{background:var(--pink);color:#fff}
+@keyframes wob{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(10deg) scale(1.12)}}
+/* 笑脸 */
+.smile{width:58px;height:58px;margin-left:-29px;border-radius:50%;border:2.5px solid var(--ink);background:radial-gradient(circle at 35% 38%,var(--ink) 0 4px,transparent 4.5px),radial-gradient(circle at 65% 38%,var(--ink) 0 4px,transparent 4.5px),radial-gradient(circle at 50% 56%,transparent 0 13px,var(--ink) 13.5px 16px,transparent 16.5px),#ffe23d;box-shadow:3px 3px 0 rgba(21,18,74,.3);animation:bob 4s ease-in-out infinite;-webkit-mask:linear-gradient(#000,#000);overflow:hidden}
+.smile::after{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:radial-gradient(circle at 35% 66%,var(--ink) 0 4px,transparent 4.5px),radial-gradient(circle at 65% 66%,var(--ink) 0 4px,transparent 4.5px),#ffe23d}
+/* 像素爱心 */
+.heart{width:8px;height:8px;margin-left:-28px;background:transparent;box-shadow:8px 0 0 var(--pink),16px 0 0 var(--pink),32px 0 0 var(--pink),40px 0 0 var(--pink),0 8px 0 var(--pink),8px 8px 0 #ff9bd8,16px 8px 0 var(--pink),24px 8px 0 var(--pink),32px 8px 0 var(--pink),40px 8px 0 var(--pink),48px 8px 0 var(--pink),0 16px 0 var(--pink),8px 16px 0 var(--pink),16px 16px 0 var(--pink),24px 16px 0 var(--pink),32px 16px 0 var(--pink),40px 16px 0 var(--pink),48px 16px 0 var(--pink),8px 24px 0 var(--pink),16px 24px 0 var(--pink),24px 24px 0 var(--pink),32px 24px 0 var(--pink),40px 24px 0 var(--pink),16px 32px 0 var(--pink),24px 32px 0 var(--pink),32px 32px 0 var(--pink),24px 40px 0 var(--pink);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+/* 四角星 */
+.spark{width:34px;height:34px;margin-left:-17px;background:var(--cyan);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 1.8s ease-in-out infinite}
+.spark.y{background:#ffd22e;animation-duration:2.6s}
+/* 往上飘的泡泡 */
+.bub{bottom:-70px;width:var(--s,40px);height:var(--s,40px);margin-left:var(--x,0);border-radius:50%;border:2px solid rgba(43,89,255,.55);background:radial-gradient(circle at 30% 28%,#fff 0 14%,transparent 15%),radial-gradient(circle at 50% 50%,rgba(63,227,255,.25),rgba(255,79,184,.18));animation:rise var(--t,12s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes rise{from{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(18px)}to{transform:translateY(-115vh) translateX(-10px)}}
+/* 液晶计数器 */
+.lcd{margin-left:-62px;width:124px;padding:7px 6px 6px;border:2px solid var(--ink);border-radius:8px;background:#0e1b0f;color:#7dff6b;text-align:center;box-shadow:3px 3px 0 rgba(21,18,74,.3);font-family:var(--pixel)}
+.lcd b{display:block;font-size:19px;font-weight:400;letter-spacing:2px;text-shadow:0 0 6px #49ff3d}
+.lcd small{display:block;font-size:9px;color:#4fd343;margin-top:3px}
+/* 竖着滚的字 */
+.vticker{top:0;bottom:0;left:auto;right:6px;width:18px;overflow:hidden;opacity:.55}
+.vticker span{display:block;writing-mode:vertical-rl;white-space:nowrap;font:400 12px/18px var(--pixel);color:var(--green);animation:vmove 40s linear infinite}
+.deco-l .vticker{right:auto;left:6px}
+.deco-l .vticker span{animation-direction:reverse;color:var(--pink)}
+@keyframes vmove{to{transform:translateY(-50%)}}
+/* 吉祥物：可以点 */
+.pal{position:absolute;left:50%;bottom:18px;width:112px;margin-left:-56px;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;animation:bob 3.2s ease-in-out infinite}
+.pal img{display:block;width:100%;transition:transform .15s}
+.pal:hover img{transform:scale(1.12) rotate(-8deg)}
+.pal:active img{transform:scale(.92)}
+.pal span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:8px;white-space:nowrap;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 9px;font:400 11px/1.2 var(--pixel);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.pal span::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
+.deco-pal{display:none}
+@media (prefers-reduced-motion:reduce){.stk,.stk span,.pal,.marquee div,.box>h2::before,.psy-mark,.psy-hot-tag{animation:none}}
+
+@media (max-width:640px){
+  .cats::before{font-size:11px;padding:7px 10px}
+  .dir{padding:0 10px}
+  .dlg{border-radius:14px 14px 0 0;box-shadow:none;border-bottom:0}
+  .marquee{margin:0 -16px 16px}
+  .logo-name{display:none}
+}
 </style>
 </head>
 <body>
 
-<div class="deco deco-l" aria-hidden="true">
-  <i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><i class="d d5"></i><i class="d d6"></i>
-  <img class="deco-pal" src="icon.png" alt="">
+<div class="deco deco-l">
+  <i class="stk vticker" aria-hidden="true"><span>2333 ★ LOL ★ HAHAHA ★ 2333 ★ WELCOME ★ ENJOY ★ 2333 ★ LOL ★ HAHAHA ★ 2333 ★ WELCOME ★ ENJOY ★ 2333 ★ LOL ★ HAHAHA ★ 2333 ★ WELCOME ★ ENJOY ★ 2333 ★ LOL ★ HAHAHA ★ 2333 ★ WELCOME ★ ENJOY ★ </span></i>
+  <i class="stk cd" style="top:12%" aria-hidden="true"></i>
+  <i class="stk spark" style="top:26%;margin-left:26px" aria-hidden="true"></i>
+  <i class="stk burst pink" style="top:34%" aria-hidden="true">HOT</i>
+  <i class="stk heart" style="top:52%" aria-hidden="true"></i>
+  <i class="stk spark y" style="top:63%;margin-left:-44px" aria-hidden="true"></i>
+  <i class="stk bub" style="--s:46px;--x:-50px;--t:13s" aria-hidden="true"></i>
+  <i class="stk bub" style="--s:26px;--x:22px;--t:9s;--dl:-4s" aria-hidden="true"></i>
+  <i class="stk bub" style="--s:34px;--x:-8px;--t:16s;--dl:-9s" aria-hidden="true"></i>
+  <button type="button" class="pal" id="pal" aria-label="Random site"><span id="pal-say"></span><img src="icon.png" alt=""></button>
 </div>
 <div class="deco deco-r" aria-hidden="true">
-  <i class="d d4"></i><i class="d d6"></i><i class="d d1"></i><i class="d d3"></i><i class="d d2"></i><i class="d d5"></i>
-  <img class="deco-pal" src="icon.png" alt="">
+  <i class="stk vticker"><span>NEW! ★ COOL ★ 2333 ★ PLAY ★ CLICK ★ WOW ★ NEW! ★ COOL ★ 2333 ★ PLAY ★ CLICK ★ WOW ★ NEW! ★ COOL ★ 2333 ★ PLAY ★ CLICK ★ WOW ★ NEW! ★ COOL ★ 2333 ★ PLAY ★ CLICK ★ WOW ★ </span></i>
+  <i class="stk lcd" style="top:11%"><b id="lcd">000000</b><small id="lcd-label">SITES</small></i>
+  <i class="stk burst" style="top:25%">NEW!</i>
+  <i class="stk smile" style="top:43%"></i>
+  <i class="stk spark" style="top:56%;margin-left:-40px"></i>
+  <i class="stk cd" style="top:66%"></i>
+  <i class="stk spark y" style="top:84%;margin-left:20px"></i>
+  <i class="stk bub" style="--s:30px;--x:-46px;--t:11s;--dl:-3s"></i>
+  <i class="stk bub" style="--s:50px;--x:6px;--t:15s;--dl:-8s"></i>
+  <i class="stk bub" style="--s:22px;--x:-14px;--t:8s;--dl:-1s"></i>
 </div>
 
 <header class="head"><div class="wrap">
@@ -644,7 +855,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
       <div class="psy-hot">
         <span class="psy-hot-tag" data-en="Trending now">正在刷屏</span>
         <span class="psy-hot-title" data-en="Which “Hou Hui You Qi” guest are you?">你最像《后会友期》里的谁</span>
-        <span class="psy-hot-list" id="psy-hot"></span>
+        <span class="psy-hot-list"><button type="button" class="g-btn" data-open="q-hhyq2" data-en="Take the test">去测一测</button></span>
       </div>
       <div class="psy-chips" id="psy-chips" role="group" aria-label="Filter"></div>
       <div class="grid" id="psy-grid"></div>
@@ -705,6 +916,7 @@ aside .box>h2{font-size:16px;margin-bottom:6px;align-items:center;justify-conten
 </div>
 
 <footer class="foot"><div class="wrap">
+  <div class="marquee" aria-hidden="true"><div><span>★ WELCOME TO 2333 ★</span><span>抵制无聊项目</span><span>★ BEST VIEWED WITH A SMILE ★</span><span>拒绝正经需求</span><span>★ 2333 ★</span><span>适度 vibe 益脑</span><span>★ WELCOME TO 2333 ★</span><span>抵制无聊项目</span><span>★ BEST VIEWED WITH A SMILE ★</span><span>拒绝正经需求</span><span>★ 2333 ★</span><span>适度 vibe 益脑</span></div></div>
   <p data-en="Say no to boring projects. Refuse serious requirements. A little vibing is good for the brain; too much is bad for the body.">抵制无聊项目，拒绝正经需求。适度 vibe 益脑，沉迷 vibe 伤身。</p>
   <p><span data-en="2333 games · if it runs, it ships · ">2333 小游戏 · 能跑就行 · 共收录 </span><b id="total">0</b><span data-en=" sites · updated "> 个 · 最近更新 </span><time id="lastdate"></time></p>
 </div></footer>
@@ -802,12 +1014,7 @@ HOME.forEach(p => { p.cat = "本站自制"; p.top = false; });
 const X = (id, cat, url, zh, en, tags, _unused, img, top) => ({id, cat, url, name: zh[0], desc: zh[1], en, tags, img: img || "", top: !!top, date: "2026-12-03"});
 const EXT = [
   /* —— 心理测试专栏 —— */
-  X("q-hhyq1","心理测试","https://111lucky.github.io/",["你是《后会友期》里的谁（45 题版）", "综艺《后会友期》的同人测试：45 道生活化小题，凭直觉选，看你最像哪位嘉宾。非官方。"],["Which “Hou Hui You Qi” Guest Are You? (45 questions)", "A fan quiz for the hit Chinese reunion show: 45 everyday questions to match you with a guest. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
-  X("q-hhyq2","心理测试","https://zhangzhang1221.github.io/old-friend-quiz/",["后会友期 · 旧友人格测试", "16 道题测出你是节目里的谁，还附带一份关系分析。非官方二创。"],["Hou Hui You Qi: Old Friend Personality Test", "Sixteen questions to find which guest you are, plus a relationship breakdown. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
-  X("q-hhyq3","心理测试","https://tangzhou30766.github.io/houhuiyouqi-quiz/",["你最像《后会友期》里的谁", "21 道单选题，七个常规人物外加一个隐藏人物。"],["Who Are You Most Like in “Hou Hui You Qi”?", "Twenty-one questions, seven regular results and one hidden one. Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
-  X("q-hhyq4","心理测试","https://hali6779.github.io/houhui-youqi-quiz/",["后会友期 · 你的友情角色", "测测你在一段友情里扮演的是哪位嘉宾的角色。非官方娱乐测试。"],["Hou Hui You Qi: Your Role in a Friendship", "Find out which guest's role you play in a friendship. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],4,""),
-  X("q-hhyq5","心理测试","https://huanbao008.github.io/houhuiyouqi-personality-quiz/",["测一测｜你是《后会友期》里的谁", "30 道生活场景题的版本。"],["Quiz: Which “Hou Hui You Qi” Guest Are You?", "The 30-question version, built on everyday scenarios. Chinese only."],["最像谁", "综艺同款", "中文"],4,""),
-  X("q-hhyq6","心理测试","https://self-explore.github.io/houhuiyouqi-test/",["《后会友期》· 你是里面的谁", "又一个网友做的友情人格测试，手机上做很顺手。"],["“Hou Hui You Qi”: Which One Are You?", "Another fan-made friendship personality quiz, comfortable on a phone. Chinese only."],["最像谁", "综艺同款", "中文"],4,""),
+  X("q-hhyq2","心理测试","https://zhangzhang1221.github.io/old-friend-quiz/",["你最像《后会友期》里的谁", "综艺《后会友期》的同人测试：16 道题测出你是节目里的哪位嘉宾，还附带一份关系分析。非官方二创。"],["Which “Hou Hui You Qi” Guest Are You?", "A fan quiz for the hit Chinese reunion show: sixteen questions to find which guest you are, plus a relationship breakdown. Unofficial, Chinese only."],["最像谁", "综艺同款", "中文"],5,""),
   X("q-sbti2","心理测试","https://sbti.how/",["SBTI 人格测试（sbti.how）", "另一个 SBTI 复刻站，可以直接看全部人格类型的图鉴。非原作者页面。"],["SBTI Test (sbti.how)", "Another copy of the viral parody test, with a browsable list of every type. Not the original author's page."],["梗测试", "人格类型", "中文"],5,"https://sbti.how/og-image.svg"),
   X("q-sbti3","心理测试","https://sbti.sbmbti.com/",["SBTI 人格测试（中英双语版）", "有英文版的 SBTI 复刻站。非原作者页面。"],["SBTI Test (bilingual)", "A copy of the parody test that also comes in English. Not the original author's page."],["梗测试", "人格类型", "中文"],5,""),
   X("q-anime","心理测试","https://aa54c359f30164d67.app.workbuddy.host/",["你的动漫灵魂角色", "40 道情境题，从 10 个维度和 122 位动漫角色比对，找出最像你的那个。"],["Your Anime Soul Character", "Forty scenario questions compared against 122 anime characters across ten traits. Chinese only."],["最像谁", "中文"],4,""),
@@ -1106,6 +1313,9 @@ function applyStatic(){
 
 function renderStatic(){
   $("total").textContent = PROJECTS.length;
+  $("lcd").textContent = String(PROJECTS.length).padStart(6, "0");
+  $("lcd-label").textContent = L("个网站", "SITES");
+  $("pal-say").textContent = L("点我！随机来一个", "Click me! Random pick");
   $("lastdate").textContent = newest[0] ? newest[0].date : "";
 
   const tops = PROJECTS.filter(p => p.top).slice(0, 7);
@@ -1147,8 +1357,6 @@ function renderPsy(){
   const all = PROJECTS.filter(p => p.cat === "心理测试");
   const chips = ["", "最像谁", "梗测试", "人格类型", "九型", "大五", "恋爱关系", "黑暗人格", "立场", "职业", "合集"];
   $("psy-chips").innerHTML = chips.map(t => `<button type="button" data-psy="${esc(t)}" aria-pressed="${t === psyTag}">${t ? esc(tagName(t)) : L("全部", "All")}</button>`).join("");
-  const hot = all.filter(p => (p.tags || []).includes("综艺同款"));
-  $("psy-hot").innerHTML = hot.map((p, i) => `<button type="button" data-open="${esc(p.id)}" title="${esc(pname(p))}">${L("版本", "Version")} ${i + 1}</button>`).join("");
   const list = all.filter(p => !psyTag || (p.tags || []).includes(psyTag)).sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
   $("psy-grid").innerHTML = list.slice(0, 8).map(p => card(p)).join("");
   $("psy-all").textContent = L(`查看全部 ${all.length} 个测试`, `See all ${all.length} tests`);
@@ -1808,6 +2016,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.id === "dlg-close") return closeProject();
   if (t.dataset.lang){ toggleLang(false); return setLang(t.dataset.lang); }
+  if (t.id === "pal"){ const pool = PROJECTS.filter(p => p.url && p.img); return openProject(pool[Math.floor(Math.random() * pool.length)].id); }
   if (t.id === "shuffle") return renderRandom();
   if (t.id === "spot-next") return renderSpot(true);
   if (t.dataset.psy !== undefined){ psyTag = t.dataset.psy; return renderPsy(); }
